@@ -1247,6 +1247,62 @@ disagree, and people decide each finding.
 
 - R (yamaa) vs. original R (admiral): 14--16x faster, 2.1--2.4x less memory.
 
+## Pilot 7: real submissions from PHMPT
+
+PHMPT released the submitted SDTM, ADaM and Define-XML of COVID-19 vaccine
+trials on [phmpt.org](https://phmpt.org). Agents reproduced a yamaa spec for each
+ADaM dataset; yamaa ran it on the submitted SDTM; scripts compared every cell.
+
+:::: {.columns}
+::: {.column width="25%"}
+::: {.big-number}
+4
+:::
+::: {.metric-label}
+COVID-19 vaccine studies
+:::
+:::
+
+::: {.column width="25%"}
+::: {.big-number}
+158 / 158
+:::
+::: {.metric-label}
+ADaM datasets reproduced
+:::
+:::
+
+::: {.column width="25%"}
+::: {.big-number}
+16,119
+:::
+::: {.metric-label}
+ADaM columns reproduced
+:::
+:::
+
+::: {.column width="25%"}
+::: {.big-number}
+25,210
+:::
+::: {.metric-label}
+Define-XML elements reproduced
+:::
+:::
+::::
+
+::: {.roles}
+| Study | Sponsor | ADaM datasets | ADaM columns | Define-XML elements |
+| --- | --- | --- | --- | --- |
+| **mRNA-1273-P201** | Moderna | 30 / 30 | 2,569 / 2,569 | 4,091 / 4,091 |
+| **mRNA-1273-P301** | Moderna | 54 / 54 | 5,306 / 5,306 | 7,671 / 7,671 |
+| **BNT162-01** | Pfizer/BioNTech | 14 / 14 | 1,448 / 1,448 | 2,846 / 2,846 |
+| **C4591001** | Pfizer/BioNTech | 60 / 60 | 6,796 / 6,796 | 10,602 / 10,602 |
+:::
+
+Note: pending human review.
+Agreement is not validation ([Results](https://rconsortium.github.io/submissions-pilot7-synthetic-data/phmpt/))
+
 # Case study: reviewing benchmarks {background-color="#385898"}
 
 ::: {.section-brief}
