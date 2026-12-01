@@ -15,6 +15,9 @@ was on 2026-11-11 (`index.qmd`, `custom.css`, `title-slide.html` and
 - Eric presents Part 2 and co-presents the case study, the parts Jimeng Sun
   had in Boston;
 - `custom.css` sets the long title smaller on the title slide;
+- a "Pilot 7: real submissions from PHMPT" slide follows the Pilot 5
+  performance slide in Benchmarks, with the results by study from the
+  [PHMPT reproduction](https://rconsortium.github.io/submissions-pilot7-synthetic-data/phmpt/results/#by-study)
 - Part 2 is this deck's own content, below.
 
 To carry later ASA Boston changes over, copy those files again and reapply
