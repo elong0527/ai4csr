@@ -1331,8 +1331,24 @@ top: -0.8em;
 grid-template-columns: repeat(5, 1fr);
 }
 
-.reveal .flow.flow-4 {
-grid-template-columns: repeat(4, 1fr);
+.reveal .flow-step.eval {
+background: #f3e5f5;
+border: 2px solid #8e24aa;
+color: #6a1b9a;
+}
+.reveal .flow-step.eval .tag { color: #6a1b9a; }
+
+.reveal .feedback-loop {
+background: #f3e5f5;
+border: 1.5px solid #8e24aa;
+border-radius: 8px;
+color: #6a1b9a;
+font-size: 0.62em;
+font-weight: 700;
+margin: 0.5em auto 0;
+max-width: 48em;
+padding: 0.4em 1em;
+text-align: center;
 }
 
 .reveal .ai-native {
@@ -2488,35 +2504,39 @@ margin-right: 0; }
 </ol>
 </div></div>
 </section>
-<section id="one-folder-per-study-one-shape-for-every-study" class="slide level2">
-<h2>One folder per study, one shape for every study</h2>
+<section id="one-folder-per-study-on-a-shared-aws-platform" class="slide level2">
+<h2>One folder per study, on a shared AWS platform</h2>
 <div class="columns">
 <div class="column" style="width:55%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb2-1"><a href aria-label="1"></a>~/                             workspace root</span>
-<span id="cb2-2"><a href aria-label="2"></a>|-- CLAUDE.md                  workspace rules, read every session</span>
-<span id="cb2-3"><a href aria-label="3"></a>|-- STUDY-001/</span>
-<span id="cb2-4"><a href aria-label="4"></a>|-- STUDY-002/                 one self-contained folder per study</span>
-<span id="cb2-5"><a href aria-label="5"></a>|-- STUDY-003/</span>
-<span id="cb2-6"><a href aria-label="6"></a>|   |-- CLAUDE.md                verified study quirks, auto-loaded here</span>
-<span id="cb2-7"><a href aria-label="7"></a>|   |-- data/&lt;snapshot&gt;/         dated EDC cuts, read-only</span>
-<span id="cb2-8"><a href aria-label="8"></a>|   |-- scripts/                 pipeline, report, weekly refresh</span>
-<span id="cb2-9"><a href aria-label="9"></a>|   |-- output/                  dated reports, publish staging</span>
-<span id="cb2-10"><a href aria-label="10"></a>|   `-- docs/session_log.md      append-only history</span>
-<span id="cb2-11"><a href aria-label="11"></a>|-- .claude/</span>
-<span id="cb2-12"><a href aria-label="12"></a>|   |-- agents/                 separate sub-agent(s) per study</span>
-<span id="cb2-13"><a href aria-label="13"></a>|   |-- skills/                 reusable playbooks</span>
-<span id="cb2-14"><a href aria-label="14"></a>|   `-- hooks/                  session-log enforcement</span>
-<span id="cb2-15"><a href aria-label="15"></a>`-- ...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb2-1"><a href aria-label="1"></a>AWS Cloud                     conceptual illustration</span>
+<span id="cb2-2"><a href aria-label="2"></a>|-- Compute (isolated per user, autoscaled)</span>
+<span id="cb2-3"><a href aria-label="3"></a>|   |-- Alice&#39;s session + AI    own container, own limits</span>
+<span id="cb2-4"><a href aria-label="4"></a>|   `-- Bob&#39;s session + AI      own container, own limits</span>
+<span id="cb2-5"><a href aria-label="5"></a>|</span>
+<span id="cb2-6"><a href aria-label="6"></a>|-- IAM + POSIX / EFS access points</span>
+<span id="cb2-7"><a href aria-label="7"></a>|   |-- home/&lt;user&gt;/              read-write: owner only</span>
+<span id="cb2-8"><a href aria-label="8"></a>|   |-- shared/.../development/   read-write: study team</span>
+<span id="cb2-9"><a href aria-label="9"></a>|   `-- shared/.../production/    read-only; write via QC gate</span>
+<span id="cb2-10"><a href aria-label="10"></a>|</span>
+<span id="cb2-11"><a href aria-label="11"></a>`-- Storage</span>
+<span id="cb2-12"><a href aria-label="12"></a>    |-- EFS  shared/studies/STUDY-001/</span>
+<span id="cb2-13"><a href aria-label="13"></a>    |   |-- development/  raw -&gt; sdtm -&gt; adam -&gt; qc</span>
+<span id="cb2-14"><a href aria-label="14"></a>    |   |-- [[ QC-reviewed promotion ]]</span>
+<span id="cb2-15"><a href aria-label="15"></a>    |   |-- production/   adam, logs   (audit-logged)</span>
+<span id="cb2-16"><a href aria-label="16"></a>    |   `-- git/study-code.git         central bare repo</span>
+<span id="cb2-17"><a href aria-label="17"></a>    `-- EBS  home/</span>
+<span id="cb2-18"><a href aria-label="18"></a>        |-- alice/STUDY-001/        personal git clone</span>
+<span id="cb2-19"><a href aria-label="19"></a>        `-- bob/STUDY-001/          personal git clone</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column" style="width:45%;">
 <ul>
-<li><strong>Self-contained.</strong> A study owns its data, scripts, outputs, and docs.</li>
-<li><strong>Isolated.</strong> Nothing leaks between studies: one study’s quirks, fixes, and history never enter another’s context.</li>
-<li><strong>Separate sub-agents per study.</strong> Each study gets its own agent — often more than one, e.g. build and validate — so its context only ever holds that study’s facts.</li>
-<li><strong>Repeatable.</strong> A new study is the same shape, copied.</li>
+<li><strong>Self-contained per study, shared by the team.</strong> Each study still owns its data, scripts, and history — now on storage sized for many users and many studies at once.</li>
+<li><strong>Isolated compute per user.</strong> No shared box to contend for; one user’s heavy job can’t starve another’s session.</li>
+<li><strong>Access-controlled, not just folder-shaped.</strong> IAM + POSIX gates who can read/write home, development, and production separately.</li>
+<li><strong>Production is a gate, not a folder an agent writes to.</strong> Promotion out of development is a reviewed QC step.</li>
 </ul>
 </div></div>
 <blockquote>
-<p>Physical isolation is what makes the context isolation reliable: an agent working in <code>STUDY-003/</code> cannot accidentally see <code>STUDY-001/</code>’s data, fixes, or history.</p>
+<p>Physical isolation plus access control is what makes context isolation reliable at platform scale: an agent in Alice’s session cannot reach Bob’s data, or write into production directly.</p>
 </blockquote>
 </section>
 <section id="initialize-with-one-prompt" class="slide level2">
@@ -2705,12 +2725,15 @@ margin-right: 0; }
 <p>Summary 🤖🛠 <span class="small">updates + data issues</span></p>
 </div>
 </div>
-<div class="flow flow-4">
+<div class="flow flow-5">
 <div class="flow-step validate fragment">
 <p>Validate 🤖🔍 <span class="small">recompute from raw</span> <span class="tag">skill ref: validation</span></p>
 </div>
 <div class="flow-step adjudicate fragment">
 <p>Adjudicate 🤖⚖️ <span class="small">resolve flagged items</span> <span class="tag">skill ref: validation</span></p>
+</div>
+<div class="flow-step eval fragment">
+<p>Eval 🤖🎯 <span class="small">vs. benchmark cases</span> <span class="tag">miss → loop back</span></p>
 </div>
 <div class="flow-step fragment">
 <p>Publish 🤖 <span class="small">one stable URL</span></p>
@@ -2718,6 +2741,9 @@ margin-right: 0; }
 <div class="flow-step fragment">
 <p>Notify 🤖 <span class="small">reviewers alerted</span></p>
 </div>
+</div>
+<div class="feedback-loop fragment">
+<p>↻ Output misses expectation → agents go back, find why, fix, re-run: a feedback loop</p>
 </div>
 <div class="audit-bar fragment">
 <p>Git + session log — every step logged</p>
@@ -2961,6 +2987,13 @@ margin-right: 0; }
 <li><strong>Use skills to sharpen the domain-specific context an agent gets.</strong> The group sequential design skill encoded what inputs to collect, in what order, and how to compute and verify the result — my design philosophy, made reusable.</li>
 <li><strong>Agents like Claude Code ship a built-in skill for building skills.</strong> skill-creator interviews you, drafts the <code>SKILL.md</code>, and tests it — you don’t start from a blank page.</li>
 <li><strong>Build a benchmark for any mission-critical skill — don’t assume it helps.</strong> With-vs-without, like TrialDesignBench did here: 90% vs. 62%.</li>
+</ul>
+</section>
+<section id="final-thoughts" class="slide level2">
+<h2>Final thoughts</h2>
+<ul>
+<li><strong>Build an evaluation-driven development framework.</strong> Treat the benchmark like an RL environment: the cases define what “meets expectation” means, and development runs against them until it does.</li>
+<li><strong>Build high-quality domain-specific data.</strong> Models get stronger on their own; domain knowledge is what we add. Data that captures it — protocols, SAPs, rubrics, worked cases — serves both evaluation and the context agents develop from.</li>
 </ul>
 </section></section>
 <section>
