@@ -2589,14 +2589,14 @@ margin-right: 0; }
 <tr class="odd">
 <td><strong>Platform system log</strong></td>
 <td>Who was in the system, and when?</td>
-<td>The platform itself (e.g. Workbench), independent of the agent</td>
+<td>The platform itself, independent of the agent</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
 <p>No single layer has to be trusted alone: what the agent changed, why it changed it, and who could have touched the system at all — from three different sources.</p>
 </blockquote>
-<p>The platform’s own system log needs no building: logins and sessions are already recorded by the infrastructure (e.g. Posit Workbench), independent of anything the agent does. Git and the session log are what you build on top of it.</p>
+<p>The platform’s own system log needs no building: logins and sessions are already recorded by the infrastructure, independent of anything the agent does. Git and the session log are what you build on top of it.</p>
 </section>
 <section id="git-what-changed" class="slide level2">
 <h2>Git: what changed</h2>
@@ -2612,7 +2612,7 @@ margin-right: 0; }
 <ul>
 <li><strong>Every change is a commit.</strong> Code, <code>CLAUDE.md</code>, skills, specs — one history, diffable and reversible.</li>
 <li><strong>Same discipline as a human PR.</strong> The agent stages named files and writes a message; a human’s say-so is still required for anything destructive — force-push, <code>reset --hard</code>, skipping hooks.</li>
-<li><strong>One source of truth.</strong> The same principle behind yamaa’s version-controlled specification applies to the whole workspace.</li>
+<li><strong>One source of truth.</strong> Code, rules, skills, and specs all live in git, so there is no second copy to drift. If you want to know what the study is today, you read the repo.</li>
 </ul>
 </div></div>
 <blockquote>
