@@ -270,6 +270,7 @@ plain-text specification removes the guesswork.
 - **Bingjun Wang** Genentech
 - **Ming-chun Chen** Summit Therapeutics
 - **Jingwei Xiong** Merck & Co., Inc.
+- **Runcheng Li** Merck & Co., Inc.
 - **Yilong Zhang** BBSW AI Committee
 :::
 
