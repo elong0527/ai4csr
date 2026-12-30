@@ -3,9 +3,6 @@
 "Agentic workflow for CDISC data standardization" -- a presentation
 for the CMAC Biostatistics and Quantitative Science Workshop (2027-01-04).
 
-Started as a copy of [`slds-2026-11-03`](../slds-2026-11-03/), with the
-title, venue and date updated.
-
 [View the rendered slides](https://ai4csr.org/slides/cmac-2027-01-04/)
 
 ## Build
