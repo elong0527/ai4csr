@@ -33,7 +33,9 @@ organizations or institutions.
 - **Peng Zhang** CIMS Global
 - **Bingjun Wang** Genentech
 - **Ming-chun Chen** Summit Therapeutics
-- **Jingwei Xiong** Merck & Co., Inc
+- **Jingwei Xiong** Merck & Co., Inc.
+- **Runcheng Li** Merck & Co., Inc.
+- **Jimeng Sun** UIUC
 - **Yilong Zhang** BBSW AI Committee
 :::
 
