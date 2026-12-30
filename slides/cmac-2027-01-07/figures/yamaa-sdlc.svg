@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1230" height="440" viewBox="0 0 1230 440" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E4E70"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e65100"/></marker>
+  </defs>
+  <rect width="1230" height="440" fill="#ffffff"/>
+
+  <!-- Legend -->
+  <line x1="948" y1="26" x2="988" y2="26" stroke="#2E4E70" stroke-width="3" marker-end="url(#ab)"/>
+  <text x="998" y="31" font-size="16" font-weight="bold" fill="#2E4E70">Human</text>
+  <line x1="1088" y1="26" x2="1128" y2="26" stroke="#e65100" stroke-width="3" marker-end="url(#ao)"/>
+  <text x="1138" y="31" font-size="16" font-weight="bold" fill="#e65100">AI</text>
+
+  <!-- Band 1: Without yamaa -->
+  <text x="24" y="135" font-size="22" font-weight="bold" fill="#222">Without</text>
+  <text x="24" y="162" font-size="22" font-weight="bold" fill="#222">yamaa</text>
+
+  <!-- Orange AI rework arcs routed cleanly above stage labels -->
+  <path d="M725,92 Q610,48 495,92" fill="none" stroke="#e65100" stroke-width="2.4" marker-end="url(#ao)"/>
+  <path d="M485,92 Q380,52 275,92" fill="none" stroke="#e65100" stroke-width="2.4" marker-end="url(#ao)"/>
+  <text x="500" y="55" font-size="14" font-weight="bold" fill="#e65100" text-anchor="middle">AI iterates on code and outputs</text>
+
+  <!-- Stage labels above spine -->
+  <text x="275" y="118" font-size="19" font-weight="bold" fill="#17243b" text-anchor="middle">Plan</text>
+  <text x="495" y="118" font-size="19" font-weight="bold" fill="#17243b" text-anchor="middle">Develop</text>
+  <text x="725" y="118" font-size="19" font-weight="bold" fill="#17243b" text-anchor="middle">Evaluate</text>
+  <text x="945" y="118" font-size="19" font-weight="bold" fill="#17243b" text-anchor="middle">Deploy</text>
+
+  <!-- Horizontal spine -->
+  <line x1="286" y1="142" x2="932" y2="142" stroke="#2E4E70" stroke-width="3" marker-end="url(#ab)"/>
+  <circle cx="275" cy="142" r="11" fill="#ffffff" stroke="#2E4E70" stroke-width="3"/>
+  <circle cx="495" cy="142" r="9" fill="#2E4E70"/>
+  <circle cx="725" cy="142" r="9" fill="#2E4E70"/>
+  <circle cx="945" cy="142" r="9" fill="#2E4E70"/>
+
+  <!-- Branch to two divergent output boxes -->
+  <path d="M954,142 L1010,112" fill="none" stroke="#2E4E70" stroke-width="2.5" marker-end="url(#ab)"/>
+  <path d="M954,142 L1010,174" fill="none" stroke="#2E4E70" stroke-width="2.5" marker-end="url(#ab)"/>
+  <rect x="1015" y="88" width="190" height="46" rx="8" fill="#e3f2fd" stroke="#7ea4c8" stroke-width="2"/>
+  <line x1="1032" y1="104" x2="1152" y2="104" stroke="#7ea4c8" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="1032" y1="118" x2="1126" y2="118" stroke="#7ea4c8" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="1015" y="150" width="190" height="46" rx="8" fill="#bbdefb" stroke="#2E4E70" stroke-width="2"/>
+  <line x1="1032" y1="166" x2="1170" y2="166" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="1032" y1="180" x2="1110" y2="180" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="1110" y="216" font-size="14" fill="#555" text-anchor="middle">Output datasets</text>
+
+  <!-- Rework loop below spine -->
+  <path d="M1012,184 Q645,232 280,158" fill="none" stroke="#e65100" stroke-width="2.2" stroke-dasharray="7,5" marker-end="url(#ao)"/>
+  <rect x="546" y="191" width="218" height="22" rx="4" fill="#ffffff"/>
+  <text x="655" y="207" font-size="14" font-weight="bold" fill="#e65100" text-anchor="middle">Review and resolve every run</text>
+
+  <!-- Divider -->
+  <line x1="24" y1="240" x2="1206" y2="240" stroke="#dce4f0" stroke-width="1.5"/>
+
+  <!-- Band 2: With yamaa -->
+  <text x="24" y="334" font-size="22" font-weight="bold" fill="#1565c0">With</text>
+  <text x="24" y="361" font-size="22" font-weight="bold" fill="#1565c0">yamaa</text>
+
+  <!-- Highlighted Plan container -->
+  <rect x="175" y="260" width="325" height="142" rx="14" fill="#eef5fd" stroke="#1e88e5" stroke-width="2.5"/>
+  <text x="337" y="287" font-size="19" font-weight="bold" fill="#1565c0" text-anchor="middle">Plan</text>
+
+  <rect x="196" y="305" width="96" height="32" rx="16" fill="#2E4E70"/>
+  <text x="244" y="326" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">Human</text>
+  <rect x="196" y="350" width="96" height="32" rx="16" fill="#e65100"/>
+  <text x="244" y="371" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">AI</text>
+
+  <line x1="294" y1="321" x2="342" y2="337" stroke="#2E4E70" stroke-width="2.5" marker-end="url(#ab)"/>
+  <line x1="294" y1="366" x2="342" y2="352" stroke="#e65100" stroke-width="2.5" marker-end="url(#ao)"/>
+
+  <rect x="346" y="308" width="132" height="72" rx="10" fill="#fff8e1" stroke="#f59e0b" stroke-width="2.5"/>
+  <text x="412" y="340" font-size="17" font-weight="bold" fill="#b45309" text-anchor="middle">YAML</text>
+  <text x="412" y="362" font-size="17" font-weight="bold" fill="#b45309" text-anchor="middle">spec</text>
+
+  <!-- Stage labels above deterministic spine -->
+  <text x="615" y="316" font-size="19" font-weight="bold" fill="#17243b" text-anchor="middle">Develop</text>
+  <text x="785" y="316" font-size="19" font-weight="bold" fill="#17243b" text-anchor="middle">Evaluate</text>
+  <text x="945" y="316" font-size="19" font-weight="bold" fill="#17243b" text-anchor="middle">Deploy</text>
+
+  <!-- Deterministic straight spine -->
+  <line x1="502" y1="340" x2="1009" y2="340" stroke="#2E4E70" stroke-width="3" marker-end="url(#ab)"/>
+  <circle cx="615" cy="340" r="9" fill="#2E4E70"/>
+  <circle cx="785" cy="340" r="9" fill="#2E4E70"/>
+  <circle cx="945" cy="340" r="9" fill="#2E4E70"/>
+
+  <!-- Single reproducible output box -->
+  <rect x="1015" y="312" width="190" height="56" rx="10" fill="#2E4E70" stroke="#2E4E70" stroke-width="2"/>
+  <line x1="1032" y1="332" x2="1156" y2="332" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="1032" y1="348" x2="1120" y2="348" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="1110" y="390" font-size="14" font-weight="bold" fill="#1565c0" text-anchor="middle">Output datasets</text>
+  <text x="1110" y="408" font-size="13" fill="#555" text-anchor="middle">(reproducible)</text>
+
+  <!-- Feedback arc back into Plan -->
+  <path d="M1015,362 C880,432 520,432 412,404" fill="none" stroke="#e65100" stroke-width="2.2" stroke-dasharray="7,5" marker-end="url(#ao)"/>
+  <rect x="612" y="403" width="212" height="22" rx="4" fill="#ffffff"/>
+  <text x="718" y="419" font-size="14" font-weight="bold" fill="#e65100" text-anchor="middle">Update spec once if needed</text>
+</svg>
