@@ -1,4 +1,4 @@
-/* Single style file for the cmac-2027-01-04 deck. Copied from the
+/* Single style file for the cmac-2027-01-07 deck. Copied from the
    slds-2026-11-03 deck. Plain CSS on purpose: this Quarto version
    silently drops theme files that use the scss:defaults / scss:rules layer
    markers, so all deck styling is spelled out here as CSS and loaded via
@@ -417,4 +417,35 @@ img.title-logo {
 .perf-callouts .metric-label {
   font-size: 0.95rem;
   margin-top: 0.15rem;
+}
+
+/* R Consortium pilots: hex stickers centered in rows, each with its
+   pilot name and years. Each sticker links to its pilot's page. */
+.reveal .hex-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em 1.6em;
+  justify-content: center;
+  margin-top: 0.3em;
+}
+
+.reveal .hex-grid .hex-item {
+  font-size: 0.8em;
+  line-height: 1.2;
+  text-align: center;
+  width: 8em;
+}
+
+.reveal .hex-grid .hex-item p {
+  margin: 0;
+}
+
+.reveal .hex-grid .hex-item img {
+  height: 110px;
+  margin: 0 auto 0.15em;
+}
+
+.reveal .hex-grid .hex-item p:last-child {
+  color: var(--yamaa-muted);
+  font-size: 0.85em;
 }

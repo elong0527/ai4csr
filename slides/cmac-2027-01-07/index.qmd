@@ -2,7 +2,7 @@
 title: "Agentic workflow for CDISC data standardization"
 subtitle: "CMAC Biostatistics and Quantitative Science Workshop"
 author: "Yilong Zhang"
-date: "2027-01-04"
+date: "2027-01-07"
 embed-resources: true
 format:
   revealjs:
@@ -175,6 +175,77 @@ Inheritance reduces duplication while keeping every resolved study specification
 <iframe class="benchmark-embed" src="https://elong0527.github.io/yamaa/benchmark/adam-adsl-age-group.html" title="Age Groups benchmark dashboard"></iframe>
 
 Scroll inside the frame to explore the spec, inputs, and golden output.
+
+## Open source has reached the regulators
+
+- The R Consortium Submissions Working Group engages directly with the FDA.
+  + Seven pilots demonstrate best practices for FDA submissions using R.
+
+:::::::: {.hex-grid}
+::: {.hex-item}
+[![](https://rconsortium.github.io/submissions-wg/hexes/pilot%201@2x.png)](https://rconsortium.github.io/submissions-wg/pilot1.html)
+
+**Pilot 1**
+
+2021 -- 2022
+:::
+
+::: {.hex-item}
+[![](https://rconsortium.github.io/submissions-wg/hexes/pilot%202_1@2x.png)](https://rconsortium.github.io/submissions-wg/pilot2.html)
+
+**Pilot 2**
+
+2022 -- 2024
+:::
+
+::: {.hex-item}
+[![](https://rconsortium.github.io/submissions-wg/hexes/pilot%203@2x.png)](https://rconsortium.github.io/submissions-wg/pilot3.html)
+
+**Pilot 3**
+
+2023 -- 2024
+:::
+
+::: {.hex-item}
+[![](https://rconsortium.github.io/submissions-wg/hexes/pilot%204a_1@2x.png)](https://rconsortium.github.io/submissions-wg/pilot4.html)
+
+**Pilot 4a**
+
+2024 -- 2025
+:::
+
+::: {.hex-item}
+[![](https://rconsortium.github.io/submissions-wg/hexes/pilot%204b@2x.png)](https://rconsortium.github.io/submissions-wg/pilot4.html)
+
+**Pilot 4b**
+
+2024 -- 2025
+:::
+
+::: {.hex-item}
+[![](https://rconsortium.github.io/submissions-wg/hexes/pilot%205@2x.png)](https://rconsortium.github.io/submissions-pilot5-website/)
+
+**Pilot 5**
+
+2025 -- 2026
+:::
+
+::: {.hex-item}
+[![](https://rconsortium.github.io/submissions-wg/hexes/pilot%206.svg)](https://rconsortium.github.io/submissions-wg/pilot6.html)
+
+**Pilot 6**
+
+2026 -- ongoing
+:::
+
+::: {.hex-item}
+[![](https://rconsortium.github.io/submissions-wg/hexes/pilot%207.svg)](https://rconsortium.github.io/submissions-wg/pilot7.html)
+
+**Pilot 7**
+
+2026 -- ongoing
+:::
+::::::::
 
 ## RConsortium Pilot 7: full studies
 
