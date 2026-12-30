@@ -362,7 +362,7 @@ Agent: opencode-v2 2.6.7. Model: opencode-go/muse-ember-1.1 (max), Dec 29 2026. 
 - Reduce human review effort.
 - Leverage organization templates.
 - Capture business rules that AI agents can apply.
-- Move human and AI agents collaboration at the planning stage.
+- Move human--AI collaboration to the planning stage.
 
 ## yamaa: collaboration at the planning stage
 
@@ -453,7 +453,7 @@ datasets value by value.
 
 ![](figures/evaluate-trial.svg){fig-alt="Benchmark framed as a clinical trial: objective tests whether an AI agent can derive SDTM and ADaM datasets across 205 sampled yamaa tasks in three prompt-completeness arms (Full, Conventions, Brief) with 5 attempts each, evaluated by cell-by-cell match against expected output."}
 
-## yamaa: benchmarks
+## yamaa: benchmarks {.benchmarks-slide}
 
 ::: {.columns}
 ::: {.column width="33%"}
@@ -474,9 +474,41 @@ datasets value by value.
 
 * [Explore all benchmarks](https://elong0527.github.io/yamaa/benchmark/).
 
-<iframe class="benchmark-embed" src="https://elong0527.github.io/yamaa/benchmark/adam-adsl-age-group.html" title="Age Groups benchmark dashboard"></iframe>
+:::: {.benchmark-preview}
+::: {.benchmark-panel}
+<div class="benchmark-panel-title">Example spec: <code>adam-adsl-age-group</code></div>
 
-Scroll inside the frame to explore the spec, inputs, and golden output.
+```yaml
+- name: AGEGR1
+  type: str
+  derivation:
+    case:
+      - when: "AGE < 18"
+        then: "'<18'"
+      - when: "AGE >= 18 AND AGE <= 64"
+        then: "'18-64'"
+      - when: "AGE > 64"
+        then: "'>64'"
+# Missing AGE stays blank; AGEGR1N
+# maps 1, 2, 3, otherwise null.
+# verifications: row_count min 10, max 10
+```
+:::
+
+::: {.benchmark-panel}
+<div class="benchmark-panel-title">Expected output (boundary cases)</div>
+
+| USUBJID | AGE | AGEGR1 | AGEGR1N |
+| --- | ---: | :---: | ---: |
+| `YAMAA-01-102` | 17 | `<18` | 1 |
+| `YAMAA-01-103` | 18 | `18-64` | 2 |
+| `YAMAA-01-106` | 64 | `18-64` | 2 |
+| `YAMAA-01-107` | 65 | `>64` | 3 |
+| `YAMAA-01-110` | -- | -- | -- |
+
+[Open interactive dashboard (full spec, inputs, golden output)](https://elong0527.github.io/yamaa/benchmark/adam-adsl-age-group.html)
+:::
+::::
 
 ## R Consortium Pilot 7: whole-study evaluation {#pilot-7-whole-study-evaluation .pilot7}
 
@@ -490,7 +522,7 @@ evaluates end-to-end agentic standardization across 10 full studies.
 10
 :::
 ::: {.metric-label}
-full studies across 4 sources
+full studies across 5 sources
 :::
 :::
 
@@ -705,8 +737,8 @@ Source: Anthropic, [The path to an AI-native SDLC: where and how to start](https
 
 ## How to contribute
 
-* RConsortium / BBSW
-  - [Submission working group Pilot7](https://rconsortium.github.io/submissions-wg/pilot7.html)
+* R Consortium / BBSW
+  - [Submission working group Pilot 7](https://rconsortium.github.io/submissions-wg/pilot7.html)
   - [Review guide, now focused on Pilot 5](https://github.com/RConsortium/submissions-pilot7-synthetic-data/pull/171)
   - [Slack channel / Regular Meetings](https://rconsortium.github.io/submissions-wg/join.html)
 
