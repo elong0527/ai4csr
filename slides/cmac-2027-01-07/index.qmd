@@ -27,6 +27,100 @@ The views and opinions expressed in this presentation are those of the
 individual presenter. They do not represent those of their affiliated
 organizations or institutions.
 
+## Previous Work {.prev-work}
+
+:::::::: {.prev-work-grid}
+::::: {.book-card}
+::: {.book-cover}
+[![R for Clinical Study Reports and Submission](https://r4csr.org/assets/cover.png)](https://r4csr.org/)
+:::
+
+::: {.book-title}
+[r4csr.org](https://r4csr.org/)
+:::
+
+::: {.book-year}
+2021 -- 2023
+:::
+
+:::: {.book-tools}
+::: {.tool-item}
+[![r2rtf](https://merck.github.io/r2rtf/logo.png)](https://merck.github.io/r2rtf/)
+
+[r2rtf](https://merck.github.io/r2rtf/)
+:::
+
+::: {.tool-item}
+[![pkglite](https://merck.github.io/pkglite/logo.png)](https://merck.github.io/pkglite/)
+
+[pkglite](https://merck.github.io/pkglite/)
+:::
+::::
+:::::
+
+::::: {.book-card}
+::: {.book-cover}
+[![Python for Clinical Study Reports and Submission](https://pycsr.org/assets/cover.jpg)](https://pycsr.org/)
+:::
+
+::: {.book-title}
+[pycsr.org](https://pycsr.org/)
+:::
+
+::: {.book-year}
+2024 -- 2026
+:::
+
+:::: {.book-tools}
+::: {.tool-item}
+[![rtflite](https://pharmaverse.github.io/rtflite/assets/logo.png)](https://pharmaverse.github.io/rtflite/)
+
+[rtflite](https://pharmaverse.github.io/rtflite/)
+:::
+
+::: {.tool-item}
+[![pkglite](https://pharmaverse.github.io/py-pkglite/assets/logo.png)](https://pharmaverse.github.io/py-pkglite/)
+
+[pkglite](https://pharmaverse.github.io/py-pkglite/)
+:::
+::::
+:::::
+
+::::: {.book-card}
+::: {.book-cover}
+[![AI-First Workflows for Clinical Study Reporting](../../assets/cover.jpg)](https://ai4csr.org/)
+:::
+
+::: {.book-title}
+[ai4csr.org](https://ai4csr.org/)
+:::
+
+::: {.book-year}
+2026 -- ongoing
+:::
+
+:::: {.book-tools}
+::: {.tool-item}
+[![yamaa](../assets/images/yamaa-logo.jpeg)](https://elong0527.github.io/yamaa/)
+
+[yamaa](https://elong0527.github.io/yamaa/)
+:::
+
+::: {.tool-item}
+[![pharma-skills](https://avatars.githubusercontent.com/u/15366137?v=4)](https://github.com/RConsortium/pharma-skills)
+
+[pharma-skills](https://github.com/RConsortium/pharma-skills)
+:::
+
+::: {.tool-item}
+[![pilot7](https://rconsortium.github.io/submissions-wg/hexes/pilot%207.svg)](https://rconsortium.github.io/submissions-wg/pilot7.html)
+
+[pilot7](https://rconsortium.github.io/submissions-wg/pilot7.html)
+:::
+::::
+:::::
+::::::::
+
 ## Contributors {.center}
 
 ::: {.center-body-left}
