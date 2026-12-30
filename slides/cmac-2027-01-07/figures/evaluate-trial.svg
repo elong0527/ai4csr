@@ -14,17 +14,17 @@
   <rect x="16" y="116" width="200" height="330" rx="12" fill="#ffffff" stroke="#b0bec5" stroke-width="2"/>
   <text x="32" y="152" font-size="22" font-weight="bold" fill="#37474f">Population</text>
   <line x1="32" y1="168" x2="200" y2="168" stroke="#b0bec5" stroke-width="1.5"/>
-  <text x="32" y="192" font-size="12" font-weight="bold" fill="#546e7a" letter-spacing="1">TARGET</text>
+  <text x="32" y="192" font-size="13" font-weight="bold" fill="#546e7a" letter-spacing="1">TARGET</text>
   <text x="32" y="214" font-size="15" fill="#222">SDTM and ADaM</text>
   <text x="32" y="234" font-size="15" fill="#222">derivations in</text>
   <text x="32" y="254" font-size="15" fill="#222">real studies</text>
   <line x1="60" y1="266" x2="60" y2="292" stroke="#78909c" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#ar)"/>
-  <text x="74" y="284" font-size="13" fill="#777" font-style="italic">sampled</text>
-  <text x="32" y="316" font-size="12" font-weight="bold" fill="#546e7a" letter-spacing="1">SAMPLE</text>
+  <text x="74" y="284" font-size="14" fill="#777" font-style="italic">sampled</text>
+  <text x="32" y="316" font-size="13" font-weight="bold" fill="#546e7a" letter-spacing="1">SAMPLE</text>
   <text x="32" y="346" font-size="26" font-weight="bold" fill="#17243b">205 tasks</text>
   <text x="32" y="370" font-size="15" fill="#222">from the yamaa</text>
   <text x="32" y="390" font-size="15" fill="#222">benchmarks</text>
-  <text x="32" y="432" font-size="13" fill="#777">Curated, not random</text>
+  <text x="32" y="432" font-size="14" fill="#777">Curated, not random</text>
 
   <path d="M218,317 H268" fill="none" stroke="#444" stroke-width="2.5" marker-end="url(#ar)"/>
   <path d="M236,317 V255 H268" fill="none" stroke="#444" stroke-width="2.5" marker-end="url(#ar)"/>
@@ -41,7 +41,7 @@
   <text x="290" y="323" font-size="18" font-weight="bold" fill="#1565c0">Conventions prompt</text>
   <rect x="272" y="354" width="268" height="50" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2.5"/>
   <text x="290" y="385" font-size="18" font-weight="bold" fill="#1565c0">Brief prompt</text>
-  <text x="272" y="432" font-size="13" fill="#777">Same agent and model; 5 attempts each</text>
+  <text x="272" y="432" font-size="14" fill="#777">Same agent and model; 5 runs</text>
 
   <path d="M540,255 H572 V317" fill="none" stroke="#444" stroke-width="2.5"/>
   <path d="M540,379 H572 V317" fill="none" stroke="#444" stroke-width="2.5"/>
@@ -53,7 +53,7 @@
   <text x="612" y="198" font-size="20" font-weight="bold" fill="#6a1b9a">Cell-by-cell match</text>
   <text x="612" y="220" font-size="15" fill="#222">with the expected output</text>
   <rect x="612" y="234" width="228" height="84" rx="10" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
-  <text x="626" y="256" font-size="12" font-weight="bold" fill="#2e7d32" letter-spacing="1">REFERENCE STANDARD</text>
+  <text x="626" y="256" font-size="13" font-weight="bold" fill="#2e7d32" letter-spacing="1">REFERENCE STANDARD</text>
   <text x="626" y="280" font-size="15" fill="#222">Authored independently</text>
   <text x="626" y="300" font-size="15" fill="#222">of any agent</text>
   <circle cx="626" cy="346" r="12" fill="#2e7d32"/>
@@ -62,7 +62,7 @@
   <circle cx="626" cy="380" r="12" fill="#c62828"/>
   <text x="626" y="385" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">0</text>
   <text x="646" y="385" font-size="15" fill="#222">otherwise</text>
-  <text x="612" y="432" font-size="13" fill="#777">Code-based: no model judgment</text>
+  <text x="612" y="432" font-size="14" fill="#777">Code-based: no LLM judge</text>
 
   <line x1="858" y1="317" x2="892" y2="317" stroke="#444" stroke-width="2.5" marker-end="url(#ar)"/>
 
@@ -81,6 +81,6 @@
   <text x="1198" y="330" font-size="15" fill="#222" text-anchor="end">22 / 205 (10.7%)</text>
   <rect x="912" y="340" width="286" height="16" rx="3" fill="#eceff1"/>
   <rect x="912" y="340" width="30.7" height="16" rx="3" fill="#2e7d32"/>
-  <text x="912" y="412" font-size="13" fill="#777">R shown (pass<tspan baseline-shift="super" font-size="10">5</tspan>); Python and</text>
-  <text x="912" y="432" font-size="13" fill="#777">opensas are in the earlier table</text>
+  <text x="912" y="410" font-size="14" fill="#777">R shown (pass<tspan baseline-shift="super" font-size="10">5</tspan>); Python and</text>
+  <text x="912" y="432" font-size="14" fill="#777">opensas are in the earlier table</text>
 </svg>

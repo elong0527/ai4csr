@@ -23,9 +23,11 @@ title-slide-attributes:
 
 ## Disclaimer
 
+::: {.center-body}
 The views and opinions expressed in this presentation are those of the
 individual presenter. They do not represent those of their affiliated
 organizations or institutions.
+:::
 
 ## Towards AI-First and Language Agnostic {.prev-work}
 
@@ -273,7 +275,7 @@ You have been hired by the CMO to build a biometrics group.
 
 > Let's design an AI-first workflow for CDISC data standardization.
 
-![](../assets/diagrams/ai-first-cdisc-problem.svg){fig-alt="CDISC standardization problem: EDC data is the confirmed source, while protocol, annotated CRF, SAP, specification, SOP, and templates are candidate inputs aligned via meetings and messages to produce candidate SDTM, ADaM, and Define-XML outputs."}
+![](figures/ai-first-cdisc-problem.svg){fig-alt="CDISC standardization problem: EDC data is the confirmed source, while protocol, annotated CRF, SAP, specification, SOP, and templates are candidate inputs aligned via meetings and messages to produce candidate SDTM, ADaM, and Define-XML outputs."}
 
 ## Opinionated proposal
 
@@ -311,12 +313,17 @@ From an FDA [warning letter](https://www.fda.gov/inspections-compliance-enforcem
 
 > "you must review the AI-generated documents to ensure they were accurate and actually compliant..."
 
-## One root cause
+## One root cause {.root-cause}
 
-* The user prompt leaves business rules implicit, so agents must infer them.
-* Business rules can differ from language defaults, e.g.:
-  * [R](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Round.html) and [Python](https://docs.python.org/3/library/functions.html#round) round ties to even.
-  * [SAS](https://documentation.sas.com/api/docsets/lrcon/9.4/content/lrcon.pdf) compares missing numeric values as lower than non-missing values.
+The user prompt leaves business rules implicit, so agents may infer them from
+language defaults that disagree across statistical environments:
+
+| Example | [R](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Round.html) | [Python](https://docs.python.org/3/library/functions.html#round) | [SAS](https://documentation.sas.com/api/docsets/lrcon/9.4/content/lrcon.pdf) |
+| --- | --- | --- | --- |
+| **Round `2.5`** | `2` (ties to even) | `2` (ties to even) | `3` (half away from zero) |
+| **Missing `< 0`** | `NA` (`NA < 0`) | `False` (`NaN < 0`) | `TRUE` (`. < 0`) |
+
+> Without an explicit rule, the same prompt yields different outputs across languages.
 
 ## Evidence: prompt completeness decides success {.evidence-table}
 
@@ -332,10 +339,9 @@ From an FDA [warning letter](https://www.fda.gov/inspections-compliance-enforcem
 | | Conventions | 54 (26.3%) | 55 (26.8%) | 57 (27.8%) |
 | | Brief | 27 (13.2%) | 22 (10.7%) | 22 (10.7%) |
 
-::: {style="font-size: 72%;"}
-Same 205 tasks, same agent, 5 attempts. Only the prompt changed.<br>
-pass@5: passed at least 1 of 5; Mean: average per attempt; pass\^5: passed all 5.<br>
-Agent: opencode-v2 2.6.7. Model: opencode-go/muse-ember-1.1 (max), Dec 29 2026. opensas: <https://github.com/kirha-ai/opensas>
+::: {.evidence-note}
+Same 205 tasks, same agent (`opencode-v2 2.6.7`, `muse-ember-1.1`, Dec 29 2026), 5 attempts; only the prompt changed.<br>
+`pass@5`: >= 1 of 5 passed; `Mean`: avg per attempt; `pass^5`: all 5 passed. `opensas`: <https://github.com/kirha-ai/opensas>
 :::
 
 ## Mean arterial pressure: three prompts {#example-mean-arterial-pressure-the-three-prompts .map-prompts}
@@ -347,7 +353,7 @@ Agent: opencode-v2 2.6.7. Model: opencode-go/muse-ember-1.1 (max), Dec 29 2026. 
 ::: {.map-comparison}
 | Business rule | Full<br>[15/15 pass]{.tier-badge .is-pass} | Conventions<br>[12/15 pass]{.tier-badge .is-mixed} | Brief<br>[0/15 pass]{.tier-badge .is-fail} |
 | --- | :---: | :---: | :---: |
-| **MAP identifiers**<br>`PARAMCD = "MAP"`, `PARAM = "Mean Arterial Pressure (mmHg)"` | [Stated]{.rule-status .is-stated} | [Stated]{.rule-status .is-stated} | [--]{.rule-status .is-omitted} |
+| **MAP identifiers**<br>`PARAMCD = "MAP"`<br>`PARAM = "Mean Arterial Pressure (mmHg)"` | [Stated]{.rule-status .is-stated} | [Stated]{.rule-status .is-stated} | [--]{.rule-status .is-omitted} |
 | **`AVAL` formula & rounding**<br>`(2 * DIABP + SYSBP) / 3`; do not round | [Stated]{.rule-status .is-stated} | [Rounding only]{.rule-status .is-partial} | [--]{.rule-status .is-omitted} |
 | **When to add MAP**<br>Only when both `SYSBP` and `DIABP` are present and non-missing | [Stated]{.rule-status .is-stated} | [--]{.rule-status .is-omitted} | [--]{.rule-status .is-omitted} |
 :::
@@ -357,16 +363,33 @@ Agent: opencode-v2 2.6.7. Model: opencode-go/muse-ember-1.1 (max), Dec 29 2026. 
 [Benchmark example: `adam-advs-map`](https://elong0527.github.io/yamaa/benchmark/adam-advs-map.html)
 :::
 
-## Goal
+## Goal {.goal-slide}
 
-- Reduce human review effort.
-- Leverage organization templates.
-- Capture business rules that AI agents can apply.
-- Move human--AI collaboration to the planning stage.
+:::: {.goal-grid}
+::: {.goal-card}
+<div class="goal-card-title">Reduce human review effort</div>
+Focus expert review on explicit rules rather than repeated code diffs.
+:::
+
+::: {.goal-card}
+<div class="goal-card-title">Leverage organization templates</div>
+Reuse validated company and therapeutic-area standards across studies.
+:::
+
+::: {.goal-card}
+<div class="goal-card-title">Capture executable business rules</div>
+Write domain rules in a structured form that AI agents can apply consistently.
+:::
+
+::: {.goal-card}
+<div class="goal-card-title">Shift collaboration to planning</div>
+Move human--AI collaboration to the planning stage before datasets are built.
+:::
+::::
 
 ## yamaa: collaboration at the planning stage
 
-![](../assets/diagrams/yamaa-sdlc.svg){fig-alt="Human and AI collaborate on a yamaa specification during planning."}
+![](figures/yamaa-sdlc.svg){fig-alt="Human and AI collaborate on a yamaa specification during planning."}
 
 Human and AI review the specification during planning; the engine executes the agreed rules.
 
@@ -422,7 +445,7 @@ The AI agent is probabilistic, so people review the specification. The engine
 that executes it is deterministic: the same specification and inputs give the
 same datasets.
 
-## yamaa: four components
+## yamaa: four components {.components-slide}
 
 | Component | Purpose | Links |
 | --- | --- | --- |
@@ -433,7 +456,7 @@ same datasets.
 
 ## yamaa: inheritance
 
-![](../assets/diagrams/design.svg){fig-alt="Specification inheritance hierarchy: Organization SDTM and ADaM YAML templates inherit downward to Compound templates and Study specifications, with lower scopes overriding explicitly; approved study specs and EDC ODM XML inputs feed deterministic builds of SDTM datasets, ADaM datasets, and Define-XML."}
+![](figures/design.svg){fig-alt="Specification inheritance hierarchy: Organization SDTM and ADaM YAML templates inherit downward to Compound templates and Study specifications, with lower scopes overriding explicitly; approved study specs and EDC ODM XML inputs feed deterministic builds of SDTM datasets, ADaM datasets, and Define-XML."}
 
 Inheritance reduces duplication while keeping every resolved study specification self-contained and reviewable.
 ([example](https://elong0527.github.io/yamaa/benchmark/schema-inheritance.html))
@@ -546,13 +569,13 @@ cells matched (5.47B PHMPT, 13.7M pilot)
 ::::
 
 ::: {.roles}
-| Study source | Data flow | Result |
-| --- | --- | --- |
-| **CDISC Pilot 01** | SDTM -> ADaM | 10 / 10 ADaM datasets match (9.1M cells; 83 findings) |
-| **Submission Pilots 3 & 5** | SDTM -> ADaM | 5 / 5 ADaM datasets match in each (4.6M cells; 70 findings) |
-| **PHMPT (4 COVID-19 trials)** | SDTM -> ADaM + Define-XML | 158 / 158 ADaM datasets match (5.47B cells; 688 findings) |
-| **CAR-T (OpenClinica sample)** | ODM -> SDTM -> ADaM + Define-XML | Real EDC export; no reference; human review |
-| **KN189, KN564 (synthetic)** | ODM -> SDTM -> ADaM + Define-XML | Simulated ODM XML; no reference; human review |
+| Study source | Data flow | ADaM cell match | Define-XML vs. data findings |
+| --- | --- | --- | --- |
+| **CDISC Pilot 01** | SDTM -> ADaM | 10 / 10 (9.1M cells) | 83 flagged |
+| **Submission Pilots 3 & 5** | SDTM -> ADaM | 5 / 5 each (4.6M cells) | 70 flagged |
+| **PHMPT (4 COVID-19 trials)** | SDTM -> ADaM + Define-XML | 158 / 158 (5.47B cells) | 688 flagged |
+| **CAR-T (OpenClinica sample)** | ODM -> SDTM -> ADaM + Define-XML | No reference (real EDC) | Human review |
+| **KN189, KN564 (synthetic)** | ODM -> SDTM -> ADaM + Define-XML | No reference (simulated ODM) | Human review |
 :::
 
 Matching data is not the end: agents flag where Define-XML and the data
@@ -650,31 +673,6 @@ Define-XML elements reproduced
 Note: pending human review.
 Agreement is not validation ([Results](https://rconsortium.github.io/submissions-pilot7-synthetic-data/phmpt/))
 
-## Recommendations {#recommendations-input-and-output .recommendations}
-
-:::: {.rec-grid}
-::: {.rec-card}
-<div class="rec-card-title">Input and Output</div>
-
-- **Plain text** is the input.
-- **Annotated CRF** is an output, not an input.
-- **Excel specification** is an output, not an input.
-- **Communication** costs more than tokens.
-:::
-
-::: {.rec-card}
-<div class="rec-card-title">Starting Point to Try yamaa Internally</div>
-
-1. **Install** the open-source `yamaa` package (Python, R, or CLI) in your internal environment.
-2. **Pick a completed study** with full materials: protocol, SAP, ODM XML, SDTM, ADaM, and Define-XML.
-3. **Reproduce the spec:** ask an AI agent to draft a `yamaa` specification and verify that it reproduces the completed datasets.
-4. **Surface inconsistencies:** once reproduced, ask the agent to compare the verified spec against the study materials to identify discrepancies.
-:::
-::::
-
-> Start on a completed study you already trust: reproduction tests the workflow
-> safely, and inconsistency checks deliver immediate value.
-
 ## Summary of the workflow
 
 ![](../assets/diagrams/workflow-summary.svg){fig-alt="Five-step iterative CDISC workflow: Extract ODM data from EDC on schedule, Draft the study spec with an AI agent from a template, Review derivations and verifications with people and AI, Finalize and tag the spec in version control, and Automate deterministic builds in the engine."}
@@ -682,57 +680,98 @@ Agreement is not validation ([Results](https://rconsortium.github.io/submissions
 People and AI agents collaborate on one version-controlled specification at
 the planning stage, while the study is ongoing.
 
+## Recommendations {#recommendations-input-and-output .recommendations}
+
+> **Plain text is the input:** generate the annotated CRF and Excel
+> specification as outputs.
+
+<div class="rec-section-label">How to Start Internally with yamaa</div>
+
+:::: {.rec-steps}
+::: {.rec-step}
+<div class="rec-step-num">Step 1</div>
+<div class="rec-step-title">Install</div>
+Add open-source `yamaa` internally (R, Python, or CLI).
+:::
+
+::: {.rec-step}
+<div class="rec-step-num">Step 2</div>
+<div class="rec-step-title">Pick a study</div>
+Choose one completed study you already trust.
+:::
+
+::: {.rec-step}
+<div class="rec-step-num">Step 3</div>
+<div class="rec-step-title">Reproduce</div>
+Draft a spec with AI; verify exact cell match.
+:::
+
+::: {.rec-step}
+<div class="rec-step-num">Step 4</div>
+<div class="rec-step-title">Audit</div>
+Cross-check the spec against protocol, SAP, and Define-XML.
+:::
+::::
+
+::: {.rec-takeaway}
+**Communication costs more than tokens:** testing on a completed study is safe
+and surfaces real discrepancies immediately.
+:::
+
 ## From quick prototype to production {#from-quick-prototype-to-production .prod-gap}
 
 > **Benchmark to deployment:** benchmarks assess an agent before adoption;
 > deployment requires onboarding it into an organization's environment
 > (collaborating with [keiji.ai](https://keiji.ai/) on synthetic clinical trial data).
 
-<div class="prod-section-label">Prerequisites for Production</div>
+<div class="prod-section-label">AI Infrastructure for Production</div>
 
 :::: {.prod-prereqs}
 ::: {.prod-box}
-AI Infrastructure
+Identity
 :::
 
 ::: {.prod-box}
-Data Access Control
+Access Control
 :::
 
 ::: {.prod-box}
-Security &amp; Auditability
+Security
 :::
 
 ::: {.prod-box}
-GxP &amp; Quality Governance
+Traceability
+:::
+
+::: {.prod-box}
+Compliance
 :::
 ::::
 
-<div class="prod-section-label">Where and How to Start (Anthropic AI-Native SDLC)</div>
+<div class="prod-section-label">Where and How to Start</div>
 
 :::: {.prod-steps}
 ::: {.prod-step}
 <div class="prod-step-num">Step 1</div>
 <div class="prod-step-title">Agree on targets</div>
-Align on one speed metric, one quality metric, risk tiers, and a small eval set.
+One speed metric, one quality metric, and a small eval set.
 :::
 
 ::: {.prod-step .is-highlight}
-<div class="prod-step-num">Step 2 -- Critical Piece</div>
+<div class="prod-step-num">Step 2 -- Critical</div>
 <div class="prod-step-title">Find the bottleneck</div>
-Map Plan -> Design -> Build -> Test -> Deploy -> Maintain; locate where work waits longest (often review or release evidence once Build speeds up).
+Map the workflow to see where work waits longest (often review).
 :::
 
 ::: {.prod-step}
 <div class="prod-step-num">Step 3</div>
-<div class="prod-step-title">Fix with one team</div>
-Pilot one real change in shadow mode first, measure against baseline, then move to the next bottleneck.
+<div class="prod-step-title">Pilot with one team</div>
+Run in parallel first, measure against baseline, then move to the next.
 :::
 ::::
 
 ::: {.prod-source}
-Don't change everything at once --- fix one bottleneck with one team, then move to the next.
-Source: Anthropic, [The path to an AI-native SDLC: where and how to start](https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start).
+Source: Anthropic, [The path to an AI-native SDLC](https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start).
 :::
 
 ## How to contribute
@@ -755,4 +794,14 @@ Source: Anthropic, [The path to an AI-native SDLC: where and how to start](https
 - **Documentation:** [elong0527.github.io/yamaa](https://elong0527.github.io/yamaa/)
 - **Benchmarks:** [elong0527.github.io/yamaa/benchmark](https://elong0527.github.io/yamaa/benchmark/)
 - **Pilot 7:** [https://rconsortium.github.io/submissions-pilot7-synthetic-data/](https://rconsortium.github.io/submissions-pilot7-synthetic-data/)
-- **Anthropic SDLC:** [The path to an AI-native SDLC](https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start), [AI-Native SDLC Playbook](https://academy.claude.com/courses/ai-native-sdlc-playbook/introduction), [How Anthropic Secures Its AI-Native SDLC](https://claude.com/blog/how-anthropic-secures-its-ai-native-software-development-lifecycle)
+- **Anthropic SDLC:** [The path to an AI-native SDLC](https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start)
+
+## Thank you {.thank-you .center background-color="#385898" data-state="no-corner-logo"}
+
+Questions and discussion
+
+::: {.thank-you-links}
+[ai4csr.org](https://ai4csr.org/) |
+[github.com/elong0527/yamaa](https://github.com/elong0527/yamaa) |
+[R Consortium Pilot 7](https://rconsortium.github.io/submissions-wg/pilot7.html)
+:::

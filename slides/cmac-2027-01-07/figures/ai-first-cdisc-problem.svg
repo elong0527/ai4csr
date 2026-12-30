@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="440" viewBox="0 0 1180 440" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker>
+  </defs>
+  <rect width="1180" height="440" fill="#ffffff"/>
+  <rect x="20" y="10" width="190" height="96" rx="12" fill="#fafafa" stroke="#777" stroke-width="2.5"/>
+  <text x="38" y="36" font-size="17" font-weight="bold" fill="#555">Confirmed source</text>
+  <rect x="34" y="50" width="162" height="44" rx="10" fill="#eceff1" stroke="#777" stroke-width="2.5"/>
+  <text x="115" y="78" font-size="18" text-anchor="middle" font-weight="bold" fill="#222">EDC data</text>
+  <rect x="230" y="10" width="930" height="96" rx="12" fill="#f6fbf6" stroke="#43a047" stroke-width="2" stroke-dasharray="8,5"/>
+  <text x="248" y="36" font-size="17" font-weight="bold" fill="#2e7d32">Candidate input</text>
+  <rect x="244" y="50" width="142" height="44" rx="10" fill="#e8f5e9" stroke="#43a047" stroke-width="2.5"/>
+  <text x="315" y="78" font-size="16" text-anchor="middle" font-weight="bold" fill="#2e7d32">Protocol</text>
+  <rect x="396" y="50" width="142" height="44" rx="10" fill="#e8f5e9" stroke="#43a047" stroke-width="2.5"/>
+  <text x="467" y="78" font-size="16" text-anchor="middle" font-weight="bold" fill="#2e7d32">Annotated CRF</text>
+  <rect x="548" y="50" width="142" height="44" rx="10" fill="#e8f5e9" stroke="#43a047" stroke-width="2.5"/>
+  <text x="619" y="78" font-size="16" text-anchor="middle" font-weight="bold" fill="#2e7d32">SAP</text>
+  <rect x="700" y="50" width="142" height="44" rx="10" fill="#e8f5e9" stroke="#43a047" stroke-width="2.5"/>
+  <text x="771" y="78" font-size="16" text-anchor="middle" font-weight="bold" fill="#2e7d32">Specification</text>
+  <rect x="852" y="50" width="142" height="44" rx="10" fill="#e8f5e9" stroke="#43a047" stroke-width="2.5"/>
+  <text x="923" y="78" font-size="16" text-anchor="middle" font-weight="bold" fill="#2e7d32">SOP</text>
+  <rect x="1004" y="50" width="142" height="44" rx="10" fill="#e8f5e9" stroke="#43a047" stroke-width="2.5"/>
+  <text x="1075" y="78" font-size="16" text-anchor="middle" font-weight="bold" fill="#2e7d32">Templates</text>
+  <line x1="115" y1="109" x2="115" y2="214" stroke="#444" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="695" y1="109" x2="695" y2="214" stroke="#444" stroke-width="2.5" marker-end="url(#ar)"/>
+  <circle cx="695" cy="163" r="16" fill="#fffde7" stroke="#f9a825" stroke-width="2.5"/>
+  <text x="695" y="170" font-size="20" text-anchor="middle" font-weight="bold" fill="#e65100">?</text>
+  <text x="664" y="169" font-size="18" text-anchor="end" fill="#e65100"><tspan font-weight="bold">Alignment happens</tspan> in meetings, emails, messages</text>
+  <rect x="20" y="220" width="1140" height="124" rx="12" fill="#f3f8fe" stroke="#1e88e5" stroke-width="2" stroke-dasharray="8,5"/>
+  <text x="38" y="246" font-size="17" font-weight="bold" fill="#1565c0">Candidate outputs</text>
+  <rect x="140" y="260" width="200" height="70" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2.5"/>
+  <text x="240" y="291" font-size="20" text-anchor="middle" font-weight="bold" fill="#1565c0">SDTM</text>
+  <text x="240" y="314" font-size="15" text-anchor="middle" fill="#555">datasets</text>
+  <rect x="490" y="260" width="200" height="70" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2.5"/>
+  <text x="590" y="291" font-size="20" text-anchor="middle" font-weight="bold" fill="#1565c0">ADaM</text>
+  <text x="590" y="314" font-size="15" text-anchor="middle" fill="#555">datasets</text>
+  <rect x="840" y="260" width="200" height="70" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2.5"/>
+  <text x="940" y="291" font-size="20" text-anchor="middle" font-weight="bold" fill="#1565c0">Define-XML</text>
+  <text x="940" y="314" font-size="15" text-anchor="middle" fill="#555">metadata</text>
+  <line x1="342" y1="295" x2="488" y2="295" stroke="#444" stroke-width="2.5" marker-end="url(#ar)"/>
+  <circle cx="415" cy="295" r="15" fill="#fffde7" stroke="#f9a825" stroke-width="2.5"/>
+  <text x="415" y="302" font-size="19" text-anchor="middle" font-weight="bold" fill="#e65100">?</text>
+  <line x1="692" y1="295" x2="838" y2="295" stroke="#444" stroke-width="2.5" marker-end="url(#ar)"/>
+  <circle cx="765" cy="295" r="15" fill="#fffde7" stroke="#f9a825" stroke-width="2.5"/>
+  <text x="765" y="302" font-size="19" text-anchor="middle" font-weight="bold" fill="#e65100">?</text>
+  <text x="34" y="386" font-size="20" fill="#222"><tspan font-weight="bold" fill="#555">Confirmed:</tspan> EDC data is the source.</text>
+  <text x="34" y="420" font-size="20" fill="#222"><tspan font-weight="bold" fill="#e65100">Open:</tspan> the inputs and the outputs are candidates, yours to decide.</text>
+</svg>
