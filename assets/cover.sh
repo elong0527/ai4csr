@@ -73,8 +73,8 @@ magick "$BACKGROUND_FILE" \
 
 # Compose text and name over background, then downscale
 magick "$PROCESSED_BACKGROUND" \
-	assets/cover-title.png -geometry -150-450 \
-	-gravity center -composite \
+	assets/cover-title.png -geometry +205-410 \
+	-gravity west -composite \
 	assets/cover-author.png -geometry +205-950 \
 	-gravity west -composite \
 	-resize 50% \
