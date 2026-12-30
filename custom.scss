@@ -48,3 +48,31 @@ img.quarto-cover-image {
 body {
     -webkit-font-smoothing: auto;
 }
+
+/* Events table on landing page: compact font so Date and Materials stay on one line */
+.events-table {
+    overflow-x: auto;
+}
+
+.events-table table {
+    font-size: 0.85rem;
+}
+
+.events-table th,
+.events-table td {
+    padding: 0.45rem 0.55rem;
+    vertical-align: middle;
+}
+
+.events-table th:nth-child(2),
+.events-table td:nth-child(2),
+.events-table th:nth-child(3),
+.events-table td:nth-child(3),
+.events-table th:nth-child(4),
+.events-table td:nth-child(4) {
+    white-space: nowrap;
+}
+
+.events-table td:nth-child(3) {
+    font-variant-numeric: tabular-nums;
+}

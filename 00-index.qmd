@@ -18,6 +18,7 @@ study reports and want to integrate AI systematically into their organization.
 
 ## Events {.unnumbered}
 
+::: {.events-table}
 | Venue | Type | Date | Materials |
 |---|---|---|---|
 | Pilot 7 open source community | Update | 2026-09-25 | [Slides](https://ai4csr.org/slides/pilot7-2026-09-25/) |
@@ -26,5 +27,6 @@ study reports and want to integrate AI systematically into their organization.
 | 2026 Boston Pharmaceutical Statistics Symposium | Short course | 2026-11-12 | [Slides](https://ai4csr.org/slides/asa-boston-2026-11-12/), [Slides: Part 2](https://ai4csr.org/slides/asa-boston-2026-11-12/part2/) |
 | 81st Annual Deming Conference on Applied Statistics | Workshop | 2026-12-07 | [Slides](https://ai4csr.org/slides/deming-2026-12-07/) |
 | CMAC Biostatistics and Quantitative Science Workshop | Presentation | 2027-01-07 | [Slides](https://ai4csr.org/slides/cmac-2027-01-07/) |
+:::
 
 :::
