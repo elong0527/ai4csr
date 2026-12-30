@@ -1041,8 +1041,8 @@ img.title-logo {
 
 .reveal .prod-prereqs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.75rem;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.65rem;
   margin-bottom: 1rem;
 }
 
@@ -1144,45 +1144,86 @@ img.title-logo {
   margin: 0;
 }
 
-/* Recommendations slide: Input/Output principles + internal yamaa starting point */
-.reveal .rec-grid {
-  display: grid;
-  grid-template-columns: 0.88fr 1.12fr;
-  gap: 1rem;
-  margin: 0.7rem 0 0.95rem;
-  align-items: stretch;
+/* Recommendations slide: top rule banner + 4-step internal adoption flow */
+.reveal .recommendations blockquote {
+  font-size: 1.02rem;
+  line-height: 1.4;
+  margin: 0.65rem 0 1.25rem;
+  padding: 0.7rem 1.05rem;
 }
 
-.reveal .rec-card {
-  background: #fff;
-  border: 1px solid #dce4f0;
-  border-top: 0.28rem solid var(--yamaa-blue);
-  border-radius: 0.45rem;
-  box-shadow: 0 0.2rem 0.65rem rgba(32, 49, 79, 0.08);
-  padding: 0.95rem 1.1rem;
-}
-
-.reveal .rec-card-title {
-  color: var(--yamaa-blue);
-  font-size: 1.12rem;
+.reveal .rec-section-label {
+  color: var(--yamaa-muted);
+  font-size: 0.78rem;
   font-weight: 800;
-  margin-bottom: 0.55rem;
+  letter-spacing: 0.08em;
+  margin: 0.4rem 0 0.5rem;
+  text-transform: uppercase;
 }
 
-.reveal .rec-card ul,
-.reveal .rec-card ol {
-  font-size: 0.92rem;
-  line-height: 1.42;
-  margin: 0 0 0 1.15em;
-  padding: 0;
+.reveal .rec-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.15rem;
+  margin: 0.35rem 0 1.2rem;
 }
 
-.reveal .rec-card li {
-  margin-bottom: 0.45rem;
+.reveal .rec-step {
+  background: var(--yamaa-pale);
+  border: 1px solid #c9d8ef;
+  border-top: 0.26rem solid var(--yamaa-blue);
+  border-radius: 0.45rem;
+  padding: 0.85rem 0.9rem;
+  position: relative;
 }
 
-.reveal .rec-card li:last-child {
-  margin-bottom: 0;
+.reveal .rec-step:not(:last-child)::after {
+  color: var(--yamaa-blue);
+  content: "\2192";
+  font-size: 1.15rem;
+  font-weight: 700;
+  position: absolute;
+  right: -0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
+.reveal .rec-step-num {
+  color: var(--yamaa-blue);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.22rem;
+  text-transform: uppercase;
+}
+
+.reveal .rec-step-title {
+  color: var(--yamaa-ink);
+  font-size: 1.04rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 0.4rem;
+}
+
+.reveal .rec-step p {
+  color: var(--yamaa-ink);
+  font-size: 0.86rem;
+  line-height: 1.38;
+  margin: 0;
+}
+
+.reveal .rec-takeaway {
+  border-top: 1px solid #dce4f0;
+  color: var(--yamaa-ink);
+  font-size: 0.94rem;
+  line-height: 1.4;
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+}
+
+.reveal .rec-takeaway p {
+  margin: 0;
 }
 
 /* yamaa: YAML specification example: fit the full 23-line spec without scrolling */
@@ -1195,8 +1236,31 @@ img.title-logo {
   max-height: none;
 }
 
-.reveal .recommendations blockquote {
+/* Thank you closing slide: bookends the #385898 title slide */
+.reveal section.thank-you {
+  text-align: center;
+  color: #ffffff;
+}
+
+.reveal section.thank-you h2 {
+  color: #ffffff !important;
+  font-size: 3.2rem !important;
+  margin-bottom: 0.7rem;
+}
+
+.reveal section.thank-you > p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.35rem;
+  margin: 0.35rem 0 1.4rem;
+}
+
+.reveal section.thank-you .thank-you-links {
+  color: rgba(255, 255, 255, 0.7);
   font-size: 0.98rem;
-  margin: 0.5rem 0 0;
-  padding: 0.65rem 1rem;
+}
+
+.reveal section.thank-you .thank-you-links a {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }

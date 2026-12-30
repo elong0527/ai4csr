@@ -315,7 +315,7 @@ From an FDA [warning letter](https://www.fda.gov/inspections-compliance-enforcem
 
 ## One root cause {.root-cause}
 
-The user prompt leaves business rules implicit, so agents infer them from
+The user prompt leaves business rules implicit, so agents may infer them from
 language defaults that disagree across statistical environments:
 
 | Example | [R](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Round.html) | [Python](https://docs.python.org/3/library/functions.html#round) | [SAS](https://documentation.sas.com/api/docsets/lrcon/9.4/content/lrcon.pdf) |
@@ -673,31 +673,6 @@ Define-XML elements reproduced
 Note: pending human review.
 Agreement is not validation ([Results](https://rconsortium.github.io/submissions-pilot7-synthetic-data/phmpt/))
 
-## Recommendations {#recommendations-input-and-output .recommendations}
-
-:::: {.rec-grid}
-::: {.rec-card}
-<div class="rec-card-title">Input and Output</div>
-
-- **Plain text** is the input.
-- **Annotated CRF** is an output, not an input.
-- **Excel specification** is an output, not an input.
-- **Communication** costs more than tokens.
-:::
-
-::: {.rec-card}
-<div class="rec-card-title">Starting Point to Try yamaa Internally</div>
-
-1. **Install** the open-source `yamaa` package (Python, R, or CLI) in your internal environment.
-2. **Pick a completed study** with full materials: protocol, SAP, ODM XML, SDTM, ADaM, and Define-XML.
-3. **Reproduce the spec:** ask an AI agent to draft a `yamaa` specification and verify that it reproduces the completed datasets.
-4. **Surface inconsistencies:** once reproduced, ask the agent to compare the verified spec against the study materials to identify discrepancies.
-:::
-::::
-
-> Start on a completed study you already trust: reproduction tests the workflow
-> safely, and inconsistency checks deliver immediate value.
-
 ## Summary of the workflow
 
 ![](../assets/diagrams/workflow-summary.svg){fig-alt="Five-step iterative CDISC workflow: Extract ODM data from EDC on schedule, Draft the study spec with an AI agent from a template, Review derivations and verifications with people and AI, Finalize and tag the spec in version control, and Automate deterministic builds in the engine."}
@@ -705,57 +680,98 @@ Agreement is not validation ([Results](https://rconsortium.github.io/submissions
 People and AI agents collaborate on one version-controlled specification at
 the planning stage, while the study is ongoing.
 
+## Recommendations {#recommendations-input-and-output .recommendations}
+
+> **Plain text is the input:** generate the annotated CRF and Excel
+> specification as outputs.
+
+<div class="rec-section-label">How to Start Internally with yamaa</div>
+
+:::: {.rec-steps}
+::: {.rec-step}
+<div class="rec-step-num">Step 1</div>
+<div class="rec-step-title">Install</div>
+Add open-source `yamaa` internally (R, Python, or CLI).
+:::
+
+::: {.rec-step}
+<div class="rec-step-num">Step 2</div>
+<div class="rec-step-title">Pick a study</div>
+Choose one completed study you already trust.
+:::
+
+::: {.rec-step}
+<div class="rec-step-num">Step 3</div>
+<div class="rec-step-title">Reproduce</div>
+Draft a spec with AI; verify exact cell match.
+:::
+
+::: {.rec-step}
+<div class="rec-step-num">Step 4</div>
+<div class="rec-step-title">Audit</div>
+Cross-check the spec against protocol, SAP, and Define-XML.
+:::
+::::
+
+::: {.rec-takeaway}
+**Communication costs more than tokens:** testing on a completed study is safe
+and surfaces real discrepancies immediately.
+:::
+
 ## From quick prototype to production {#from-quick-prototype-to-production .prod-gap}
 
 > **Benchmark to deployment:** benchmarks assess an agent before adoption;
 > deployment requires onboarding it into an organization's environment
 > (collaborating with [keiji.ai](https://keiji.ai/) on synthetic clinical trial data).
 
-<div class="prod-section-label">Prerequisites for Production</div>
+<div class="prod-section-label">AI Infrastructure for Production</div>
 
 :::: {.prod-prereqs}
 ::: {.prod-box}
-AI Infrastructure
+Identity
 :::
 
 ::: {.prod-box}
-Data Access Control
+Access Control
 :::
 
 ::: {.prod-box}
-Security &amp; Auditability
+Security
 :::
 
 ::: {.prod-box}
-GxP &amp; Quality Governance
+Traceability
+:::
+
+::: {.prod-box}
+Compliance
 :::
 ::::
 
-<div class="prod-section-label">Where and How to Start (Anthropic AI-Native SDLC)</div>
+<div class="prod-section-label">Where and How to Start</div>
 
 :::: {.prod-steps}
 ::: {.prod-step}
 <div class="prod-step-num">Step 1</div>
 <div class="prod-step-title">Agree on targets</div>
-Align on one speed metric, one quality metric, risk tiers, and a small eval set.
+One speed metric, one quality metric, and a small eval set.
 :::
 
 ::: {.prod-step .is-highlight}
-<div class="prod-step-num">Step 2 -- Critical Piece</div>
+<div class="prod-step-num">Step 2 -- Critical</div>
 <div class="prod-step-title">Find the bottleneck</div>
-Map Plan -> Design -> Build -> Test -> Deploy -> Maintain; locate where work waits longest (often review or release evidence once Build speeds up).
+Map the workflow to see where work waits longest (often review).
 :::
 
 ::: {.prod-step}
 <div class="prod-step-num">Step 3</div>
-<div class="prod-step-title">Fix with one team</div>
-Pilot one real change in shadow mode first, measure against baseline, then move to the next bottleneck.
+<div class="prod-step-title">Pilot with one team</div>
+Run in parallel first, measure against baseline, then move to the next.
 :::
 ::::
 
 ::: {.prod-source}
-Don't change everything at once --- fix one bottleneck with one team, then move to the next.
-Source: Anthropic, [The path to an AI-native SDLC: where and how to start](https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start).
+Source: Anthropic, [The path to an AI-native SDLC](https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start).
 :::
 
 ## How to contribute
@@ -778,4 +794,14 @@ Source: Anthropic, [The path to an AI-native SDLC: where and how to start](https
 - **Documentation:** [elong0527.github.io/yamaa](https://elong0527.github.io/yamaa/)
 - **Benchmarks:** [elong0527.github.io/yamaa/benchmark](https://elong0527.github.io/yamaa/benchmark/)
 - **Pilot 7:** [https://rconsortium.github.io/submissions-pilot7-synthetic-data/](https://rconsortium.github.io/submissions-pilot7-synthetic-data/)
-- **Anthropic SDLC:** [The path to an AI-native SDLC](https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start), [AI-Native SDLC Playbook](https://academy.claude.com/courses/ai-native-sdlc-playbook/introduction), [How Anthropic Secures Its AI-Native SDLC](https://claude.com/blog/how-anthropic-secures-its-ai-native-software-development-lifecycle)
+- **Anthropic SDLC:** [The path to an AI-native SDLC](https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start)
+
+## Thank you {.thank-you .center background-color="#385898" data-state="no-corner-logo"}
+
+Questions and discussion
+
+::: {.thank-you-links}
+[ai4csr.org](https://ai4csr.org/) |
+[github.com/elong0527/yamaa](https://github.com/elong0527/yamaa) |
+[R Consortium Pilot 7](https://rconsortium.github.io/submissions-wg/pilot7.html)
+:::
