@@ -1,5 +1,5 @@
 ---
-title: "yamaa: agentic workflow for CDISC data standardization"
+title: "Agentic workflow for CDISC data standardization"
 subtitle: "CMAC Biostatistics and Quantitative Science Workshop"
 author: "Yilong Zhang"
 date: "2027-01-04"
