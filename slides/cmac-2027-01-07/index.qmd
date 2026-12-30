@@ -32,7 +32,7 @@ organizations or institutions.
 :::::::: {.prev-work-grid}
 ::::: {.book-card}
 ::: {.book-cover}
-[![](https://r4csr.org/assets/cover.png)](https://r4csr.org/)
+[![](../assets/images/r4csr-cover.png)](https://r4csr.org/)
 :::
 
 ::: {.book-title}
