@@ -27,12 +27,12 @@ The views and opinions expressed in this presentation are those of the
 individual presenter. They do not represent those of their affiliated
 organizations or institutions.
 
-## Previous Work {.prev-work}
+## Towards AI-First and Language Agnostic {.prev-work}
 
 :::::::: {.prev-work-grid}
 ::::: {.book-card}
 ::: {.book-cover}
-[![](../assets/images/r4csr-cover.png)](https://r4csr.org/)
+[![](../assets/images/r4csr-cover.png){fig-alt="R for Clinical Study Reports and Submission book cover (r4csr.org)"}](https://r4csr.org/)
 :::
 
 ::: {.book-title}
@@ -45,13 +45,13 @@ organizations or institutions.
 
 :::: {.book-tools}
 ::: {.tool-item}
-[![](https://merck.github.io/r2rtf/logo.png)](https://merck.github.io/r2rtf/)
+[![](https://merck.github.io/r2rtf/logo.png){fig-alt="r2rtf package logo"}](https://merck.github.io/r2rtf/)
 
 [r2rtf](https://merck.github.io/r2rtf/)
 :::
 
 ::: {.tool-item}
-[![](https://merck.github.io/pkglite/logo.png)](https://merck.github.io/pkglite/)
+[![](https://merck.github.io/pkglite/logo.png){fig-alt="pkglite R package logo"}](https://merck.github.io/pkglite/)
 
 [pkglite](https://merck.github.io/pkglite/)
 :::
@@ -60,7 +60,7 @@ organizations or institutions.
 
 ::::: {.book-card}
 ::: {.book-cover}
-[![](https://pycsr.org/assets/cover.jpg)](https://pycsr.org/)
+[![](https://pycsr.org/assets/cover.jpg){fig-alt="Python for Clinical Study Reports and Submission book cover (pycsr.org)"}](https://pycsr.org/)
 :::
 
 ::: {.book-title}
@@ -73,22 +73,22 @@ organizations or institutions.
 
 :::: {.book-tools}
 ::: {.tool-item}
-[![](https://pharmaverse.github.io/rtflite/assets/logo.png)](https://pharmaverse.github.io/rtflite/)
+[![](https://pharmaverse.github.io/rtflite/assets/logo.png){fig-alt="rtflite package logo"}](https://pharmaverse.github.io/rtflite/)
 
 [rtflite](https://pharmaverse.github.io/rtflite/)
 :::
 
 ::: {.tool-item}
-[![](https://pharmaverse.github.io/py-pkglite/assets/logo.png)](https://pharmaverse.github.io/py-pkglite/)
+[![](https://pharmaverse.github.io/py-pkglite/assets/logo.png){fig-alt="pkglite Python package logo"}](https://pharmaverse.github.io/py-pkglite/)
 
 [pkglite](https://pharmaverse.github.io/py-pkglite/)
 :::
 ::::
 :::::
 
-::::: {.book-card}
+::::: {.book-card .is-current}
 ::: {.book-cover}
-[![](../../assets/cover.jpg)](https://ai4csr.org/)
+[![](../../assets/cover.jpg){fig-alt="AI-First Workflows for Clinical Study Reporting and Submission book cover (ai4csr.org)"}](https://ai4csr.org/)
 :::
 
 ::: {.book-title}
@@ -100,41 +100,206 @@ organizations or institutions.
 :::
 
 :::: {.book-tools}
-::: {.tool-item}
-[![](../assets/images/yamaa-logo.jpeg)](https://elong0527.github.io/yamaa/)
+::: {.tool-item .is-focus}
+[![](../assets/images/yamaa-logo.jpeg){fig-alt="yamaa logo"}](https://elong0527.github.io/yamaa/)
 
 [yamaa](https://elong0527.github.io/yamaa/)
+
+[Today's focus]{.focus-badge}
 :::
 
 ::: {.tool-item}
-[![](https://avatars.githubusercontent.com/u/15366137?v=4)](https://github.com/RConsortium/pharma-skills)
+[![](https://avatars.githubusercontent.com/u/15366137?v=4){fig-alt="R Consortium pharma-skills logo"}](https://github.com/RConsortium/pharma-skills)
 
 [pharma-skills](https://github.com/RConsortium/pharma-skills)
-:::
-
-::: {.tool-item}
-[![](https://rconsortium.github.io/submissions-wg/hexes/pilot%207.svg)](https://rconsortium.github.io/submissions-wg/pilot7.html)
-
-[pilot7](https://rconsortium.github.io/submissions-wg/pilot7.html)
 :::
 ::::
 :::::
 ::::::::
 
+## Open source has reached the regulators
+
+- The R Consortium Submissions Working Group engages directly with the FDA.
+  + Seven pilots demonstrate best practices for FDA submissions using R.
+
+:::::::: {.hex-grid}
+::: {.hex-item}
+[![](https://rconsortium.github.io/submissions-wg/hexes/pilot%201@2x.png){fig-alt="R Consortium Submissions Working Group Pilot 1 hex sticker"}](https://rconsortium.github.io/submissions-wg/pilot1.html)
+
+**Pilot 1**
+
+2021 -- 2022
+:::
+
+::: {.hex-item}
+[![](https://rconsortium.github.io/submissions-wg/hexes/pilot%202_1@2x.png){fig-alt="R Consortium Submissions Working Group Pilot 2 hex sticker"}](https://rconsortium.github.io/submissions-wg/pilot2.html)
+
+**Pilot 2**
+
+2022 -- 2024
+:::
+
+::: {.hex-item}
+[![](https://rconsortium.github.io/submissions-wg/hexes/pilot%203@2x.png){fig-alt="R Consortium Submissions Working Group Pilot 3 hex sticker"}](https://rconsortium.github.io/submissions-wg/pilot3.html)
+
+**Pilot 3**
+
+2023 -- 2024
+:::
+
+::: {.hex-item}
+[![](https://rconsortium.github.io/submissions-wg/hexes/pilot%204a_1@2x.png){fig-alt="R Consortium Submissions Working Group Pilot 4a hex sticker"}](https://rconsortium.github.io/submissions-wg/pilot4.html)
+
+**Pilot 4a**
+
+2024 -- 2025
+:::
+
+::: {.hex-item}
+[![](https://rconsortium.github.io/submissions-wg/hexes/pilot%204b@2x.png){fig-alt="R Consortium Submissions Working Group Pilot 4b hex sticker"}](https://rconsortium.github.io/submissions-wg/pilot4.html)
+
+**Pilot 4b**
+
+2024 -- 2025
+:::
+
+::: {.hex-item}
+[![](https://rconsortium.github.io/submissions-wg/hexes/pilot%205@2x.png){fig-alt="R Consortium Submissions Working Group Pilot 5 hex sticker"}](https://rconsortium.github.io/submissions-pilot5-website/)
+
+**Pilot 5**
+
+2025 -- 2026
+:::
+
+::: {.hex-item}
+[![](https://rconsortium.github.io/submissions-wg/hexes/pilot%206.svg){fig-alt="R Consortium Submissions Working Group Pilot 6 hex sticker"}](https://rconsortium.github.io/submissions-wg/pilot6.html)
+
+**Pilot 6**
+
+2026 -- ongoing
+:::
+
+::: {.hex-item .is-focus}
+[![](https://rconsortium.github.io/submissions-wg/hexes/pilot%207.svg){fig-alt="R Consortium Submissions Working Group Pilot 7 hex sticker"}](https://rconsortium.github.io/submissions-wg/pilot7.html)
+
+**Pilot 7**
+
+2026 -- ongoing
+
+[Today's focus]{.focus-badge}
+:::
+::::::::
+
 ## Contributors {.center}
 
-::: {.center-body-left}
-- **Peng Zhang** CIMS Global
+::::: {.center-body-left}
+:::: {.columns}
+::: {.column width="50%"}
 - **Bingjun Wang** Genentech
-- **Ming-chun Chen** Summit Therapeutics
-- **Jingwei Xiong** Merck & Co., Inc.
-- **Runcheng Li** Merck & Co., Inc.
-- **Jimeng Sun** UIUC
-- **Ning-Juui Chang** CIMS Global
 - **Grace Dong** Boehringer Ingelheim
-- **Youlan Shen** Merck & Co., Inc.
-- **Yilong Zhang** BBSW AI Committee
+- **Jimeng Sun** UIUC / Keiji AI
+- **Jingwei Xiong** Merck & Co., Inc.
+- **Ming-chun Chen** Summit Therapeutics
 :::
+
+::: {.column width="50%"}
+- **Ning-Juui Chang** CIMS Global
+- **Peng Zhang** CIMS Global
+- **Runcheng Li** Merck & Co., Inc.
+- **Yilong Zhang** BBSW AI Committee
+- **Youlan Shen** Merck & Co., Inc.
+:::
+::::
+:::::
+
+## What is an AI agent?
+
+![](../assets/diagrams/ai-agent-simple.svg){fig-alt="AI agent diagram: a user prompt enters a harness that coordinates context, an LLM, memory, and tools (search, code, APIs) in a loop with guardrails to return a final answer."}
+
+## What is a large language model?
+
+![](../assets/diagrams/llm-generation.svg){fig-alt="How an LLM generates text: a prompt is tokenized into context tokens and passed to a trained model that predicts the probability distribution of the next token."}
+
+An LLM only predicts the next token from its context. It cannot open a file or
+run code: a harness does that and puts the results back into the context.
+
+## A mental game
+
+:::: {.columns}
+
+::: {.column width="55%"}
+::: {.scenario}
+**Shaping an AI-Native Biometrics Group from Day 0**
+
+**What would you do?**
+
+You have been hired by the CMO to build a biometrics group.
+:::
+:::
+
+::: {.column width="45%"}
+#### Blank Slate
+
+- No legacy systems to migrate.
+- No "we've always done it this way" culture.
+
+#### Rare Opportunity
+
+- Build an AI-native group from scratch.
+- Skip the "digital transformation" pain.
+:::
+
+::::
+
+> *Let's brainstorm the strategy for a small- to midsize biopharma company.*
+
+## What is AI-native?
+
+> AI-native is an organization whose workflows are mostly AI-first and
+> connected through shared, inspectable artifacts.
+
+::: {.ai-levels}
+| AI adoption | AI-first | AI-native |
+| --- | --- | --- |
+| **AI added to existing work** | **AI is the default starting point** | **AI is a core collaborator** |
+| AI helps with isolated tasks; the workflow does not change. | AI starts and executes the tasks of some workflows. | AI-human collaboration is designed across workflows. |
+| *Example: ChatGPT drafts an email or summarizes a document.* | *Example: every analysis starts with a prompt to an AI agent.* | *Example: AI agents run CDISC data standardization end to end.* |
+:::
+
+> **AI-native is a mindset, not a tool:** every team member orchestrates AI
+> agents, handles the exceptions, and keeps improving the system.
+
+## Design an AI-first workflow
+
+> Let's design an AI-first workflow for CDISC data standardization.
+
+![](../assets/diagrams/ai-first-cdisc-problem.svg){fig-alt="CDISC standardization problem: EDC data is the confirmed source, while protocol, annotated CRF, SAP, specification, SOP, and templates are candidate inputs aligned via meetings and messages to produce candidate SDTM, ADaM, and Define-XML outputs."}
+
+## Opinionated proposal
+
+- As a Biometrics organization, focus on defining the workflow.
+- Leverage internal and external AI infrastructure, with proper skills and tools.
+
+![](../assets/diagrams/ai-first-agent-answer.svg){fig-alt="Agentic CDISC workflow: EDC data and candidate inputs feed a harness where an LLM loads business-rule skills and versioned specification memory, runs checking and build tools, and produces SDTM, ADaM, and Define-XML outputs."}
+
+## Agentic workflow design principles
+
+> **Primary goal: trustworthy assistance.** The agent's work can be inspected,
+> repeated, challenged, and reviewed.
+
+::: {.principles}
+| Principles | Goal |
+| -------------------------- | ------------ |
+| Plain text first | Inspectable artifacts |
+| Single source of truth | Explicit state |
+| Deterministic first | Tools and evidence |
+| Agent-specific identity | Attributable actions |
+:::
+
+For CDISC data standardization, we recommend:
+
+- Do not use the annotated CRF as an input; generate it as an output.
+- Do not use a specification in Excel, Word, or PDF as an input; use a plain-text specification.
 
 ## Motivation
 
@@ -153,42 +318,43 @@ From an FDA [warning letter](https://www.fda.gov/inspections-compliance-enforcem
   * [R](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Round.html) and [Python](https://docs.python.org/3/library/functions.html#round) round ties to even.
   * [SAS](https://documentation.sas.com/api/docsets/lrcon/9.4/content/lrcon.pdf) compares missing numeric values as lower than non-missing values.
 
-## Evidence: prompt completeness decides success
+## Evidence: prompt completeness decides success {.evidence-table}
 
-| Prompt tier | Python | R | opensas |
-| --- | --- | --- | --- |
-| Full | 99.3% (133/134) | 98.5% (132/134) | 86.6% (116/134) |
-| Conventions | 35.8% (48/134) | 33.6% (45/134) | 34.3% (46/134) |
-| Brief | 18.7% (25/134) | 17.9% (24/134) | 15.7% (21/134) |
+| Metric | Prompt tier | Python | R | opensas |
+| --- | --- | ---: | ---: | ---: |
+| **pass@5** | Full | 205 (100.0%) | 205 (100.0%) | 205 (100.0%) |
+| | Conventions | 100 (48.8%) | 97 (47.3%) | 97 (47.3%) |
+| | Brief | 44 (21.5%) | 46 (22.4%) | 40 (19.5%) |
+| **Mean** | Full | 204.2 (99.6%) | 203.4 (99.2%) | 203.6 (99.3%) |
+| | Conventions | 77.2 (37.7%) | 76.2 (37.2%) | 73.2 (35.7%) |
+| | Brief | 33.8 (16.5%) | 35.2 (17.2%) | 32.0 (15.6%) |
+| **pass\^5** | Full | 201 (98.0%) | 197 (96.1%) | 200 (97.6%) |
+| | Conventions | 54 (26.3%) | 55 (26.8%) | 57 (27.8%) |
+| | Brief | 27 (13.2%) | 22 (10.7%) | 22 (10.7%) |
 
-::: {style="font-size: 75%;"}
-Same 134 tasks, same agent. Only the prompt changed.<br>
-opensas: <https://github.com/kirha-ai/opensas><br>
-Agent: opencode 1.18.33. Model: opencode-go/muse-spark-1.3-contributor, 1 attempt, Oct 12 2026
+::: {style="font-size: 72%;"}
+Same 205 tasks, same agent, 5 attempts. Only the prompt changed.<br>
+pass@5: passed at least 1 of 5; Mean: average per attempt; pass\^5: passed all 5.<br>
+Agent: opencode-v2 2.6.7. Model: opencode-go/muse-ember-1.1 (max), Dec 29 2026. opensas: <https://github.com/kirha-ai/opensas>
 :::
 
 ## Mean arterial pressure: three prompts {#example-mean-arterial-pressure-the-three-prompts .map-prompts}
 
 ::: {.map-shared}
-**Shared Prompt:**
-
-- derive `ADVS` from `ADVS_RAW` using CDISC ADaM standards; one record per subject, visit, and parameter.
-- `STUDYID, USUBJID, PARAMCD, PARAM, AVAL, VISIT, DTYPE`
-- read from `/app/input`; write `/app/output/advs.csv`.
+**Shared task:** Derive CDISC ADaM `ADVS` (`STUDYID, USUBJID, PARAMCD, PARAM, AVAL, VISIT`), one record per subject, visit, and parameter.
 :::
 
 ::: {.map-comparison}
-| Rule in the prompt | Full - **passes** | Conventions - **passes** | Brief - **fails** |
-| --- | --- | --- | --- |
-| MAP identifiers | `PARAMCD = "MAP"`<br>`PARAM = "Mean Arterial Pressure (mmHg)"` | Same MAP identifiers | Not stated |
-| Records to add | Keep all collected records. Add one MAP per subject/visit only when both SBP and DBP results exist and are non-missing. | Not stated | Not stated |
-| `AVAL` | Keep collected values.<br>MAP = (2 x DBP + SBP) / 3;<br>do not round. | MAP is not rounded;<br>formula not stated. | Not stated |
-| `DTYPE` | Added MAP: `CALCULATION`.<br>Collected records: blank. | `CALCULATION` or blank;<br>assignment not stated. | Not stated |
+| Business rule | Full<br>[15/15 pass]{.tier-badge .is-pass} | Conventions<br>[12/15 pass]{.tier-badge .is-mixed} | Brief<br>[0/15 pass]{.tier-badge .is-fail} |
+| --- | :---: | :---: | :---: |
+| **MAP identifiers**<br>`PARAMCD = "MAP"`, `PARAM = "Mean Arterial Pressure (mmHg)"` | [Stated]{.rule-status .is-stated} | [Stated]{.rule-status .is-stated} | [--]{.rule-status .is-omitted} |
+| **`AVAL` formula & rounding**<br>`(2 * DIABP + SYSBP) / 3`; do not round | [Stated]{.rule-status .is-stated} | [Rounding only]{.rule-status .is-partial} | [--]{.rule-status .is-omitted} |
+| **When to add MAP**<br>Only when both `SYSBP` and `DIABP` are present and non-missing | [Stated]{.rule-status .is-stated} | [--]{.rule-status .is-omitted} | [--]{.rule-status .is-omitted} |
 :::
+
 ::: {.map-takeaway}
-**Brief omits both the MAP formula and the rule for adding a record.**<br>
-SBP = systolic blood pressure; DBP = diastolic blood pressure.<br>
-<https://elong0527.github.io/yamaa/benchmark/adam-advs-map.html>
+**Fewer stated rules mean more guessing:** even for a textbook MAP formula, Conventions slips to 12/15 (Python 3/5, R 5/5, opensas 4/5) and averages 35.7%--37.7% across all 205 tasks; Brief omits the MAP task altogether (0/15).<br>
+[Benchmark example: `adam-advs-map`](https://elong0527.github.io/yamaa/benchmark/adam-advs-map.html)
 :::
 
 ## Goal
@@ -206,24 +372,33 @@ Human and AI review the specification during planning; the engine executes the a
 
 ## yamaa: YAML specification example
 
+::: {.spec-code}
 ```yaml
-schema_version: "1.0"
+yamaa: "1.0"
+type: spec
+model: ADaM
 domain: ADSL
 keys: [STUDYID, USUBJID]
 input:
-  SOURCE: input/adsl.csv
+  SOURCE:
+    path: input/adsl.csv
+    types: {HEIGHTCM: float, WEIGHTKG: float}
+
+output:
+  path: adsl.csv
+  columns: [STUDYID, USUBJID, BMI]
 
 columns:
+  - {name: STUDYID, type: str, label: Study Identifier, derivation: SOURCE.STUDYID}
+  - {name: USUBJID, type: str, label: Unique Subject Identifier, derivation: SOURCE.USUBJID}
+  - {name: HEIGHTCM, type: float, label: Height (cm), derivation: SOURCE.HEIGHTCM}
+  - {name: WEIGHTKG, type: float, label: Weight (kg), derivation: SOURCE.WEIGHTKG}
   - name: BMI
     type: float
     label: Body Mass Index (kg/m2)
-    derivation:
-      compute:
-        expr: "WEIGHTKG / POWER(NULLIF(HEIGHTCM, 0) / 100, 2)"
-
-verifications:
-  - unique: [STUDYID, USUBJID]
+    derivation: "WEIGHTKG / POWER(NULLIF(HEIGHTCM, 0) / 100, 2)"
 ```
+:::
 
 ## yamaa: core principle
 
@@ -239,6 +414,14 @@ The design of yamaa is a contract between human and AI agents.
 - **spec**: schema following closed vocabulary.
 - **derive**: business rules with derivation semantics.
 
+## yamaa: where the uncertainty lives
+
+![](../assets/diagrams/yamaa-uncertainty.svg){fig-alt="Comparison of uncertainty with and without yamaa: without yamaa, a probabilistic agent writes code and datasets that require reviewing every run; with yamaa, the agent produces a spec for human review and a deterministic yamaa engine generates reproducible datasets."}
+
+The AI agent is probabilistic, so people review the specification. The engine
+that executes it is deterministic: the same specification and inputs give the
+same datasets.
+
 ## yamaa: four components
 
 | Component | Purpose | Links |
@@ -250,20 +433,40 @@ The design of yamaa is a contract between human and AI agents.
 
 ## yamaa: inheritance
 
-![](../assets/diagrams/design.svg)
+![](../assets/diagrams/design.svg){fig-alt="Specification inheritance hierarchy: Organization SDTM and ADaM YAML templates inherit downward to Compound templates and Study specifications, with lower scopes overriding explicitly; approved study specs and EDC ODM XML inputs feed deterministic builds of SDTM datasets, ADaM datasets, and Define-XML."}
 
 Inheritance reduces duplication while keeping every resolved study specification self-contained and reviewable.
 ([example](https://elong0527.github.io/yamaa/benchmark/schema-inheritance.html))
 
+## What is a benchmark?
+
+> A benchmark is a fixed task with an independently authored answer, so an
+> agent's work is measured, not judged by eye.
+
+![](../assets/diagrams/benchmark-concept.svg){fig-alt="Benchmark workflow: an AI agent produces output datasets (production), compared cell by cell by a grader against independently authored and human-reviewed expected outputs (independent QC), yielding a binary reward of 1 if all match or 0 otherwise."}
+
+**Like double programming:** the agent is the production programmer, the
+expected output is the independent QC, and the grader compares the two
+datasets value by value.
+
+## Benchmark is a trial
+
+![](figures/evaluate-trial.svg){fig-alt="Benchmark framed as a clinical trial: objective tests whether an AI agent can derive SDTM and ADaM datasets across 205 sampled yamaa tasks in three prompt-completeness arms (Full, Conventions, Brief) with 5 attempts each, evaluated by cell-by-cell match against expected output."}
+
 ## yamaa: benchmarks
 
 ::: {.columns}
-::: {.column width="48%"}
-<div class="big-number">~ 600</div>
-<div class="metric-label">runnable benchmarks</div>
+::: {.column width="33%"}
+<div class="big-number">205</div>
+<div class="metric-label">SDTM (69) and ADaM (136) benchmarks</div>
 :::
 
-::: {.column width="48%"}
+::: {.column width="33%"}
+<div class="big-number">706</div>
+<div class="metric-label">total runnable benchmarks (incl. 142 schema, 359 negative)</div>
+:::
+
+::: {.column width="34%"}
 <div class="big-number">3</div>
 <div class="metric-label">execution interfaces (Python, R, CLI)</div>
 :::
@@ -275,87 +478,53 @@ Inheritance reduces duplication while keeping every resolved study specification
 
 Scroll inside the frame to explore the spec, inputs, and golden output.
 
-## Open source has reached the regulators
+## R Consortium Pilot 7: whole-study evaluation {#pilot-7-whole-study-evaluation .pilot7}
 
-- The R Consortium Submissions Working Group engages directly with the FDA.
-  + Seven pilots demonstrate best practices for FDA submissions using R.
+Benchmarks test one derivation;
+[R Consortium Pilot 7](https://rconsortium.github.io/submissions-pilot7-synthetic-data/)
+evaluates end-to-end agentic standardization across 10 full studies.
 
-:::::::: {.hex-grid}
-::: {.hex-item}
-[![](https://rconsortium.github.io/submissions-wg/hexes/pilot%201@2x.png)](https://rconsortium.github.io/submissions-wg/pilot1.html)
-
-**Pilot 1**
-
-2021 -- 2022
+:::: {.columns}
+::: {.column width="30%"}
+::: {.big-number}
+10
+:::
+::: {.metric-label}
+full studies across 4 sources
+:::
 :::
 
-::: {.hex-item}
-[![](https://rconsortium.github.io/submissions-wg/hexes/pilot%202_1@2x.png)](https://rconsortium.github.io/submissions-wg/pilot2.html)
-
-**Pilot 2**
-
-2022 -- 2024
+::: {.column width="35%"}
+::: {.big-number}
+178 / 178
+:::
+::: {.metric-label}
+reference ADaM datasets matched (20 pilot, 158 PHMPT)
+:::
 :::
 
-::: {.hex-item}
-[![](https://rconsortium.github.io/submissions-wg/hexes/pilot%203@2x.png)](https://rconsortium.github.io/submissions-wg/pilot3.html)
+::: {.column width="35%"}
+::: {.big-number}
+5.47B+
+:::
+::: {.metric-label}
+cells matched (5.47B PHMPT, 13.7M pilot)
+:::
+:::
+::::
 
-**Pilot 3**
-
-2023 -- 2024
+::: {.roles}
+| Study source | Data flow | Result |
+| --- | --- | --- |
+| **CDISC Pilot 01** | SDTM -> ADaM | 10 / 10 ADaM datasets match (9.1M cells; 83 findings) |
+| **Submission Pilots 3 & 5** | SDTM -> ADaM | 5 / 5 ADaM datasets match in each (4.6M cells; 70 findings) |
+| **PHMPT (4 COVID-19 trials)** | SDTM -> ADaM + Define-XML | 158 / 158 ADaM datasets match (5.47B cells; 688 findings) |
+| **CAR-T (OpenClinica sample)** | ODM -> SDTM -> ADaM + Define-XML | Real EDC export; no reference; human review |
+| **KN189, KN564 (synthetic)** | ODM -> SDTM -> ADaM + Define-XML | Simulated ODM XML; no reference; human review |
 :::
 
-::: {.hex-item}
-[![](https://rconsortium.github.io/submissions-wg/hexes/pilot%204a_1@2x.png)](https://rconsortium.github.io/submissions-wg/pilot4.html)
-
-**Pilot 4a**
-
-2024 -- 2025
-:::
-
-::: {.hex-item}
-[![](https://rconsortium.github.io/submissions-wg/hexes/pilot%204b@2x.png)](https://rconsortium.github.io/submissions-wg/pilot4.html)
-
-**Pilot 4b**
-
-2024 -- 2025
-:::
-
-::: {.hex-item}
-[![](https://rconsortium.github.io/submissions-wg/hexes/pilot%205@2x.png)](https://rconsortium.github.io/submissions-pilot5-website/)
-
-**Pilot 5**
-
-2025 -- 2026
-:::
-
-::: {.hex-item}
-[![](https://rconsortium.github.io/submissions-wg/hexes/pilot%206.svg)](https://rconsortium.github.io/submissions-wg/pilot6.html)
-
-**Pilot 6**
-
-2026 -- ongoing
-:::
-
-::: {.hex-item}
-[![](https://rconsortium.github.io/submissions-wg/hexes/pilot%207.svg)](https://rconsortium.github.io/submissions-wg/pilot7.html)
-
-**Pilot 7**
-
-2026 -- ongoing
-:::
-::::::::
-
-## RConsortium Pilot 7: full studies
-
-* Build publicly available agentic data standardization workflow.
-  * [https://rconsortium.github.io/submissions-pilot7-synthetic-data/](https://rconsortium.github.io/submissions-pilot7-synthetic-data/)
-* CDISC pilots (SDTM -> ADaM)
-  * cdiscpilot01 and RConsortium submission pilots 3 and 5.
-* OpenClinica real sample data (ODM -> SDTM -> ADaM)
-  * Real sample data for testing the full data journey.
-* Synthetic studies (ODM -> SDTM -> ADaM)
-  * Simulate ODM XML from real clinical studies.
+Matching data is not the end: agents flag where Define-XML and the data
+disagree, and people review and decide each finding (all results pending human review).
 
 ## yamaa reproduces R Submission Pilot 5 {.perf}
 
@@ -393,22 +562,146 @@ Scroll inside the frame to explore the spec, inputs, and golden output.
 :::
 :::
 
-## Recommendations: Input and Output
+## Pilot 7: real submissions from PHMPT {.phmpt}
 
-- Plain text is the input.
-- Annotated CRF is not an input but an output.
-- Excel specification is not an input but an output.
-- Communication costs more than tokens.
+PHMPT released the submitted SDTM, ADaM and Define-XML of COVID-19 vaccine
+trials on [phmpt.org](https://phmpt.org). Agents reproduced a yamaa spec for each
+ADaM dataset; yamaa ran it on the submitted SDTM; scripts compared every cell.
+
+:::: {.columns}
+::: {.column width="25%"}
+::: {.big-number}
+4
+:::
+::: {.metric-label}
+COVID-19 vaccine studies
+:::
+:::
+
+::: {.column width="25%"}
+::: {.big-number}
+158 / 158
+:::
+::: {.metric-label}
+ADaM datasets reproduced
+:::
+:::
+
+::: {.column width="25%"}
+::: {.big-number}
+16,119
+:::
+::: {.metric-label}
+ADaM columns reproduced
+:::
+:::
+
+::: {.column width="25%"}
+::: {.big-number}
+25,210
+:::
+::: {.metric-label}
+Define-XML elements reproduced
+:::
+:::
+::::
+
+::: {.roles}
+| Study | Sponsor | ADaM datasets | ADaM columns | Define-XML elements |
+| --- | --- | --- | --- | --- |
+| **mRNA-1273-P201** | Moderna | 30 / 30 | 2,569 / 2,569 | 4,091 / 4,091 |
+| **mRNA-1273-P301** | Moderna | 54 / 54 | 5,306 / 5,306 | 7,671 / 7,671 |
+| **BNT162-01** | Pfizer/BioNTech | 14 / 14 | 1,448 / 1,448 | 2,846 / 2,846 |
+| **C4591001** | Pfizer/BioNTech | 60 / 60 | 6,796 / 6,796 | 10,602 / 10,602 |
+:::
+
+Note: pending human review.
+Agreement is not validation ([Results](https://rconsortium.github.io/submissions-pilot7-synthetic-data/phmpt/))
+
+## Recommendations {#recommendations-input-and-output .recommendations}
+
+:::: {.rec-grid}
+::: {.rec-card}
+<div class="rec-card-title">Input and Output</div>
+
+- **Plain text** is the input.
+- **Annotated CRF** is an output, not an input.
+- **Excel specification** is an output, not an input.
+- **Communication** costs more than tokens.
+:::
+
+::: {.rec-card}
+<div class="rec-card-title">Starting Point to Try yamaa Internally</div>
+
+1. **Install** the open-source `yamaa` package (Python, R, or CLI) in your internal environment.
+2. **Pick a completed study** with full materials: protocol, SAP, ODM XML, SDTM, ADaM, and Define-XML.
+3. **Reproduce the spec:** ask an AI agent to draft a `yamaa` specification and verify that it reproduces the completed datasets.
+4. **Surface inconsistencies:** once reproduced, ask the agent to compare the verified spec against the study materials to identify discrepancies.
+:::
+::::
+
+> Start on a completed study you already trust: reproduction tests the workflow
+> safely, and inconsistency checks deliver immediate value.
 
 ## Summary of the workflow
 
-- **Extract:** enable regular EDC extraction in ODM format for each study to create a versioned source.
-- **Draft:** ask AI agent to draft the study spec from the organization or program template, adding only study differences.
-- **Review:** human and AI review study derivations and verifications in yamaa where fixes are cheap.
-- **Finalize:** approve and tag the resolved spec in version control with full lineage.
-- **Automate:** run the same spec on schedule in R or Python to produce identical SDTM and ADaM plus define.xml.
+![](../assets/diagrams/workflow-summary.svg){fig-alt="Five-step iterative CDISC workflow: Extract ODM data from EDC on schedule, Draft the study spec with an AI agent from a template, Review derivations and verifications with people and AI, Finalize and tag the spec in version control, and Automate deterministic builds in the engine."}
 
-> Note: this is an iterative process while the study is ongoing. Team members and AI collaborate centrally on the version controlled specification at the **planning stage**.
+People and AI agents collaborate on one version-controlled specification at
+the planning stage, while the study is ongoing.
+
+## From quick prototype to production {#from-quick-prototype-to-production .prod-gap}
+
+> **Benchmark to deployment:** benchmarks assess an agent before adoption;
+> deployment requires onboarding it into an organization's environment
+> (collaborating with [keiji.ai](https://keiji.ai/) on synthetic clinical trial data).
+
+<div class="prod-section-label">Prerequisites for Production</div>
+
+:::: {.prod-prereqs}
+::: {.prod-box}
+AI Infrastructure
+:::
+
+::: {.prod-box}
+Data Access Control
+:::
+
+::: {.prod-box}
+Security &amp; Auditability
+:::
+
+::: {.prod-box}
+GxP &amp; Quality Governance
+:::
+::::
+
+<div class="prod-section-label">Where and How to Start (Anthropic AI-Native SDLC)</div>
+
+:::: {.prod-steps}
+::: {.prod-step}
+<div class="prod-step-num">Step 1</div>
+<div class="prod-step-title">Agree on targets</div>
+Align on one speed metric, one quality metric, risk tiers, and a small eval set.
+:::
+
+::: {.prod-step .is-highlight}
+<div class="prod-step-num">Step 2 -- Critical Piece</div>
+<div class="prod-step-title">Find the bottleneck</div>
+Map Plan -> Design -> Build -> Test -> Deploy -> Maintain; locate where work waits longest (often review or release evidence once Build speeds up).
+:::
+
+::: {.prod-step}
+<div class="prod-step-num">Step 3</div>
+<div class="prod-step-title">Fix with one team</div>
+Pilot one real change in shadow mode first, measure against baseline, then move to the next bottleneck.
+:::
+::::
+
+::: {.prod-source}
+Don't change everything at once --- fix one bottleneck with one team, then move to the next.
+Source: Anthropic, [The path to an AI-native SDLC: where and how to start](https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start).
+:::
 
 ## How to contribute
 
@@ -423,15 +716,11 @@ Scroll inside the frame to explore the spec, inputs, and golden output.
   - **File issues**: record anything ambiguous or incorrect
   - **Open pull requests**: contribute fixes and new benchmarks
 
-## Benchmark to deployment
-
-- **Benchmarks** help assess an AI agent before adoption.
-- **Deployment** also requires onboarding the agent to a specific organization environment.
-Collaborating with [keiji.ai](https://keiji.ai/) to test synthetic clinical trial data.
-
 ## Reference
 
+- **Book:** [ai4csr.org](https://ai4csr.org/)
 - **Repository:** [github.com/elong0527/yamaa](https://github.com/elong0527/yamaa)
 - **Documentation:** [elong0527.github.io/yamaa](https://elong0527.github.io/yamaa/)
 - **Benchmarks:** [elong0527.github.io/yamaa/benchmark](https://elong0527.github.io/yamaa/benchmark/)
 - **Pilot 7:** [https://rconsortium.github.io/submissions-pilot7-synthetic-data/](https://rconsortium.github.io/submissions-pilot7-synthetic-data/)
+- **Anthropic SDLC:** [The path to an AI-native SDLC](https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start), [AI-Native SDLC Playbook](https://academy.claude.com/courses/ai-native-sdlc-playbook/introduction), [How Anthropic Secures Its AI-Native SDLC](https://claude.com/blog/how-anthropic-secures-its-ai-native-software-development-lifecycle)
