@@ -32,7 +32,7 @@ organizations or institutions.
 :::::::: {.prev-work-grid}
 ::::: {.book-card}
 ::: {.book-cover}
-[![R for Clinical Study Reports and Submission](https://r4csr.org/assets/cover.png)](https://r4csr.org/)
+[![](https://r4csr.org/assets/cover.png)](https://r4csr.org/)
 :::
 
 ::: {.book-title}
@@ -45,13 +45,13 @@ organizations or institutions.
 
 :::: {.book-tools}
 ::: {.tool-item}
-[![r2rtf](https://merck.github.io/r2rtf/logo.png)](https://merck.github.io/r2rtf/)
+[![](https://merck.github.io/r2rtf/logo.png)](https://merck.github.io/r2rtf/)
 
 [r2rtf](https://merck.github.io/r2rtf/)
 :::
 
 ::: {.tool-item}
-[![pkglite](https://merck.github.io/pkglite/logo.png)](https://merck.github.io/pkglite/)
+[![](https://merck.github.io/pkglite/logo.png)](https://merck.github.io/pkglite/)
 
 [pkglite](https://merck.github.io/pkglite/)
 :::
@@ -60,7 +60,7 @@ organizations or institutions.
 
 ::::: {.book-card}
 ::: {.book-cover}
-[![Python for Clinical Study Reports and Submission](https://pycsr.org/assets/cover.jpg)](https://pycsr.org/)
+[![](https://pycsr.org/assets/cover.jpg)](https://pycsr.org/)
 :::
 
 ::: {.book-title}
@@ -73,13 +73,13 @@ organizations or institutions.
 
 :::: {.book-tools}
 ::: {.tool-item}
-[![rtflite](https://pharmaverse.github.io/rtflite/assets/logo.png)](https://pharmaverse.github.io/rtflite/)
+[![](https://pharmaverse.github.io/rtflite/assets/logo.png)](https://pharmaverse.github.io/rtflite/)
 
 [rtflite](https://pharmaverse.github.io/rtflite/)
 :::
 
 ::: {.tool-item}
-[![pkglite](https://pharmaverse.github.io/py-pkglite/assets/logo.png)](https://pharmaverse.github.io/py-pkglite/)
+[![](https://pharmaverse.github.io/py-pkglite/assets/logo.png)](https://pharmaverse.github.io/py-pkglite/)
 
 [pkglite](https://pharmaverse.github.io/py-pkglite/)
 :::
@@ -88,7 +88,7 @@ organizations or institutions.
 
 ::::: {.book-card}
 ::: {.book-cover}
-[![AI-First Workflows for Clinical Study Reporting](../../assets/cover.jpg)](https://ai4csr.org/)
+[![](../../assets/cover.jpg)](https://ai4csr.org/)
 :::
 
 ::: {.book-title}
@@ -101,19 +101,19 @@ organizations or institutions.
 
 :::: {.book-tools}
 ::: {.tool-item}
-[![yamaa](../assets/images/yamaa-logo.jpeg)](https://elong0527.github.io/yamaa/)
+[![](../assets/images/yamaa-logo.jpeg)](https://elong0527.github.io/yamaa/)
 
 [yamaa](https://elong0527.github.io/yamaa/)
 :::
 
 ::: {.tool-item}
-[![pharma-skills](https://avatars.githubusercontent.com/u/15366137?v=4)](https://github.com/RConsortium/pharma-skills)
+[![](https://avatars.githubusercontent.com/u/15366137?v=4)](https://github.com/RConsortium/pharma-skills)
 
 [pharma-skills](https://github.com/RConsortium/pharma-skills)
 :::
 
 ::: {.tool-item}
-[![pilot7](https://rconsortium.github.io/submissions-wg/hexes/pilot%207.svg)](https://rconsortium.github.io/submissions-wg/pilot7.html)
+[![](https://rconsortium.github.io/submissions-wg/hexes/pilot%207.svg)](https://rconsortium.github.io/submissions-wg/pilot7.html)
 
 [pilot7](https://rconsortium.github.io/submissions-wg/pilot7.html)
 :::
@@ -130,6 +130,9 @@ organizations or institutions.
 - **Jingwei Xiong** Merck & Co., Inc.
 - **Runcheng Li** Merck & Co., Inc.
 - **Jimeng Sun** UIUC
+- **Ning-Juui Chang** CIMS Global
+- **Grace Dong** Boehringer Ingelheim
+- **Youlan Shen** Merck & Co., Inc.
 - **Yilong Zhang** BBSW AI Committee
 :::
 
