@@ -25,5 +25,6 @@ study reports and want to integrate AI systematically into their organization.
 | SLDS 2026, New York | Presentation | 2026-11-03 | [Slides](https://ai4csr.org/slides/slds-2026-11-03/) |
 | 2026 Boston Pharmaceutical Statistics Symposium | Short course | 2026-11-12 | [Slides](https://ai4csr.org/slides/asa-boston-2026-11-12/), [Slides: Part 2](https://ai4csr.org/slides/asa-boston-2026-11-12/part2/) |
 | 81st Annual Deming Conference on Applied Statistics | Workshop | 2026-12-07 | [Slides](https://ai4csr.org/slides/deming-2026-12-07/) |
+| CMAC Biostatistics and Quantitative Science Workshop | Presentation | 2027-01-04 | [Slides](https://ai4csr.org/slides/cmac-2027-01-04/) |
 
 :::

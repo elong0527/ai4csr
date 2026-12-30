@@ -12,6 +12,7 @@ published with the book at `https://ai4csr.org/slides/<deck>/`.
 | [asa-boston-2026-11-12](https://ai4csr.org/slides/asa-boston-2026-11-12/) | AI-First Workflow: Starting from CDISC Data Standardization | 2026 Boston Pharmaceutical Statistics Symposium short course, 2026-11-12 |
 | [asa-boston-2026-11-12/part2](https://ai4csr.org/slides/asa-boston-2026-11-12/part2/) | Language Models and Agents for Statistical Programming | Part 2 of the Boston short course, 2026-11-12 |
 | [deming-2026-12-07](https://ai4csr.org/slides/deming-2026-12-07/) | Towards an AI-First Workflow for Clinical Development and its Analysis and Reporting | 81st Annual Deming Conference on Applied Statistics, Session A, Atlantic City, 2026-12-07 |
+| [cmac-2027-01-04](https://ai4csr.org/slides/cmac-2027-01-04/) | yamaa: agentic workflow for CDISC data standardization | CMAC Biostatistics and Quantitative Science Workshop, 2027-01-04 |
 
 The decks moved here from the yamaa repository's `docs/slides/` in November
 2026; their earlier history is there, and the old yamaa addresses redirect
