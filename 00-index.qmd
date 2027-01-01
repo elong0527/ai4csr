@@ -1,4 +1,4 @@
-Welcome to a practical guide to AI-first workflows for clinical study reports.
+Welcome to a practical guide to AI-first workflows for clinical study reporting and submission.
 
 This book explores how organizations can move from isolated AI adoption toward
 an AI-native way of working by building **AI-first workflows** across clinical

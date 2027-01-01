@@ -1,12 +1,12 @@
 Package: ai4csr
-Title: AI for Clinical Study Workflows
+Title: AI-First Workflows for Clinical Study Reporting and Submission
 Version: 0.1.0
 Authors@R: c(
     person("Yilong", "Zhang", email = "elong0527@gmail.com", role = c("aut", "cre")),
     person("Pingye", "Zhang", role = "aut")
   )
-Description: Source files and examples for the AI for Clinical Study
-    Workflows book.
+Description: Source files and examples for the AI-First Workflows for
+    Clinical Study Reporting and Submission book.
 Encoding: UTF-8
 Imports:
     knitr,
