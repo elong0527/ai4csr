@@ -2,9 +2,9 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "AI-First Workflows for Clinical Study Reporting",
+    "title": "AI-First Workflows for Clinical Study Reporting and Submission",
     "section": "",
-    "text": "Welcome\nWelcome to a practical guide to AI-first workflows for clinical study reports.\nThis book explores how organizations can move from isolated AI adoption toward an AI-native way of working by building AI-first workflows across clinical study reports. In these workflows, an AI agent performs a bounded, repeatable first pass; people define and monitor the process, review the evidence, and remain responsible for decisions.\nThe focus is not a particular model or software stack. Instead, it is on durable principles that teams can adapt to their own technology, governance, and operating environment.\nThe book is written for members of Biometrics departments in biopharmaceutical companies who design, perform, review, or govern clinical study reports and want to integrate AI systematically into their organization.",
+    "text": "Welcome\nWelcome to a practical guide to AI-first workflows for clinical study reporting and submission.\nThis book explores how organizations can move from isolated AI adoption toward an AI-native way of working by building AI-first workflows across clinical study reports. In these workflows, an AI agent performs a bounded, repeatable first pass; people define and monitor the process, review the evidence, and remain responsible for decisions.\nThe focus is not a particular model or software stack. Instead, it is on durable principles that teams can adapt to their own technology, governance, and operating environment.\nThe book is written for members of Biometrics departments in biopharmaceutical companies who design, perform, review, or govern clinical study reports and want to integrate AI systematically into their organization.",
     "crumbs": [
       "Welcome"
     ]
@@ -12,7 +12,7 @@
   {
     "objectID": "index.html#events",
     "href": "index.html#events",
-    "title": "AI-First Workflows for Clinical Study Reporting",
+    "title": "AI-First Workflows for Clinical Study Reporting and Submission",
     "section": "Events",
     "text": "Events\n\n\n\n\nVenue\nType\nDate\nMaterials\n\n\n\n\nPilot 7 open source community\nUpdate\n2026-09-25\nSlides\n\n\nNJSUG and PhilaSUG Joint In-Person Meeting\nPresentation\n2026-10-09\nSlides\n\n\nSLDS 2026, New York\nPresentation\n2026-11-03\nSlides\n\n\n2026 Boston Pharmaceutical Statistics Symposium\nShort course\n2026-11-12\nSlides, Slides: Part 2\n\n\n81st Annual Deming Conference on Applied Statistics\nWorkshop\n2026-12-07\nSlides\n\n\nCMAC Biostatistics and Quantitative Science Workshop\nPresentation\n2027-01-07\nSlides",
     "crumbs": [
