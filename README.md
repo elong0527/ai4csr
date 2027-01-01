@@ -1,4 +1,4 @@
-# AI for Clinical Study Reports and Submission
+# AI-First Workflows for Clinical Study Reporting and Submission
 
 The book is available at <https://ai4csr.org/>.
 
