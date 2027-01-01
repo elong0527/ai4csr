@@ -13,9 +13,7 @@ book:
     - Yilong Zhang
     - Pingye Zhang
   description: |
-    Learn how to design trustworthy AI-first workflows for clinical study
-    reporting and regulatory submission, combining agent-assisted execution,
-    evidence-backed review, and accountable human decisions.
+    Learn how to design agentic workflows for production, with people in control.
 
   output-file: "ai4csr"
 
