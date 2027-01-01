@@ -1,18 +1,35 @@
-Welcome to a practical guide to AI-first workflows for clinical study reporting and submission.
+In an **AI-first workflow**, an AI agent performs a bounded, repeatable first
+pass. People define and monitor the process, review the evidence, and remain
+responsible for decisions. This book shows how to move from using AI on
+isolated tasks to designing integrated workflows.
 
-This book explores how organizations can move from isolated AI adoption toward
-an AI-native way of working by building **AI-first workflows** across clinical
-study reports. In these workflows, an AI agent performs a bounded, repeatable
-first pass; people define and monitor the process, review the evidence, and
-remain responsible for decisions.
+The focus is on durable principles with examples, not a particular model or
+software stack. Teams can adapt them to their own technology, governance, and
+operating environment.
 
-The focus is not a particular model or software stack. Instead, it is on
-durable principles that teams can adapt to their own technology, governance,
-and operating environment.
+## Who this book is for {.unnumbered}
 
-The book is written for members of Biometrics departments in
-biopharmaceutical companies who design, perform, review, or govern clinical
-study reports and want to integrate AI systematically into their organization.
+The book is written for members of Biometrics departments in biopharmaceutical
+companies who support clinical development. It assumes that you:
+
+- have a basic understanding of AI agents;
+- use AI for some of your daily work; and
+- have used R or Python in clinical development.
+
+For a refresher on AI agents, see
+@sec-intro-ai-agent.
+
+## How to read this book {.unnumbered}
+
+Start with the diagrams. They cover the main idea of each chapter, so you can go
+through the book quickly without reading the details.
+
+Share the chapter with your AI agent, then explain each diagram to it in your own
+words:
+
+- **If you can**, you have the main idea. Skip to the next chapter.
+- **If you cannot**, stay in the session. Discuss the chapter until the idea is
+  clear, and apply it to your own work.
 
 ::: {.content-visible when-format="html"}
 
