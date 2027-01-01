@@ -9,7 +9,7 @@ operating environment.
 
 ## Who this book is for {.unnumbered}
 
-The book is written for members of Biometrics departments in biopharmaceutical
+The book is written for members of Biometrics organizations in biopharmaceutical
 companies who support clinical development. It assumes that you:
 
 - have a basic understanding of AI agents;
