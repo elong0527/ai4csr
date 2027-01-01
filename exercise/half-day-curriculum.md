@@ -24,9 +24,9 @@ staffing) stay open; they do not block this draft.
 
 | Slot | Purpose | Book source |
 |---|---|---|
-| 1. Study design | Turn an unbounded request into a testable workflow. | `study-design.qmd` |
-| 2. Rounding | Translate business rules into checks and evaluate findings. | `06-workflow-rounding.qmd`, `07-workflow-rounding-skill.qmd`, `08-workflow-rounding-lab.qmd` |
-| 3. SAP change review | Trace an accepted requirement change through code and results, including coverage and unresolved decisions. | `09-workflow-sap-change.qmd` |
+| 1. Study design | Turn an unbounded request into a testable workflow. | `11-workflow-study-design.qmd` |
+| 2. Rounding | Translate business rules into checks and evaluate findings. | `12-workflow-rounding.qmd`, `13-workflow-rounding-skill.qmd`, `14-workflow-rounding-lab.qmd` |
+| 3. SAP change review | Trace an accepted requirement change through code and results, including coverage and unresolved decisions. | `15-workflow-sap-change.qmd` |
 
 The warm-up pattern for slot 2 is the existing day-1 exercise
 (`exercise/day1/README.md`), in which participants specify work, inspect

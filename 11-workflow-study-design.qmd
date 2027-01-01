@@ -1,3 +1,8 @@
+---
+aliases:
+  - study-design.html
+---
+
 # Bounding study design before building it {#sec-workflow-study-design}
 
 ::: {.callout-note title="Maturity: Design pattern"}

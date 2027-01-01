@@ -44,11 +44,11 @@ book:
         - 05-ai-first-sdlc.qmd
     - part: "Applied examples"
       chapters:
-        - study-design.qmd
-        - 06-workflow-rounding.qmd
-        - 07-workflow-rounding-skill.qmd
-        - 08-workflow-rounding-lab.qmd
-        - 09-workflow-sap-change.qmd
+        - 11-workflow-study-design.qmd
+        - 12-workflow-rounding.qmd
+        - 13-workflow-rounding-skill.qmd
+        - 14-workflow-rounding-lab.qmd
+        - 15-workflow-sap-change.qmd
   appendices:
     - 51-intro-agent.qmd
 

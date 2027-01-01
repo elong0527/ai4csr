@@ -13,6 +13,8 @@ risks, human oversight, and prototypes, and to work with AI engineers.
   agent, task contract, trustworthy assistance, and the AI-first SDLC.
 - **Applied examples** are ordered by increasing workflow maturity. Give each
   chapter one teaching purpose; do not add an example that repeats another.
+- Chapter file prefixes follow the parts: `0*` for the introduction, `1*` for
+  applied examples (`1*-workflow-<topic>.qmd`), and `5*` for appendices.
 - Keep `_quarto.yml` in sync with the chapters.
 - Propose a content map for approval before broad restructuring.
 
