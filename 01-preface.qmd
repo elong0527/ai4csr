@@ -36,6 +36,9 @@ The book has two parts:
   complete; later examples follow the same lifecycle at the maturity their
   evidence supports.
 
+An appendix, @sec-agent-overview, is a short refresher on how LLMs and AI agents
+work.
+
 ## How to use this book {.unnumbered}
 
 The main route is reading: begin with the Introduction, then follow the applied

@@ -1,0 +1,253 @@
+# A short overview of AI agents {#sec-agent-overview}
+
+::: callout-tip
+A large language model predicts text. An AI agent puts that model in a loop
+with tools, so the model's text can become actions. Knowing which part does
+what tells you what to check.
+:::
+
+This appendix explains the large language model (LLM) and the AI agent built
+around the LLM. Each diagram is a reminder of the key points.
+
+## What is a large language model?
+
+![An LLM predicts the next token, adds the token to the context, and repeats
+until generation stops.](slides/assets/diagrams/llm-generation.svg){#fig-llm-generation .lightbox fig-alt="How an LLM generates text, with illustrative numbers. The prompt 'Thanksgiving is celebrated in' is split into five tokens; the word Thanksgiving becomes two. The tokens are the context for a trained LLM whose parameters are fixed. The LLM gives a probability to every token in a vocabulary of about 100,000: November 0.81, the 0.07, America 0.04, October 0.03, and all others 0.05. One token, November, is sampled and added to the context. The same LLM then predicts again from the longer context, adding a period and then an end-of-sequence token, which stops generation. The output is 'November.'"}
+
+### An LLM is a probability model
+
+An LLM is a probability model of the next token. A **token** is a whole word,
+part of a word, or a special character. Given the tokens so far, the LLM
+estimates the conditional distribution of the next token:
+
+$$P_\theta(x_t \mid x_{<t})$$
+
+Here $x_t$ is the token at position $t$, $x_{<t}$ is all the tokens before
+$x_t$, and $\theta$ is the set of model parameters. The LLM assigns a
+probability to every token in a fixed vocabulary of roughly 100,000 tokens.
+
+An LLM can have billions of parameters or more. Training estimates the
+parameters from a very large body of text, and further training teaches the LLM
+to follow instructions and request tools. After training, the parameters are
+fixed. Using an LLM is like scoring new records with a fitted model: a
+conversation does not update the parameters.
+
+### An LLM generates one token at a time
+
+The LLM draws $x_t$ from the distribution, adds $x_t$ to the sequence, and then
+predicts the next token from the longer sequence. Generation continues until the
+LLM draws the end-of-sequence token, `<EOS>`, or reaches a limit.
+
+Because tokens are drawn from a distribution, the same request can give
+different answers. Some settings reduce the variation, but do not assume that
+two runs will match.
+
+### Code, diagrams, and tool calls are also text
+
+An LLM can generate more than sentences. Code, diagrams, and requests to use a
+tool can all be written as text, so the LLM generates all three in the same way,
+one token at a time. Other software then turns the text into a result:
+
+| You ask for | The LLM writes | Other software |
+|-----------|----------------|----------------|
+| A mean age | R or Python code | R or Python runs the code |
+| A diagram | SVG, a text format for shapes and labels | A browser draws the picture |
+
+Suppose you ask for the mean age in the synthetic dataset from
+@sec-intro-ai-agent. Instead of guessing a number, the LLM can write a **tool
+call**, a short structured request. The exact format varies by product, but the
+content looks like this:
+
+``` text
+tool: run_r
+code: round(mean(adsl$AGE[adsl$ITTFL == "Y"], na.rm = TRUE), 2)
+```
+
+The LLM does not run the code. Software around the LLM runs the code in R and
+adds the output, `50.58`, to the sequence of tokens. The LLM then predicts the
+next tokens from the longer sequence and writes the answer.
+
+A diagram can be even simpler, because an SVG file is already text. A browser
+reads the text and draws the shapes:
+
+:::: {layout="[60,40]"}
+::: {.svg-source}
+**The LLM writes**
+
+``` xml
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="160" height="60">
+  <rect x="2" y="2" width="156" height="56"
+        fill="#fff3e0" stroke="#fb8c00"/>
+  <text x="80" y="36"
+        text-anchor="middle">LLM</text>
+</svg>
+```
+:::
+
+::: {.svg-result}
+**A browser draws**
+
+```{=html}
+<div role="img" aria-label="An orange box with the label LLM.">
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="160" height="60">
+  <rect x="2" y="2" width="156" height="56"
+        fill="#fff3e0" stroke="#fb8c00"/>
+  <text x="80" y="36"
+        text-anchor="middle">LLM</text>
+</svg>
+</div>
+```
+:::
+::::
+
+Knowing who does what tells you what to check. Code that was never run is still
+only a prediction, so ask for the executed code and the output. An LLM can write
+SVG coordinates without seeing the picture, so open the diagram and look for
+overlapping labels or arrows that point to the wrong place.
+
+### What an LLM knows
+
+An LLM draws on two sources. The first is what training left in the parameters:
+broad knowledge of language, R, CDISC standards, and clinical trials. This
+knowledge is general, stops at a cutoff date, and does not come with a source
+you can check. The second is the **context**: everything supplied for the
+current request. Your protocol, SAP, and data definitions are in the context
+only if someone supplied those documents.
+
+Context changes the answer. Asked to complete "Thanksgiving is celebrated in,"
+a model may favor "November." Told first that the reader lives in Canada, the
+same model should favor "October." Only the context differs. In the same way,
+an LLM given an SAP without the latest amendment can answer confidently from
+the wrong version, and may not notice that anything is missing.
+
+The context also has a size limit, called the **context window**. In a long
+session, older material may be shortened or dropped. Important decisions should
+not live only in the chat.
+
+### An LLM can hallucinate
+
+A **hallucination** is text that sounds right but is false or unsupported. An
+LLM produces likely text, and likely text is often true, but not always. For
+example, an LLM can cite a section that does not exist, or report a mean that
+was never calculated, in the same confident tone as a fact. The wording gives
+no reliable warning, so a reviewer needs evidence: the source passage, the
+executed code, and an expected result to compare against.
+
+## What is an AI agent?
+
+![An AI agent is roughly an LLM, a harness, and tools, working in a
+loop.](slides/assets/diagrams/ai-agent-simple.svg){#fig-agent-overview fig-alt="An AI agent is roughly an LLM plus a harness plus tools. The user sends a prompt into the context, which sits inside the harness. The context goes to the LLM, which predicts the next token. The LLM writes either an action, which the harness runs with tools such as search, code, or APIs, or a final answer, which the harness returns to the user. Each tool result goes back into the context, and the loop repeats. Memory, such as a knowledge graph, sits outside the harness: the harness retrieves from memory, and tools read from and write to memory. The harness runs the loop, decides when to stop, and applies guardrails."}
+
+### An AI agent is an LLM in a loop
+
+An LLM alone can only write text. An **AI agent** is software that lets an LLM
+work toward a goal by taking actions, checking the results, and choosing the
+next step. An LLM can suggest R code. An agent can run the code, see an error,
+fix the code, and run the code again.
+
+Three parts work together. The LLM chooses the next step, the tools carry out
+the step, and the harness, the software around the LLM, connects the two. In
+each pass of the loop, the LLM reads the context and writes an action, a
+question for the user, or a final answer. An action produces a result, the
+result joins the context, and the next pass begins.
+
+The agent loop is separate from the token loop in @fig-llm-generation. In each
+pass of the agent loop, the LLM generates a complete action or answer, one token
+at a time. The LLM is still only predicting tokens. The difference is that each
+pass can build on something that just happened, such as an error message from R.
+
+### The prompt is only part of the context
+
+The **prompt**, also called the user prompt, is the request that starts the
+work. A clear prompt names the goal, the inputs, and the expected output.
+"Summarize age" leaves the agent to guess the population. "Summarize `AGE` for
+randomized participants and return the R code" does not.
+
+The LLM sees more than the prompt. For each pass, the harness assembles the
+**context**, which can include:
+
+- **system prompt:** standing instructions from the product;
+- **project instructions:** rules for your project, such as coding rules, often
+  kept in a file like `AGENTS.md`;
+- **user prompt and message history:** your request and the conversation so far;
+- **tool definitions:** the name, purpose, and inputs of each available tool;
+- **tool results:** output from earlier actions, such as file contents or R
+  output; and
+- **retrieved context:** relevant information from memory or documents.
+
+Deciding what goes into the context for each pass is called **context
+engineering**. When an answer looks wrong, check the context first. A file may
+be missing, out of date, or only partly read.
+
+The context may also leave your organization. On each pass, the harness sends
+the context to wherever the LLM is hosted, including file contents and tool
+results. Use confidential study data only in an approved environment.
+@sec-ai-first-sdlc discusses where study data may go.
+
+### Tools turn actions into results
+
+An **action** is a tool call, like the earlier example that calculates a mean in
+R. A **tool** is a program that the harness can run for the LLM. Three kinds are
+common:
+
+| Tool | What the tool does | Example |
+|--------|----------------|------------------------|
+| **Search** | Finds information | Locate the SAP section that defines the analysis population |
+| **Code** | Runs a program | Calculate the mean age in R |
+| **API** | Sends a request to another system | Look up a trial record on ClinicalTrials.gov |
+
+API stands for application programming interface, a defined way for one program
+to ask another for data or a service.
+
+The **result** is whatever the tool returns: text, numbers, or an error message.
+A calculated result is stronger evidence than a predicted number, because R did
+the calculation and anyone can rerun the code. The LLM still chose the
+population, the variable, and the method, so a person needs to review those
+choices.
+
+Results can also mislead. Text inside a document or web page enters the same
+context as your instructions and can try to redirect the agent. Such an attempt
+is called **prompt injection**.
+
+### Memory must be retrieved to be used
+
+The context lasts only for the current session. **Memory** is information saved
+outside the context, such as notes from earlier sessions or past decisions.
+Memory can be a set of files or a **knowledge graph**, which records items and
+the links between items, such as which SAP section defines which table.
+
+To **retrieve** is to find relevant information in memory or in documents, such
+as a protocol or SAP, and copy that information into the context. Until then,
+the information has no effect on the answer. Retrieval can miss something
+relevant or return something out of date. An agent that retrieves last year's
+rounding rule may apply the wrong rule with full confidence.
+
+Tools can also write to memory, so a mistake saved in one session can be
+retrieved and repeated in the next. Rules and decisions that matter belong in
+versioned artifacts that people can review.
+
+### The harness runs the loop
+
+The **harness** builds the context, calls the LLM, runs each action, records
+what happened, and decides when to stop. In @fig-agent-overview, the arrows for
+the action and the final answer start at the LLM, but the harness handles both.
+
+Two products that use the same LLM can behave differently because each product
+supplies different context, tools, and rules. When you record a benchmark
+result, record the model, the harness, and the version of each.
+
+The harness also applies **guardrails**, which are limits on what the agent may
+do, such as approval before a file is changed and a maximum number of steps. A
+guardrail is stronger than an instruction in the prompt, because an LLM may fail
+to follow "do not edit the data." Guardrails may not be enough when the agent can
+run code, because an R script can also change a file. Protect study data in the
+environment as well, for example with read-only access. @sec-intro-ai-agent
+calls these limits the accessible environment.
+
+The loop ends when the LLM writes a **final answer** instead of an action. The
+loop can also pause to ask a person for input or approval, or stop early, for
+example at the maximum number of steps, so check that the work is complete. A
+final answer means only that the loop has stopped. Whether the result is
+acceptable is still a decision for a named person.

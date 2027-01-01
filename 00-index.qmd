@@ -17,7 +17,7 @@ companies who support clinical development. It assumes that you:
 - have used R or Python in clinical development.
 
 For a refresher on AI agents, see
-@sec-intro-ai-agent.
+@sec-agent-overview.
 
 ## How to read this book {.unnumbered}
 
