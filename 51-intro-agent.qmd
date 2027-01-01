@@ -119,7 +119,7 @@ only if someone supplied those documents.
 Context changes the answer. Asked to complete "Thanksgiving is celebrated in,"
 a model may favor "November." Told first that the reader lives in Canada, the
 same model should favor "October." Only the context differs. In the same way,
-an agent given an SAP without the latest amendment can answer confidently from
+an LLM given an SAP without the latest amendment can answer confidently from
 the wrong version, and may not notice that anything is missing.
 
 The context also has a size limit, called the **context window**. In a long
@@ -138,7 +138,7 @@ executed code, and an expected result to compare against.
 ## What is an AI agent?
 
 ![An AI agent is roughly an LLM, a harness, and tools, working in a
-loop.](slides/assets/diagrams/ai-agent-simple.svg){#fig-agent-overview fig-alt="An AI agent is roughly an LLM plus a harness plus tools. The user sends a prompt into the context, which sits inside the harness. The context goes to the LLM, which predicts the next token. The LLM either sends an action to the tools, such as search, code, or APIs, or returns a final answer to the user. Each tool result goes back into the context, and the loop repeats. Memory, such as a knowledge graph, sits outside the harness: the harness retrieves from memory, and tools read from and write to memory. The harness runs the loop, decides when to stop, and applies guardrails."}
+loop.](slides/assets/diagrams/ai-agent-simple.svg){#fig-agent-overview fig-alt="An AI agent is roughly an LLM plus a harness plus tools. The user sends a prompt into the context, which sits inside the harness. The context goes to the LLM, which predicts the next token. The LLM writes either an action, which the harness runs with tools such as search, code, or APIs, or a final answer, which the harness returns to the user. Each tool result goes back into the context, and the loop repeats. Memory, such as a knowledge graph, sits outside the harness: the harness retrieves from memory, and tools read from and write to memory. The harness runs the loop, decides when to stop, and applies guardrails."}
 
 ### An AI agent is an LLM in a loop
 
@@ -149,11 +149,14 @@ fix the code, and run the code again.
 
 Three parts work together. The LLM chooses the next step, the tools carry out
 the step, and the harness, the software around the LLM, connects the two. In
-each pass of the loop, the LLM reads the context and writes either an action or
-a final answer. An action produces a result, the result joins the context, and
-the next pass begins. The LLM is still only predicting tokens. The difference
-is that each prediction can build on something that just happened, such as an
-error message from R.
+each pass of the loop, the LLM reads the context and writes an action, a
+question for the user, or a final answer. An action produces a result, the
+result joins the context, and the next pass begins.
+
+The agent loop is separate from the token loop in @fig-llm-generation. In each
+pass of the agent loop, the LLM generates a complete action or answer, one token
+at a time. The LLM is still only predicting tokens. The difference is that each
+pass can build on something that just happened, such as an error message from R.
 
 ### The prompt is only part of the context
 
@@ -177,6 +180,11 @@ The LLM sees more than the prompt. For each pass, the harness assembles the
 Deciding what goes into the context for each pass is called **context
 engineering**. When an answer looks wrong, check the context first. A file may
 be missing, out of date, or only partly read.
+
+The context may also leave your organization. On each pass, the harness sends
+the context to wherever the LLM is hosted, including file contents and tool
+results. Use confidential study data only in an approved environment.
+@sec-ai-first-sdlc discusses where study data may go.
 
 ### Tools turn actions into results
 
@@ -210,29 +218,36 @@ outside the context, such as notes from earlier sessions or past decisions.
 Memory can be a set of files or a **knowledge graph**, which records items and
 the links between items, such as which SAP section defines which table.
 
-To **retrieve** is to find the relevant part of memory and copy that part into
-the context. Until then, saved information has no effect on the answer.
-Retrieval can miss something relevant or return something out of date. An agent
-that retrieves last year's rounding rule may apply the wrong rule with full
-confidence. Rules and decisions that matter belong in versioned artifacts that
-people can review.
+To **retrieve** is to find relevant information in memory or in documents, such
+as a protocol or SAP, and copy that information into the context. Until then,
+the information has no effect on the answer. Retrieval can miss something
+relevant or return something out of date. An agent that retrieves last year's
+rounding rule may apply the wrong rule with full confidence.
+
+Tools can also write to memory, so a mistake saved in one session can be
+retrieved and repeated in the next. Rules and decisions that matter belong in
+versioned artifacts that people can review.
 
 ### The harness runs the loop
 
 The **harness** builds the context, calls the LLM, runs each action, records
-what happened, and decides when to stop. Two products that use the same LLM can
-behave differently because each product supplies different context, tools, and
-rules. When you record a benchmark result, record the model, the harness, and
-the version of each.
+what happened, and decides when to stop. In @fig-agent-overview, the arrows for
+the action and the final answer start at the LLM, but the harness handles both.
+
+Two products that use the same LLM can behave differently because each product
+supplies different context, tools, and rules. When you record a benchmark
+result, record the model, the harness, and the version of each.
 
 The harness also applies **guardrails**, which are limits on what the agent may
-do. Examples are read-only access to study data, approval before a file is
-changed, and a maximum number of steps. A guardrail is stronger than an
-instruction in the prompt. An LLM may fail to follow "do not edit the data," but
-the harness can block the edit.
+do, such as approval before a file is changed and a maximum number of steps. A
+guardrail is stronger than an instruction in the prompt, because an LLM may fail
+to follow "do not edit the data." Guardrails may not be enough when the agent can
+run code, because an R script can also change a file. Protect study data in the
+environment as well, for example with read-only access. @sec-intro-ai-agent
+calls these limits the accessible environment.
 
 The loop ends when the LLM writes a **final answer** instead of an action. The
-harness can also stop the loop early, for example at the maximum number of
-steps, so check that the work is complete. A final answer means only that the
-loop has stopped. Whether the result is acceptable is still a decision for a
-named person.
+loop can also pause to ask a person for input or approval, or stop early, for
+example at the maximum number of steps, so check that the work is complete. A
+final answer means only that the loop has stopped. Whether the result is
+acceptable is still a decision for a named person.

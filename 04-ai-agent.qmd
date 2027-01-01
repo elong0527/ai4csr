@@ -40,7 +40,8 @@ and human decision rights.
 
 ## What an AI agent is
 
-@sec-agent-overview explains how LLMs and agents work in more detail.
+@sec-agent-overview explains how an LLM generates text and how a basic agent loop
+works.
 
 A **large language model (LLM)** interprets supplied context and generates a
 response. The **context** includes the request, instructions, documents, prior
