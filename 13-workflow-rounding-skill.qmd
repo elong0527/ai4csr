@@ -1,3 +1,8 @@
+---
+aliases:
+  - 07-workflow-rounding-skill.html
+---
+
 # From one-file skill to maintainable rounding workflow {#sec-workflow-rounding-skill}
 
 ::: callout-tip
