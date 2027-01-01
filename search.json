@@ -4,7 +4,27 @@
     "href": "index.html",
     "title": "AI-First Workflows for Clinical Study Reporting and Submission",
     "section": "",
-    "text": "Welcome\nWelcome to a practical guide to AI-first workflows for clinical study reporting and submission.\nThis book explores how organizations can move from isolated AI adoption toward an AI-native way of working by building AI-first workflows across clinical study reports. In these workflows, an AI agent performs a bounded, repeatable first pass; people define and monitor the process, review the evidence, and remain responsible for decisions.\nThe focus is not a particular model or software stack. Instead, it is on durable principles that teams can adapt to their own technology, governance, and operating environment.\nThe book is written for members of Biometrics departments in biopharmaceutical companies who design, perform, review, or govern clinical study reports and want to integrate AI systematically into their organization.",
+    "text": "Welcome\nIn an AI-first workflow, an AI agent performs a bounded, repeatable first pass. People define and monitor the process, review the evidence, and remain responsible for decisions. This book shows how to move from using AI on isolated tasks to designing integrated workflows.\nThe focus is on durable principles with examples, not a particular model or software stack. Teams can adapt them to their own technology, governance, and operating environment.",
+    "crumbs": [
+      "Welcome"
+    ]
+  },
+  {
+    "objectID": "index.html#who-this-book-is-for",
+    "href": "index.html#who-this-book-is-for",
+    "title": "AI-First Workflows for Clinical Study Reporting and Submission",
+    "section": "Who this book is for",
+    "text": "Who this book is for\nThe book is written for members of Biometrics organizations in biopharmaceutical companies who support clinical development. It assumes that you:\n\nhave a basic understanding of AI agents;\nuse AI for some of your daily work; and\nhave used R or Python in clinical development.\n\nFor a refresher on AI agents, see 3  Onboarding an AI agent.",
+    "crumbs": [
+      "Welcome"
+    ]
+  },
+  {
+    "objectID": "index.html#how-to-read-this-book",
+    "href": "index.html#how-to-read-this-book",
+    "title": "AI-First Workflows for Clinical Study Reporting and Submission",
+    "section": "How to read this book",
+    "text": "How to read this book\n\nStart with the diagrams. Where a chapter has them, they cover its main idea, so you can go through the book quickly without reading the details.\nShare the chapter with your AI agent, then explain each diagram in your own words. Ask the agent to check your explanation against the chapter, then decide for yourself:\n\nIf you can explain it, you have the main idea. Skip to the next chapter.\nIf you cannot, stay in the session. Discuss the chapter until the idea is clear, then try again.\n\nEither way, ask the agent to help you apply the idea to your own work.",
     "crumbs": [
       "Welcome"
     ]
