@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="714" height="218" viewBox="-24 -24 714 218">
+<rect x="-24" y="-24" width="714" height="218" fill="#ffffff"/>
+<rect x="0" y="0" width="158" height="52" rx="13" ry="13" fill="#ffffff" stroke="#385898" stroke-width="2" opacity="1"/>
+<rect x="202" y="0" width="232" height="52" rx="13" ry="13" fill="#ffffff" stroke="#385898" stroke-width="2" opacity="1"/>
+<rect x="532" y="0" width="134" height="52" rx="13" ry="13" fill="#ffffff" stroke="#385898" stroke-width="2" opacity="1"/>
+<rect x="202" y="118" width="232" height="52" rx="13" ry="13" fill="#ffffff" stroke="#385898" stroke-width="2" opacity="1"/>
+<path d="M 160 26 L 199 26" fill="none" stroke="#454b53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="199" y1="26" x2="187.784" y2="34.3786" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<line x1="199" y1="26" x2="187.784" y2="17.6214" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<path d="M 436 26 L 529 26" fill="none" stroke="#454b53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="529" y1="26" x2="517.784" y2="34.3786" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<line x1="529" y1="26" x2="517.784" y2="17.6214" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<path d="M 286 54 L 286 115" fill="none" stroke="#454b53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="286" y1="115" x2="277.621" y2="103.784" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<line x1="286" y1="115" x2="294.379" y2="103.784" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<path d="M 350 116 L 350 55" fill="none" stroke="#454b53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="350" y1="55" x2="358.379" y2="66.216" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<line x1="350" y1="55" x2="341.621" y2="66.216" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<text x="79" y="31.65" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">Read the diagram</text>
+<text x="318" y="31.65" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">Explain it to your AI agent</text>
+<text x="599" y="31.65" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">Next chapter</text>
+<text x="318" y="149.65" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">Discuss the chapter</text>
+<text x="479" y="15.775" font-family="Helvetica, Arial, sans-serif" font-size="14.5" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">If you can</text>
+<text x="276" y="88.775" font-family="Helvetica, Arial, sans-serif" font-size="14.5" fill="#1e1e1e" text-anchor="end" opacity="1" style="white-space:pre">If you cannot</text>
+<text x="360" y="88.775" font-family="Helvetica, Arial, sans-serif" font-size="14.5" fill="#1e1e1e" text-anchor="start" opacity="1" style="white-space:pre">Try again</text>
+</svg>

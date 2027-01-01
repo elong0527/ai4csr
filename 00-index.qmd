@@ -21,6 +21,8 @@ For a refresher on AI agents, see
 
 ## How to read this book {.unnumbered}
 
+![](assets/diagrams/how-to-read.svg){fig-alt="How to read each chapter. Read the diagram, then explain it to your AI agent. If you can, go to the next chapter. If you cannot, discuss the chapter with your AI agent and try again."}
+
 Start with the diagrams. They cover the main idea of each chapter, so you can go
 through the book quickly without reading the details.
 
