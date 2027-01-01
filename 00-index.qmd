@@ -23,15 +23,18 @@ For a refresher on AI agents, see
 
 ![](assets/diagrams/how-to-read.svg){fig-alt="How to read each chapter. Read the diagram, then explain it to your AI agent. If you can, go to the next chapter. If you cannot, discuss the chapter with your AI agent and try again."}
 
-Start with the diagrams. They cover the main idea of each chapter, so you can go
-through the book quickly without reading the details.
+Start with the diagrams. Where a chapter has them, they cover its main idea, so
+you can go through the book quickly without reading the details.
 
-Share the chapter with your AI agent, then explain each diagram to it in your own
-words:
+Share the chapter with your AI agent, then explain each diagram in your own
+words. Ask the agent to check your explanation against the chapter, then decide
+for yourself:
 
-- **If you can**, you have the main idea. Skip to the next chapter.
+- **If you can explain it**, you have the main idea. Skip to the next chapter.
 - **If you cannot**, stay in the session. Discuss the chapter until the idea is
-  clear, and apply it to your own work.
+  clear, then try again.
+
+Either way, ask the agent to help you apply the idea to your own work.
 
 ::: {.content-visible when-format="html"}
 
