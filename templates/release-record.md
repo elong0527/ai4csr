@@ -25,6 +25,16 @@ with operating roles, scope, and support confirmed.>
 <Target environment, users, inputs, trigger, schedule, expected outputs, and
 explicit scope limits.>
 
+## Data boundary
+
+<Where the agent and the model run: inside the company boundary, outside, or
+mixed. A model hosted by a vendor is outside. Which artifacts cross the boundary
+in each direction, and under which agreement. What never leaves. Who confirmed
+the de-identification before patient-level data left, what was removed, and
+where the evidence is kept. Coded participant numbers alone do not make a
+dataset de-identified. A new vendor, a new data flow, or a moved boundary
+returns the workflow to Plan.>
+
 ## Execution environment and sandboxing
 
 <Where agent-generated code is allowed to execute. Agent-generated code runs

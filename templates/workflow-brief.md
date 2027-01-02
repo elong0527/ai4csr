@@ -16,7 +16,8 @@ bounded, testable development target? Record accept / revise / stop.>
 
 ## Problem and people affected
 
-<Clinical problem, who is affected, and why it matters.>
+<Clinical problem, who is affected, why it matters, and the known cost of a
+failure.>
 
 ## Current process and trigger event
 
@@ -32,7 +33,9 @@ bounded, testable development target? Record accept / revise / stop.>
 
 ## Candidate success measures and baseline
 
-<How success will be measured; current baseline performance if known.>
+<How success will be measured, with at least one measure of speed and one of
+quality; current baseline performance if known; the results that would stop the
+work.>
 
 ## Assumptions, risks, and dependencies
 
