@@ -44,6 +44,10 @@ risks, human oversight, and prototypes, and to work with AI engineers.
 - Avoid hype; attribute vendor claims.
 - Recap foundational concepts with a cross-reference; do not redefine them.
 - Keep production engineering details in optional callouts.
+- Name the thing. Avoid *it*, *this*, and *that* when the reader must look back
+  to find the meaning. Write "the rule is complete", not "it is complete", and
+  "this check", not "this" alone. Repeat the noun when two nouns could fit.
+  Natural dialogue may use pronouns.
 
 ## Characters
 

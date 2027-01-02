@@ -1,165 +1,225 @@
 # AI-first workflows in Biometrics {#sec-ai-first-workflow}
 
 ::: callout-tip
-AI adoption adds AI to an existing task. An AI-first workflow redesigns a
-bounded process so an agent can perform structured work under explicit rules,
-evidence requirements, and human decision rights.
+Build an AI-native Biometrics organization one AI-first workflow at a time. In
+each workflow, people agree on the rules, AI agents and software do the first
+pass and return evidence, and people make the decisions.
 :::
 
-Clinical trial development is already organized as a chain of connected
-workflows. The study protocol informs trial operations and the statistical
-analysis plan (SAP). Collected data move through the Study Data Tabulation
-Model (SDTM) and Analysis Data Model (ADaM) into tables,
-listings, and figures (TLFs). Those results support the clinical study report
-and regulatory submission. Every step has inputs, rules, handoffs, reviews, and
-accountable owners.
+## Shall we build an AI-native Biometrics organization?
 
-AI can do more than accelerate one isolated task. An agent can inspect
-artifacts, use tools, execute several steps, observe results, and return
-evidence-backed findings or recommendations. Using that capability reliably
-requires the surrounding workflow to be designed for human-agent
-collaboration.
+Let's start with a mental game. You have just joined a small to midsize
+biopharmaceutical company as its Head of Biometrics, and you are the first
+hire. Contract research organizations (CROs) ran the earlier studies. In-house,
+you start from a blank slate.
 
-In this book, an **AI-first workflow** is a bounded, repeatable process designed
-for an AI agent to perform structured work with tools, while explicit
-artifacts, rules, events, benchmarks, and human decision rights govern its
-execution and improvement.
+In your first month, you meet the Chief Medical Officer (CMO) about the
+pipeline. One compound is about to enter its pivotal trial, two more are close
+behind, and the board wants submission dates. As you close your laptop, the CMO
+adds one more thing.
 
-## From AI adoption to AI-first
+"By the way, a board member asked me about AI-native organizations last week.
+Faster work, fewer surprises, that's the pitch. Shall we build an AI-native
+Biometrics organization, or is it just a buzzword?"
 
-**AI adoption** begins when an individual uses AI for an isolated task inside
-an existing workflow. A person decides when to invoke AI, assembles the
-context, reviews the response, and moves the work forward. This can improve
-personal productivity, but the workflow itself remains unchanged. The
-KEYNOTE-189 demonstration in @sec-intro-ai-agent uses this pattern to show what
-a single prompt can accomplish and why a repeatable workflow needs more than a
-prompt.
+"Maybe," you say. "What are you hoping AI-native would fix?"
 
-An **AI-first workflow** begins with the work rather than the model. The team
-defines the objective, boundary, evidence, success measures, and decision
-rights, then assigns each step to the component best suited to perform it. AI
-does not need to perform every task or make final decisions.
+The CMO thinks for a moment. "Which tools you pick is up to you. I want our
+compounds submitted smoothly. If this helps, show me how. If it doesn't, let's
+not do it just because everyone is talking about it."
 
-| Characteristic | AI adoption | AI-first workflow |
-|---|---|---|
-| **Unit of work** | An isolated task | A bounded, repeatable process |
-| **Invocation** | A person starts a prompt | A defined event or rule starts the work |
-| **Context** | Assembled for the interaction | Supplied through controlled, versioned artifacts |
-| **Output** | A response for a person to interpret | A structured artifact with evidence, coverage, and uncertainty |
-| **Success** | Immediate usefulness | Performance against a defined benchmark |
-| **Continuity** | The next interaction starts largely anew | State and human decisions inform the next run |
+"Fair enough. Whatever we try, it can't put the pivotal trial at risk. What
+headcount can I plan for?"
 
-## How an AI-first workflow works
+"Nothing is fixed. I've seen Biometrics run with twenty people and with five.
+Now I even hear about a one-person organization. Tell me what you need, what
+stays outsourced, and why. Come back in two weeks with a plan."
 
-An AI-first workflow does not begin and end with a prompt. It connects AI to a
-repeatable process:
+Before you answer, decide what the buzzword means. For now, AI-native means AI
+does the first pass in most workflows, and people decide.
 
-> Event -> Task -> Tools and agent -> Evidence -> Human decision ->
-> Recorded state
+Assume that the company already provides approved models and agents, with
+secure access to study data. However many agents do the work, people remain
+accountable for the results and for meeting regulatory requirements.
 
-An event starts the workflow, such as a change to an SAP, dataset, program, or
-output. The task definition states the objective, source artifacts, allowed
-tools, expected result, conditions for stopping, and responsible reviewer.
+So what would you bring to that meeting? Write down your answer before reading
+on: yes, no, or not yet; which workflow would come first and how a submission
+would benefit; how many people you would need; and what you would outsource.
 
-The workflow gives the agent current, versioned artifacts instead of relying
-on whatever happens to be available in a chat. The agent returns a structured
-finding that states what was checked, the supporting evidence, any uncertainty,
-and what it could not cover. A human reviews the finding, makes the decision,
-and records that decision for the next run.
+Suppose you say yes. Within hours, you could have a working prototype of one
+small task, such as a single table from a completed study. But the CMO asked
+for submissions, not prototypes. A prototype works for its builder. A
+production workflow must also work for a colleague, on the next project, and
+after the analysis plan, the data, or the AI model changes. The workflow must
+show what was checked and who decided.
 
-The design separates three kinds of work:
+The gap between prototype and production is why we wrote this book. A better
+prompt does not close the gap. Your organization must decide which rules
+everyone shares, who or what does each step, what proves a workflow is good
+enough to use, and who keeps the workflow running when something changes. This
+chapter covers the shared rules and who does each step. @sec-ai-first-sdlc
+covers testing and maintaining a workflow. The book offers one opinionated way,
+not the only way. If your team is small, keep each decision simple and do not
+over-engineer.
 
-| Work | Best-suited component |
-|---|---|
-| Apply an exact rule, calculation, or comparison | Deterministic software |
-| Interpret written requirements, trace context, or plan variable steps | AI agent |
-| Exercise domain judgment, approve policy, or accept accountability | Human role |
+## From AI adoption to AI-native
 
-The simplest capable component should perform each step. An AI agent should
-not replace a deterministic test, and access to a tool should never be confused
-with approval authority. @sec-principle-overview develops the design principles
-that make this division of work inspectable and trustworthy.
+Clinical trial development is already a chain of connected workflows. The
+protocol informs the statistical analysis plan (SAP). Collected data move
+through the Study Data Tabulation Model (SDTM) and Analysis Data Model (ADaM)
+into tables, listings, and figures (TLFs), and then into the clinical study
+report (CSR) and the submission. AI can enter this chain in three ways.
 
-## Human accountability is not optional
+| AI adoption | AI-first workflow | AI-native organization |
+| --- | --- | --- |
+| **AI helps one person with one task** | **AI does the first pass in one workflow** | **Most workflows are AI-first and connected** |
+| The workflow does not change. | People agree on the rules. AI agents and software do the first pass and return evidence. People decide. | Workflows share specifications, data, and recorded decisions. |
+| *Example: one person asks a chatbot to draft a table footnote.* | *Example: an approved rule change starts an agent, which drafts updates to the affected tables for review.* | *Example: an approved SAP change reaches the analysis data, tables, and study report, and a person decides at each step.* |
 
-In an AI-first workflow, the human role shifts from manually executing every
-step toward defining the work, supervising agents and tools, reviewing
-exceptions, challenging evidence, and improving the workflow. The agent can
-retrieve, compare, draft, run approved tools, and monitor routine conditions.
-The accountable human retains responsibility for the decision and its
-consequences.
+**AI adoption** begins when one person uses AI for an isolated task. Trying one
+task is a quick way to learn where AI can help, but people still look up the
+rules and check the results as before. @sec-intro-ai-agent walks through an
+example.
 
-This makes three human capabilities especially valuable: systems thinking,
-end-to-end knowledge, and exception handling.
+In an **AI-first workflow**, people agree on the rules before the run, AI
+agents and software do the first pass and return evidence, and people review
+the evidence and decide. AI-first does not mean AI-only.
+
+Shared artifacts, agreed rules, events, benchmarks (test cases with known
+answers), and human decisions keep the workflow bounded and repeatable. The team
+agrees when a run is due. The starting event can be a prompt, a changed SAP, a
+new data transfer, or the result of another workflow.
+
+An organization is **AI-native** when most of its workflows are AI-first and
+connected through shared, inspectable artifacts, such as specifications, data,
+and recorded decisions.
+
+## Agree on the rules before AI starts
+
+In some diabetes trials, a participant whose blood glucose exceeds a limit set
+in the protocol can receive additional glucose-lowering treatment, called
+glycemic rescue. Should an adverse event that happens after rescue be counted?
+
+In the [public record of one completed
+trial](https://clinicaltrials.gov/study/NCT01682759?tab=results),
+the rule depends on the table. The serious adverse event table includes data
+after rescue. The non-serious table excludes the same data, as does one primary
+outcome, the percentage of participants with any adverse event.
+
+The completed trial is public, so an AI model may already know the rule. Your
+ongoing trial may follow a different rule, written only in your team's
+documents. Unless someone provides your rule, even the best model may apply the
+public one instead. So before you choose a model, decide where your rule should
+live.
+
+![In AI adoption, each person supplies the rule. In an AI-first workflow, the team agrees on, checks, and shares one rule.](assets/diagrams/one-rule.svg){#fig-one-rule .lightbox fig-alt="Two ways to supply one rule. On the left, AI adoption: three people each supply the rule in a different way. One pastes the SAP into the chat, one types the rule from memory, and one does not mention the rule. On the right, an AI-first workflow: the team agrees on the rule, a reviewer checks it, and it is kept in a shared specification. For adverse events after glycemic rescue, by table: serious events, include; non-serious events, exclude; any event (primary outcome), exclude."}
+
+On the left side of @fig-one-rule, each person finds their own way. Each may
+receive a table that looks right, but the same table may follow three different
+rules. The gap is in the process, not the people: there is no shared place for
+the rule.
+
+In an AI-first workflow, the team agrees on the rule first. Then a reviewer who
+did not write the rule checks three things: the rule is complete for every
+table, the wording is clear, and the rule matches the SAP. After the check, the
+team adds the rule to a shared specification. People, software, and agents all
+work from the same specification.
+
+The check matters as much as the agreement, because a gap in a shared rule
+reaches every table built on the rule.
+
+## AI does the first pass, people decide
+
+Suppose an approved SAP amendment changes the rescue rule before the study is
+unblinded: non-serious adverse event tables now include data after rescue. The
+amendment is invented for illustration. The team updates the shared
+specification and has the new rule checked before the run. @fig-one-run shows
+who does what.
+
+![One run after an approved SAP amendment changes the rescue rule. The agent does the first pass and uses software for exact work. A person reviews the evidence and decides.](assets/diagrams/one-run.svg){#fig-one-run .lightbox fig-alt="One run from left to right. The event, an approved SAP amendment with the new rule checked, starts the first pass. In the first pass, an agent finds what the new rule affects and drafts updates. The agent calls software to recount the adverse events and gets the results back. A person then reviews the evidence and decides. Below, shared artifacts hold the agreed rule, evidence, and recorded decisions. They supply the rule to the first pass and receive the decision and evidence from the person."}
+
+Once the new rule is checked, the run starts automatically or with a person's
+prompt. The agent finds the programs, tables, and footnotes affected and drafts
+the updates. Software, not the agent, counts the adverse events. A reviewer
+then checks the drafts and the new counts, and nothing is final until the
+reviewer approves. If the rule is unclear, the agent stops and asks a person
+instead of guessing.
+
+People now spend less time on repetitive updates and more time on the rules,
+the exceptions, and the evidence. Knowing a study from end to end becomes more
+valuable, not less. @sec-principle-overview explains the principles behind who
+does what.
 
 ::: {.callout-warning title="AI output is not regulatory clearance"}
-An April 2026
-[FDA warning letter to Purolea Cosmetics Lab](https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/purolea-cosmetics-lab-722591-04022026)
-described a drug manufacturer that used AI agents to create specifications,
-procedures, and production records. FDA found that the firm had not adequately
-reviewed the generated documents for accuracy and Current Good Manufacturing
-Practice (CGMP) compliance. The firm
-also reportedly relied on the agent's failure to mention a requirement as a
-reason for not knowing that the requirement applied.
-
-The letter concerns pharmaceutical manufacturing and CGMP, not clinical study
-reporting. Its workflow lesson still transfers: AI-generated content remains a
-draft until an authorized person verifies and approves it. The workflow must
-check authoritative requirements, disclose what it did not cover, and preserve
-the evidence behind the decision. An agent cannot be the source of regulatory
-truth or its own approver.
+An April 2026 [FDA warning
+letter](https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/purolea-cosmetics-lab-722591-04022026)
+cited a drug manufacturer that used AI agents to create specifications,
+procedures, and production records without adequately reviewing the documents.
+The letter concerns manufacturing, not clinical study reporting, but the lesson
+still applies: AI output is a draft until an authorized person verifies and
+approves the content.
 :::
 
-## Where AI-first workflows apply in Biometrics
+## Choose your first workflow
 
-AI-first workflows can support each Biometrics pillar without changing who is
-accountable for the work.
+You do not need to connect the whole organization at once. Choose one workflow
+that is small enough to observe closely and valuable enough to improve real
+work. Later chapters work through three examples: answering one study design
+question (@sec-workflow-study-design), checking rounding rules in analysis and
+reporting (@sec-workflow-rounding-prompt), and reviewing one SAP change across
+code and results (@sec-workflow-sap-change).
 
-| Pillar | Useful first pass | Human decision |
-|---|---|---|
-| **Data management** | Compare edit checks, draft queries, trace unresolved issues | Approve queries and database readiness |
-| **Statistical science** | Find inconsistencies across the protocol and SAP, assemble evidence, draft questions | Approve design, methods, and interpretation |
-| **Analysis and reporting** | Check traceability, execute code, compare TLFs, draft findings | Validate results and approve deliverables |
+Before building, the team should answer six questions about the workflow.
+@fig-workflow-questions shows where each question belongs.
 
-Many valuable workflows cross these boundaries. Reviewing a TLF may require the
-SAP, ADaM metadata, executed code, rendered output, and prior decisions. Domain
-expertise and end-to-end knowledge therefore become more important, not less.
+![Six questions to answer before building a workflow.](assets/diagrams/workflow-questions.svg){#fig-workflow-questions .lightbox fig-alt="A workflow with one question for each component. One, event: what starts the workflow? Two, first pass: what do the agent and software do? Three, evidence: what shows the result is right? Four, decision: who decides, and on what basis? Five, stop: when must the agent ask a person? Six, shared artifacts: which rules and data may the workflow use, and where are the decisions kept? The event leads to the first pass, the evidence, and the decision. The first pass can also stop and go directly to a person. Shared artifacts supply the first pass and receive the decision."}
 
-## Start with one bounded workflow
+A workflow is **bounded** when the team can answer all six questions. If one
+answer is missing, make the workflow smaller, or settle the answer first.
 
-An organization does not need to begin with autonomous, end-to-end execution.
-A useful first workflow is small enough to observe closely but valuable enough
-to improve real work. It has a clear beginning and end, accessible source
-artifacts, a reviewable output, and a named person responsible for the decision.
+The six questions describe one run. Three more questions decide whether the
+workflow is worth building and will last. What problem does the workflow solve?
+What proves the workflow is good enough to rely on? Who keeps the workflow
+running when the rules, the data, or the AI model changes? @sec-ai-first-sdlc
+shows how to answer all three.
 
-A workflow is **bounded** when the team can state:
+Begin in advisory mode: the workflow reports, and people act. Try the workflow
+on a completed study, where you can compare the findings with known answers. At
+first, a person can start each run with a prompt, if the team has agreed when a
+run is due. Automated triggers can wait until the workflow proves useful.
 
-- what event starts it;
-- which artifacts and tools it may use;
-- which actions the agent may take;
-- what output it must return;
-- when it must stop or escalate; and
-- who reviews the result and makes the decision.
+## Back to the CMO
 
-The initial implementation should include a task contract, a deterministic
-foundation wherever exact rules can be encoded, and a reviewable result. It can
-begin in advisory mode and expand one boundary at a time. The applied examples
-develop these implementations through the shared AI-first SDLC rather than
-introducing a separate development sequence for each workflow.
+Two weeks have passed, and you are back in the CMO's office.
 
-For example, a first workflow for reviewing a changed table could be defined as
-follows:
+"So," the CMO says, "shall we build it?"
 
-| Element | Definition |
-|---|---|
-| **Trigger** | A pull request changes a table program or rendered output |
-| **Inputs** | Current SAP, output specification, analysis metadata, source code, and rendered table |
-| **Agent task** | Compare the change with the requirements and identify inconsistencies or missing evidence |
-| **Required output** | Structured findings with source references, coverage, uncertainty, and recommended follow-up |
-| **Stop conditions** | A required artifact is missing, versions conflict, or the finding requires statistical judgment |
-| **Human decision** | The accountable reviewer accepts, rejects, or investigates each finding |
+"Yes, but one workflow at a time. The first is small enough to observe closely:
+standardizing one dataset from a completed study. We learn before the next two
+compounds need the workflow. A CRO runs the pivotal trial, and we agree on the
+shared rules together."
 
-This workflow is deliberately narrow, but it establishes reusable capabilities:
-artifact retrieval, traceable review, structured findings, escalation, and a
-recorded human decision. Those capabilities become the foundation for broader
-AI-first workflows and for the lifecycle described in @sec-ai-first-sdlc.
+"And headcount?"
+
+"A small team that owns the rules and reviews the evidence. I'll size the full
+team after the first workflow."
+
+"What would make you stop?"
+
+"If the workflow misses errors we should have caught, or if checking the
+evidence takes longer than doing the work ourselves."
+
+The CMO nods. "Good. Show me the first one."
+
+This book does not cover study data standardization yet. The closest worked
+example is @sec-workflow-sap-change.
+
+::: {.callout-note title="Compare your answer with ours"}
+Your answer may differ from ours, because your organization is probably not a
+blank slate. The order can still help: agree on the rules, let AI do the first
+pass, and prove one workflow before you redesign the organization.
+
+The aim is not a smaller team. The aim is to support more compounds well, and
+to give people more time for work that needs judgment. Whatever the team size,
+the company's quality and validation requirements still apply.
+:::
