@@ -35,12 +35,8 @@ headcount can I plan for?"
 Now I even hear about a one-person organization. Tell me what you need, what
 stays outsourced, and why. Come back in two weeks with a plan."
 
-Before you answer, decide what the buzzword means. In this book, an
-organization is **AI-native** when most of its workflows are AI-first and
-connected through shared, inspectable artifacts, such as specifications, data,
-and recorded decisions. In an **AI-first** workflow, people agree on the rules,
-AI agents and software do the first pass and return evidence, and people
-decide.
+Before you answer, decide what the buzzword means. For now, AI-native means AI
+does the first pass in most workflows, and people decide.
 
 Assume that the company already provides approved models and agents, with
 secure access to study data. However many agents do the work, people remain
@@ -72,35 +68,31 @@ Clinical trial development is already a chain of connected workflows. The
 protocol informs the statistical analysis plan (SAP). Collected data move
 through the Study Data Tabulation Model (SDTM) and Analysis Data Model (ADaM)
 into tables, listings, and figures (TLFs), and then into the clinical study
-report (CSR) and the submission. You can add AI to a single task, let AI take
-the first pass in a workflow, or design the whole chain around people and AI
-working together.
+report (CSR) and the submission. AI can enter this chain in three ways.
 
-| AI adoption | AI-first | AI-native |
+| AI adoption | AI-first workflow | AI-native organization |
 | --- | --- | --- |
-| **AI added to existing work** | **AI is the default starting point** | **AI is a core collaborator** |
-| AI helps with isolated tasks; the workflow does not change. | AI starts and executes the tasks of some workflows. | AI-human collaboration is designed across workflows. |
-| *Example: ChatGPT drafts an email or summarizes a document.* | *Example: every analysis starts with a prompt to an AI agent.* | *Example: AI agents run CDISC data standardization end to end.* |
+| **AI helps one person with one task** | **AI does the first pass in one workflow** | **Most workflows are AI-first and connected** |
+| The workflow does not change. | People agree on the rules. AI agents and software do the first pass and return evidence. People decide. | Workflows share specifications, data, and recorded decisions. |
+| *Example: one person asks a chatbot to draft a table footnote.* | *Example: an approved rule change starts an agent, which drafts updates to the affected tables for review.* | *Example: an approved SAP change reaches the analysis data, tables, and study report, and a person decides at each step.* |
 
-**AI adoption** begins when one person uses AI for an isolated task inside an
-existing workflow. Trying AI on one task is a quick way to learn where AI can
-help. The rest of the workflow does not change: people still look up the rules,
-check the results, and hand them over as they did before. @sec-intro-ai-agent
-walks through an example.
+**AI adoption** begins when one person uses AI for an isolated task. Trying one
+task is a quick way to learn where AI can help, but people still look up the
+rules and check the results as before. @sec-intro-ai-agent walks through an
+example.
 
-In an **AI-first workflow**, AI does the first pass, and then a person reviews
-the result. People agree on the rules before the run. AI agents and software do
-the work and return evidence. People review the evidence and decide. AI-first
-does not mean AI-only.
+In an **AI-first workflow**, people agree on the rules before the run, AI
+agents and software do the first pass and return evidence, and people review
+the evidence and decide. AI-first does not mean AI-only.
 
-An AI-first workflow is also bounded and repeatable. Shared artifacts, agreed
-rules, events, benchmarks (test cases with known answers), and human decisions
-govern how the workflow runs and improves. The starting event can be a prompt,
-a changed SAP, a new data transfer, or the result of another workflow. The same
-rules and steps apply in every case.
+Shared artifacts, agreed rules, events, benchmarks (test cases with known
+answers), and human decisions keep the workflow bounded and repeatable. The team
+agrees when a run is due. The starting event can be a prompt, a changed SAP, a
+new data transfer, or the result of another workflow.
 
-**AI-native** describes the organization, not one workflow. You get there one
-AI-first workflow at a time.
+An organization is **AI-native** when most of its workflows are AI-first and
+connected through shared, inspectable artifacts, such as specifications, data,
+and recorded decisions.
 
 ## Agree on the rules before AI starts
 
@@ -108,10 +100,11 @@ In some diabetes trials, a participant whose blood glucose exceeds a limit set
 in the protocol can receive additional glucose-lowering treatment, called
 glycemic rescue. Should an adverse event that happens after rescue be counted?
 
-The [public record of one completed
-trial](https://clinicaltrials.gov/study/NCT01682759?tab=results#adverse-events)
-gives two answers. Serious adverse events include data after glycemic rescue.
-Non-serious adverse events exclude the same data.
+In the [public record of one completed
+trial](https://clinicaltrials.gov/study/NCT01682759?tab=results#adverse-events),
+the rule depends on the table. The serious adverse event table includes data
+after rescue. The non-serious table excludes the same data, as does one primary
+outcome, the percentage of participants with any adverse event.
 
 The completed trial is public, so an AI model may already know the rule. Your
 ongoing trial may follow a different rule, written only in your team's
@@ -119,34 +112,34 @@ documents. Unless someone provides your rule, even the best model may apply the
 public one instead. So before you choose a model, decide where your rule should
 live.
 
-![In AI adoption, each person supplies the rule. In an AI-first workflow, the team agrees on, checks, and shares one rule.](assets/diagrams/one-rule.svg){#fig-one-rule .lightbox fig-alt="Two ways to supply one rule. On the left, AI adoption: three people each supply the rule in a different way. One pastes the SAP into the chat, one types the rule from memory, and one does not mention the rule. On the right, an AI-first workflow: the team agrees on the rule, a reviewer checks it, and it is kept in a shared specification. For adverse events after glycemic rescue, serious events are included and non-serious events are excluded."}
+![In AI adoption, each person supplies the rule. In an AI-first workflow, the team agrees on, checks, and shares one rule.](assets/diagrams/one-rule.svg){#fig-one-rule .lightbox fig-alt="Two ways to supply one rule. On the left, AI adoption: three people each supply the rule in a different way. One pastes the SAP into the chat, one types the rule from memory, and one does not mention the rule. On the right, an AI-first workflow: the team agrees on the rule, a reviewer checks it, and it is kept in a shared specification. For adverse events after glycemic rescue, by table: serious events, include; non-serious events, exclude; any event (primary outcome), exclude."}
 
-In AI adoption, each person finds their own way, as the left side of
-@fig-one-rule shows. One person pastes the SAP section into the chat. Another
-types the rule from memory. A third does not mention the rule. Each may receive
-a table that looks right, but the tables may not follow the same rule. The gap
-is in the process, not the people: there is no shared place for the rule.
+On the left side of @fig-one-rule, each person finds their own way. Each may
+receive a table that looks right, but the same table may follow three different
+rules. The gap is in the process, not the people: there is no shared place for
+the rule.
 
 In an AI-first workflow, the team agrees on the rule first. Then a reviewer who
-did not write the rule checks three things: the rule is complete, the wording
-is clear, and the rule matches the SAP. After the check, the team adds the rule
-to a shared specification. People, software, and agents all work from the same
-specification.
+did not write the rule checks three things: the rule is complete for every
+table, the wording is clear, and the rule matches the SAP. After the check, the
+team adds the rule to a shared specification. People, software, and agents all
+work from the same specification.
 
 The check matters as much as the agreement, because a gap in a shared rule
 reaches every table built on the rule.
 
 ## AI does the first pass, people decide
 
-Suppose the team changes the rescue rule, so that non-serious adverse events
-after rescue are now counted too. The change is invented for illustration. Any
-table that counts adverse events may now need an update. @fig-one-run shows who
-does what.
+Suppose an approved SAP amendment changes the rescue rule before the study is
+unblinded: non-serious adverse event tables now include data after rescue. The
+amendment is invented for illustration. The team updates the shared
+specification and has the new rule checked before the run. @fig-one-run shows
+who does what.
 
-![One run after the rescue rule changes. The agent does the first pass and uses software for exact work. A person reviews the evidence and decides.](assets/diagrams/one-run.svg){#fig-one-run .lightbox fig-alt="One run from left to right. An event, either an approved rule change or a request from a person, starts the first pass. In the first pass, an agent finds what the new rule affects and drafts updates. The agent calls software to recount the adverse events and gets the results back. A person then reviews the evidence and decides. Below, shared artifacts hold the agreed rule, evidence, and recorded decisions. They supply the rule to the first pass and receive the decision and evidence from the person."}
+![One run after an approved SAP amendment changes the rescue rule. The agent does the first pass and uses software for exact work. A person reviews the evidence and decides.](assets/diagrams/one-run.svg){#fig-one-run .lightbox fig-alt="One run from left to right. The event, an approved SAP amendment with the new rule checked, starts the first pass. In the first pass, an agent finds what the new rule affects and drafts updates. The agent calls software to recount the adverse events and gets the results back. A person then reviews the evidence and decides. Below, shared artifacts hold the agreed rule, evidence, and recorded decisions. They supply the rule to the first pass and receive the decision and evidence from the person."}
 
-The agent goes first, either when the new rule is approved or when a person
-asks. The agent finds the programs, tables, and footnotes affected and drafts
+Once the new rule is checked, the run starts automatically or with a person's
+prompt. The agent finds the programs, tables, and footnotes affected and drafts
 the updates. Software, not the agent, counts the adverse events. A reviewer
 then checks the drafts and the new counts, and nothing is final until the
 reviewer approves. If the rule is unclear, the agent stops and asks a person
@@ -191,9 +184,9 @@ running when the rules, the data, or the AI model changes? @sec-ai-first-sdlc
 shows how to answer all three.
 
 Begin in advisory mode: the workflow reports, and people act. Try the workflow
-on a completed study, where you can compare the findings with known answers. A
-person can start every run with a prompt at first. Automated triggers can wait
-until the workflow proves useful.
+on a completed study, where you can compare the findings with known answers. At
+first, a person can start each run with a prompt, if the team has agreed when a
+run is due. Automated triggers can wait until the workflow proves useful.
 
 ## Back to the CMO
 
@@ -201,9 +194,15 @@ Two weeks have passed, and you are back in the CMO's office.
 
 "So," the CMO says, "shall we build it?"
 
-"Yes, but one workflow at a time. We start with standardizing study data, on a
-completed study, so we learn before the next two compounds need it. The CRO
-keeps running the pivotal trial, and we agree on the shared rules together."
+"Yes, but one workflow at a time. The first is small enough to observe closely:
+standardizing one dataset from a completed study. We learn before the next two
+compounds need the workflow. A CRO runs the pivotal trial, and we agree on the
+shared rules together."
+
+"And headcount?"
+
+"A small team that owns the rules and reviews the evidence. I'll size the full
+team after the first workflow."
 
 "What would make you stop?"
 
@@ -212,13 +211,15 @@ evidence takes longer than doing the work ourselves."
 
 The CMO nods. "Good. Show me the first one."
 
+This book does not cover study data standardization yet. The closest worked
+example is @sec-workflow-sap-change.
+
 ::: {.callout-note title="Compare your answer with ours"}
 Your answer may differ from ours, because your organization is probably not a
 blank slate. The order can still help: agree on the rules, let AI do the first
 pass, and prove one workflow before you redesign the organization.
 
-There is no right or wrong team size. The aim is not a smaller team. The aim is
-to support more compounds well, and to give people more time for work that
-needs judgment. Whatever the size, the company's quality and validation
-requirements still apply.
+The aim is not a smaller team. The aim is to support more compounds well, and
+to give people more time for work that needs judgment. Whatever the team size,
+the company's quality and validation requirements still apply.
 :::

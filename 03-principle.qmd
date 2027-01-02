@@ -68,8 +68,8 @@ new, repeated, fixed, acknowledged, and unresolved findings.
 
 ## Principle 3: Events and rules
 
-Trust requires agreed triggers, including a person's request, rather than
-relying on someone remembering to ask. An **event** indicates that something
+Trust requires agreed triggers. A person's prompt is a good trigger if the
+team has agreed when a run is due. An **event** indicates that something
 changed or that a person asked. A **rule** determines what the workflow should
 do next.
 
@@ -82,8 +82,8 @@ do next.
 | Human requests a recheck | Run the requested review |
 | Another agent changes a deliverable | Verify downstream impact |
 
-Without explicit triggers, review coverage depends on someone remembering to
-ask. Events and rules make the workflow easier to repeat and explain.
+Without agreed triggers, review coverage depends on one person deciding alone
+when to ask. Events and rules make the workflow easier to repeat and explain.
 
 > Events trigger attention; rules trigger action.
 

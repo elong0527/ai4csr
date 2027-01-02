@@ -193,13 +193,13 @@ consistently.
 
 ## Why the demonstration is adoption, not a workflow
 
-The demonstration leaves the underlying process unchanged. A person manually
-starts the work, supplies the context, interprets the response, and decides
-what happens next.
+The demonstration leaves the underlying process unchanged. One person chooses
+when to start the work, supplies the context, interprets the response, and
+decides what happens next.
 
 | Missing workflow capability | What the demonstration does instead |
 |---|---|
-| Agreed triggers | The only trigger is a person who remembers to send the prompt |
+| Agreed triggers | One person decides when to send the prompt; no team rule says when a run is due |
 | Controlled artifact retrieval | Links are assembled inside one interaction |
 | Repeatable execution contract | The agent may choose a different path on another run |
 | Predetermined benchmark | The returned result is inspected after it is produced |
