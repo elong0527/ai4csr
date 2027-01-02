@@ -6,12 +6,41 @@
 > pattern: the brief and contract are concrete, later artifacts describe the
 > proposed implementation and known gaps.
 
+## Activity: frame one design (40 minutes)
+
+Work in pairs with a browser agent or the prepared packet. The goal is a
+bounded brief with an explicit list of gaps, not a finished design.
+
+1. **Expose (10 minutes).** List everything that the starting request leaves
+   open.
+2. **Narrow (15 minutes).** Complete the brief in section 1 for the synthetic
+   question. Record one assumption that needs a human decision.
+3. **Contract (10 minutes).** In section 2, name one condition that stops or
+   narrows the workflow, and who decides.
+4. **Debrief (5 minutes).** Compare your brief with the facilitator example.
+
+The 40 minutes cover sections 1 and 2, not section 3.
+
 ## 1. Workflow brief (partially completed)
 
 - Artifact version: 0.1 (draft). Status: draft. Date: TODO.
 
-**Unbounded starting request.** "Use AI for study design." TODO: explain in
-one sentence why this is not yet a workflow.
+**Unbounded starting request.** "Design the study for our new first-line
+therapy." TODO: list what the request leaves open, and explain in one sentence
+why the request is not yet a workflow.
+
+**Synthetic question (pre-filled).** Prepare a group sequential design for a
+two-arm Phase 3 trial with progression-free survival (PFS) as the primary
+endpoint, one interim analysis, and one final analysis. The accepted
+assumptions are invented for teaching:
+
+| Open in the request | Accepted assumption |
+|---|---|
+| Patients | One population, intention to treat |
+| Hypothesis | Superiority, one-sided alpha 0.025 |
+| Randomization | 1:1 |
+| Effect and power | Hazard ratio 0.70, 90% power |
+| Alpha spending | Lan-DeMets, O'Brien-Fleming type |
 
 **Narrowed workflow (pre-filled).** Turn design parameters into an analytical
 approximation, confirm by simulation, and report the design decision:
