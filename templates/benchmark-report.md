@@ -22,7 +22,8 @@ the candidate; or accept it for a controlled release.>
 ## Benchmark dataset and cases
 
 <Dataset, cases, and independently stated expected results. Include ordinary,
-boundary, negative, missing-context, and no-finding cases.>
+boundary, negative, missing-context, and no-finding cases. State who confirmed
+that the cases represent the intended work.>
 
 ## Workflow, model, and dependency versions
 

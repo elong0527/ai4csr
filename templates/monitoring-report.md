@@ -29,7 +29,7 @@ numbers.>
 ## Findings, overrides, and escalations
 
 <False positives, missed findings, human overrides, escalations, and coverage
-gaps or input changes.>
+gaps. Changes in inputs, rules, tools, or models since the last report.>
 
 ## Review economics and reviewer calibration
 
