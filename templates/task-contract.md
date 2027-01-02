@@ -32,7 +32,7 @@ non-goals.>
 ## Output
 
 <What must the result contain? Required fields, evidence, coverage, and
-uncertainty statements.>
+uncertainty statements. Attach an example of an acceptable output.>
 
 ## Trigger events and stopping conditions
 
@@ -40,7 +40,8 @@ uncertainty statements.>
 
 ## Deterministic rules and model-assisted tasks
 
-<Exact rules the software applies; tasks left to model judgment.>
+<Exact rules the software applies, with known exceptions; tasks left to model
+judgment.>
 
 ## Tool access and prohibited actions
 
