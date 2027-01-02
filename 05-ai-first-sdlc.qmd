@@ -37,7 +37,7 @@ and human accountability. The sources use the term *AI-native*; this book uses
 
 ## Distinguish the development loop from the agent loop
 
-@sec-intro-ai-agent describes the execution loop inside an agent interaction:
+@sec-agent-overview describes the execution loop inside an agent interaction:
 the model selects a step, uses a tool, observes the result, and continues. The
 AI-first SDLC is a different loop. It governs how the workflow itself changes
 over days, releases, and repeated use.

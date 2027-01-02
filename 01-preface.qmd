@@ -27,8 +27,8 @@ prior experience building AI agents. The optional technical route uses R.
 The book has two parts:
 
 - **Introduction** defines the shared concepts once: what an AI-first workflow
-  is, what an AI agent is, the principles of trustworthy assistance, the task
-  contract, and the AI-first SDLC that the examples share.
+  is, how to onboard an AI agent with a task contract, the principles of
+  trustworthy assistance, and the AI-first SDLC that the examples share.
 - **Applied examples** develops bounded workflows through that lifecycle. Each
   example states its teaching purpose, maturity, and prerequisites up front,
   and the examples are ordered by increasing maturity. The rounding example
