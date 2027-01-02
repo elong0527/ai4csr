@@ -1,169 +1,123 @@
 # Principles of trustworthy assistance {#sec-principle-overview}
 
-@sec-intro-ai-agent shows what a single prompt leaves open. One person decides
-when to start the work, the source links sit inside one chat, and findings and
-decisions stay in the chat unless recorded elsewhere. This chapter develops the
-principles that close these gaps and make an AI-first workflow inspectable,
-repeatable, and reviewable.
+::: callout-tip
+You can trust an agent's finding when you can check the finding. Each of the
+five principles answers one question that a reviewer asks.
+:::
 
-Agents are **bounded human assistants**. Their exact role depends on the
-example: an agent may draft, calculate, compare, review, or monitor within its
-assigned boundary. In a code-review workflow, for example, an agent may act as
-an independent reviewer assistant. It does not make final statistical
-decisions, approve deliverables, or replace the responsible human role.
+## One finding, five questions
 
-## Root principle: Trustworthy assistance
+@sec-intro-ai-agent ends with the gaps that one prompt leaves. The gaps matter
+most to the reviewer.
 
-The root principle of an AI-first workflow is **trustworthy assistance**.
+Return to the run in @fig-one-run. An approved amendment to the statistical
+analysis plan (SAP) changed one rule: non-serious adverse event tables now
+include events after glycemic rescue. An agent checks the affected tables and
+reports that one table still leaves the events out.
 
-Trustworthy assistance means the agent's work can be inspected, repeated,
-challenged, and reviewed. The agent should not rely on hidden memory,
-unsupported claims, or vague reasoning. It should work from visible artifacts,
-preserve explicit state, act through defined events and rules, use tools to
-gather evidence, and escalate judgment to accountable humans.
+Suppose you are the reviewer. The finding sounds right, but a wrong finding
+would sound just as right. Before you act, ask the five questions in
+@fig-one-finding.
 
-> A workflow is trustworthy when its inputs are visible, its actions are
-> traceable, its findings are evidence-backed, and its limits are clear.
+![You can trust a finding when you can check the answers to five questions.](assets/diagrams/one-finding.svg){#fig-one-finding .lightbox fig-alt="One question in the middle, joined by lines to five questions around it. The middle question, in purple, the color for the agent, is: can you trust this finding? The five questions are: What did the agent read? What changed since last time? Both are green, the color for shared artifacts. Why did the agent run? This question is orange, the color for events. What is the evidence? This question is white, the color for evidence. Who decides? This question is blue, the color for people."}
 
-The five principles below translate trustworthy assistance into a practical
-design pattern.
+**Trustworthy assistance** means that a person can inspect, repeat, challenge,
+and review the agent's work. In practice, the finding arrives with five answers:
+
+``` text
+Finding     Non-serious adverse event table leaves out events after rescue
+Read        Specification v2, table program v5, adverse event data v3
+Changed     Rescue rule: "exclude" became "include". Program: no change.
+Started by  Approval of the SAP amendment
+Evidence    Expected: include. Observed: program line 42 excludes.
+            Software count: 118 participants now, 131 under the new rule.
+Decision    Open. Assigned to D. Reed.
+```
+
+The amendment and the record are invented for illustration.
 
 ## Principle 1: Inspectable artifacts
 
-Trust requires the agent and humans to inspect the same source materials.
+**What did the agent read?** The record names the specification, the program,
+and the data, each with a version. You can open the same files, find the rescue
+rule, and see whether the agent read the rule correctly.
 
-Artifacts should be readable, structured where possible, versioned, citable,
-and diffable. Examples include:
-
-- SAP sections that are searchable and citable;
-- ADaM metadata that expose dataset names, variable names, labels, types,
-  codelists, and analysis flags;
-- TLF outputs with stable table identifiers, titles, footnotes, and source
-  references; and
-- findings stored as structured records rather than only narrative comments.
-
-> If the agent cannot inspect the work, it cannot reliably assist with the
-> work.
+**Habit: plain text first.** Keep rules and specifications in plain text, such
+as Markdown or YAML, and generate any Word or Excel copy from the text. People
+and agents can search plain text, cite one line, and compare two versions.
 
 ## Principle 2: Explicit state
 
-Trust requires knowing what changed, what was checked, what was decided, and
-what remains unresolved. The workflow should remember through artifacts, not
-through chat alone.
+**What changed since last time?** A team checks the same tables many times
+before a submission. **State** is the saved record of versions, findings, and
+decisions from earlier runs. With the saved record, the agent can report that
+the rule changed and the program did not. The next run can report the finding as
+repeated or fixed.
 
-State should show:
-
-- which artifact versions are current;
-- what changed;
-- what was checked;
-- which findings were produced;
-- what humans decided and why; and
-- what remains unresolved.
-
-Clinical study work changes repeatedly. Without explicit state, every agent run
-becomes a disconnected review. With explicit state, the workflow can distinguish
-new, repeated, fixed, acknowledged, and unresolved findings.
-
-> Workflow state should be visible, reusable, and reviewable.
+**Habit: a single source of truth.** Keep one current version of each rule,
+program, and decision in one shared place. A rule copied into a chat does not
+change when the team changes the rule.
 
 ## Principle 3: Events and rules
 
-Trust requires agreed triggers. A person's prompt is a good trigger if the
-team has agreed when a run is due. An **event** indicates that something
-changed or that a person asked. A **rule** determines what the workflow should
-do next.
+**Why did the agent run?** An **event**, here the approved amendment, starts the
+run. A **workflow rule** says what the run must do. A person's prompt is a good
+trigger if the team has agreed when a run is due. Without an agreement, nobody
+notices a missed run.
 
-| Event | Rule |
-|---|---|
-| SAP section updated | Rerun affected SAP-to-TLF checks |
-| ADaM metadata changed | Rerun checks that use the changed variables |
-| ADaM dataset refreshed | Rerun affected population and value checks |
-| TLF output regenerated | Rerun affected TLF checks |
-| Human requests a recheck | Run the requested review |
-| Another agent changes a deliverable | Verify downstream impact |
-
-Without agreed triggers, review coverage depends on one person deciding alone
-when to ask. Events and rules make the workflow easier to repeat and explain.
-
-> Events trigger attention; rules trigger action.
+**Habit: write down when a run is due.** One line per event is enough: "When an
+SAP amendment is approved, check every table that uses a changed rule."
 
 ## Principle 4: Tools and evidence
 
-Trust requires findings grounded in the actual study artifacts rather than
-model memory or guesses. Tools expose real content and perform deterministic
-operations; the model uses the resulting evidence to interpret the task and
-prepare findings.
+**What is the evidence?** Evidence states what was expected (include), what was
+observed (exclude), and where to look (line 42). Two counts show the effect.
+Without evidence, the agent has an opinion, not a finding.
 
-Example tools include:
-
-- `parse_sap_requirements()`;
-- `inspect_adam_metadata()`;
-- `query_adam_population()`;
-- `extract_tlf_metadata()`; and
-- `compare_expected_actual()`.
-
-A finding should state what was checked, what was expected, what was observed,
-where the evidence came from, and which human role should review it. A statement
-without traceable evidence is an unsupported opinion, not a finding.
-
-> No finding without evidence.
+**Habit: deterministic steps first.** A deterministic step gives the same output
+for the same input. Let software count, compare, and round. Use the agent for
+work that needs reading, such as finding the affected tables.
 
 ## Principle 5: Human judgment
 
-Trust requires clear accountability. AI-first does not mean AI-only.
+**Who decides?** The agent proposes. A named person decides whether the finding
+is valid and what to change, and records the decision and the reason. When a
+rule is unclear or the evidence conflicts, the agent stops and asks.
 
-An agent may identify discrepancies, assemble evidence, classify likely
-severity, and recommend follow-up. The accountable human decides whether a
-finding is valid, whether an artifact should change, and how the decision should
-be recorded.
+**Habit: a separate identity for each agent.** Give each agent its own account,
+not a colleague's. The record then shows which steps an agent took and which
+decisions a person made.
 
-The agent should stop or escalate when language is ambiguous, a required
-artifact is missing, evidence conflicts, a decision requires domain judgment,
-or the workflow rule does not cover the case.
+### Design the review
 
-### Designing review so the gate pays for itself
+**Cost.** Checking a finding should cost less than redoing the work. If
+reviewers often rebuild a result from scratch, improve the evidence, not the
+reviewers.
 
-Accountability is a slogan until review is designed as work. Three questions
-decide whether the human gate functions or merely exists.
+**Sampling.** Review every high-risk, new, or uncertain finding in depth, and
+spot-check the rest. No single percentage fits every team, so record your split
+and the reason in the
+[benchmark report](https://github.com/elong0527/ai4csr/blob/main/templates/benchmark-report.md).
 
-**Review cost.** Checking prepared evidence should cost less than redoing the
-work or absorbing an escaped defect. That is the economic test of the gate:
-if reviewers routinely re-derive results from scratch, the workflow has
-failed its evidence-preparation duty. Fix the workflow, not the reviewers.
-Principle 4 sets up this economy: a finding that states what was checked,
-what was expected, what was observed, and where the evidence came from is
-cheap to verify; an unsupported opinion is expensive because the reviewer
-must rebuild the missing reasoning.
+**Independence.** A check must be independent of the work under review. Double
+programming works because the second program is written without looking at the
+first. Give a checking agent the rule and the data, but not the program.
+Reviewers need the same distance: for a high-risk finding, write down the answer
+you expect before you read the agent's answer.
 
-**Sampling.** Not every finding needs the same depth of review. Stratify by
-risk: deep review for high-severity, novel, or low-confidence findings, and
-spot checks for the rest. Record which finding class received which depth
-and why, so the split itself is inspectable. This book gives no universal
-fraction because the appropriate split depends on a workflow's observed
-finding mix, severity definitions, and reviewer capacity; a percentage from
-another setting would be a false benchmark. Each team sets and justifies its
-own fractions, then records the plan with the benchmark report
-(`templates/benchmark-report.md`) and the monitoring report
-(`templates/monitoring-report.md`).
+Agreement between two agents is still not proof. In
+[a study of 71 AI models](https://arxiv.org/abs/2506.07962) on general-knowledge
+multiple-choice questions, two models that were both wrong chose the same wrong
+answer about 60% of the time. Chance alone would give 33%. The study did not
+test clinical reporting, but two agents can share a mistake there too.
 
-**Calibration.** Review quality decays when reviewers start rubber-stamping.
-Watch for the signals: an override rate falling toward zero, shrinking
-variance in review dispositions, or poor agreement when two reviewers check
-a shared sample. Report the calibration signal even when it looks healthy;
-silence is not evidence that review still works.
+**Calibration.** Reviewers can slip into approving everything. Track how often
+reviewers overrule the agent, and sometimes give two reviewers the same sample
+and compare their decisions. An overrule rate near zero can mean a better agent
+or a less careful review.
 
-> Agents prepare evidence; humans make accountable decisions. Design the
-> review so checking stays cheaper than redoing, sample by risk, and
-> calibrate the reviewers.
+## From one finding to a workflow
 
-## Putting the principles together
-
-The five principles form a connected system. Inspectable artifacts establish a
-shared basis for the work. Explicit state provides continuity. Events and rules
-make action predictable. Tools connect findings to evidence. Human judgment
-sets the boundary of authority and accountability. @sec-workflow-sap-change
-applies the principles to one SAP change.
-
-If any one element is missing, the workflow becomes harder to evaluate and
-trust. Together, the principles provide the foundation for the example-first,
-AI-first SDLC defined in @sec-ai-first-sdlc.
+One finding that you can check does not prove that the next finding will be
+right. @sec-ai-first-sdlc shows how to build, test, and maintain the whole
+workflow.
