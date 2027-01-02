@@ -25,8 +25,7 @@ program uses R, where `round(2.5)` returns 2, so headache is missing. The
 program runs without an error. Only a reviewer who remembers the convention
 notices the gap.
 
-The table is invented to show one problem: the team had a rule, and nobody wrote
-the rule down.
+The table is invented to show one problem: nobody wrote the team's rule down.
 
 ## Why tools disagree
 
@@ -46,8 +45,8 @@ Rounding is not the only such gap. Is a missing value less than zero? [SAS says
 yes](https://documentation.sas.com/doc/en/lrcon/9.4/p0tmoipp0ci6wkn0z27ev47sv0ov.htm),
 Python says no for `nan`, and R answers `NA`.
 
-No language is wrong. But a default is not a policy: the default says what the
-language does, not what your team decided.
+No language is wrong. But a default is not a policy, because your team did not
+choose the default.
 
 ## Why agents disagree
 
@@ -58,31 +57,32 @@ complete, and a reviewer must find out why the results differ.
 
 ![Without a written rule, the answer depends on the tool or agent. With a written rule, there is one answer.](assets/diagrams/unwritten-rule.svg){#fig-unwritten-rule .lightbox fig-alt="One value, 2.5, follows two paths. On the upper path there is no written rule, and the value becomes either 3 or 2. On the lower path there is a written rule, and the value becomes 3."}
 
-A real dataset needs many rules, not one. In one experiment, an agent built
-SDTM and ADaM datasets for 205 tasks. Each task came with three prompts that
-[state fewer and fewer rules](https://github.com/elong0527/yamaa/blob/e2ffc81278e8f61f4fb1af42d68232a57915f24b/evaluations/harbor/prompts/README.md).
-When the agent wrote R, an average attempt passed:
+An experiment shows the same gap. The task was to build a laboratory dataset
+with the ratio of each result to the lower limit of normal. Only one of two
+prompts [stated the rounding rule](https://github.com/elong0527/yamaa/blob/e2ffc81278e8f61f4fb1af42d68232a57915f24b/evaluations/harbor/prompts/adam-adlb-reported-precision/conventions.md):
+report four decimals, round once, and round an exact half away from zero.
 
-- **99 percent** of the tasks with every rule stated;
-- **37 percent** with only conventions stated, such as labels, codes, and
-  rounding; and
-- **17 percent** with a brief prompt: the request, the column names, and the
-  file paths.
+- **Without the rule:** 0 of 15 attempts passed.
+- **With the rule:** 15 of 15 attempts passed.
 
-A brief prompt fails partly because the prompt leaves out rules that nobody
-could guess. For example, [one
-task](https://elong0527.github.io/yamaa/benchmark/adam-advs-map.html) adds mean
-arterial pressure to a vital signs dataset. The brief prompt never mentions
-mean arterial pressure, and all 15 attempts failed, five in each of three
-languages. With every rule stated, all 15 passed.
+In one saved attempt without the rule, the agent wrote `0.03125`, and the
+expected file has `0.0313`. The agent did not make a calculation error. The
+agent even worked out the formula for the ratio, which neither prompt gave. But
+the prompt never said how many decimals to report, and no agent could guess.
+
+Rounding is only one rule. Across 205 tasks, an average attempt in R [passed 99
+percent](https://ai4csr.org/slides/cmac-2027-01-07/) of the tasks with every
+rule stated, and 17 percent with [no rule
+stated](https://github.com/elong0527/yamaa/blob/e2ffc81278e8f61f4fb1af42d68232a57915f24b/evaluations/harbor/prompts/README.md).
 
 ::: {.callout-note title="About these numbers"}
-One agent (OpenCode) with one model (`muse-ember-1.1`) made five attempts at
-each prompt on December 29, 2026. The author of yamaa, introduced below, ran the
-experiment. The averages for Python and for `opensas`, an open-source
-interpreter for the SAS language, were within two percentage points of the R
-averages. The [slides](https://ai4csr.org/slides/cmac-2027-01-07/) show all
-results.
+The author of yamaa, introduced below, ran the experiment on December 29, 2026:
+one agent (OpenCode), one model (`muse-ember-1.1`), and five attempts per
+prompt in each of Python, R, and `opensas`, an open-source SAS interpreter.
+Claude models showed the same pattern on the laboratory task: 0 of 13 without
+the rule (Haiku 5.5, Sonnet 5.6, and Opus 5.6) and 15 of 15 with the rule (the
+same models and Fable 5.2). The saved attempt comes from an earlier run with
+the same prompt. The run logs are not public.
 :::
 
 ## Write the rules down
@@ -98,9 +98,8 @@ Three short rules close the rounding gap:
 > **BR-003:** Display precision is specified for each reported statistic
 > and preserved, including trailing zeros.
 
-These rules are illustrations, not industry standards. Your team may choose
-differently. Under BR-001, 2.5 becomes 3 and headache stays in the table,
-whichever language the program uses.
+These rules are illustrations, not industry standards, and your team may choose
+differently. Under BR-001, headache stays in the table in every language.
 
 ## Two ways to use a written rule
 
@@ -133,8 +132,11 @@ number:
 
 In the [ties
 example](https://elong0527.github.io/yamaa/benchmark/schema-round-half-away-from-zero-ties.html),
-2.5 becomes 3 and -2.5 becomes -3. Now ask for a whole number (`int`) without a
-rounding rule:
+2.5 becomes 3 and -2.5 becomes -3. Half away from zero is the only rounding rule
+built into yamaa 1.0.0, so a team that chooses another rule must add its own
+function.
+
+Now ask for a whole number (`int`) without a rounding rule:
 
 ```yaml
 - name: AVAL
@@ -142,21 +144,20 @@ rounding rule:
   derivation: VS.VSSTRESN
 ```
 
-In the [pulse
-example](https://elong0527.github.io/yamaa/benchmark/negative-conversion-fractional.html),
-one pulse rate is 72.5. yamaa does not choose 72 or 73. The run stops with an
-error that names the column, and no dataset is written. The
-[main idea of yamaa](https://elong0527.github.io/yamaa/articles/principles/) is
-the same for every rule:
+One [pulse
+rate](https://elong0527.github.io/yamaa/benchmark/negative-conversion-fractional.html)
+is 72.5. yamaa does not choose 72 or 73: the run stops with an
+error and writes no dataset. The
+[main idea of yamaa](https://elong0527.github.io/yamaa/articles/principles/)
+applies to every rule:
 
 > A yamaa specification has exactly one execution. Where it would have two,
 > yamaa fails instead of choosing.
 
-A [laboratory
-example](https://elong0527.github.io/yamaa/benchmark/adam-adlb-reported-precision.html)
-touches all three rules: 1/32 is 0.03125, stays unrounded until the file is
-written, and is then rounded once to four decimals, `0.0313`. All three examples
-are in
+The laboratory task above is also a [yamaa
+example](https://elong0527.github.io/yamaa/benchmark/adam-adlb-reported-precision.html).
+One line, `decimals: 4`, states the rule, and 1/32 is rounded once, to `0.0313`,
+as the file is written. All three examples are in
 [yamaa 1.0.0](https://github.com/elong0527/yamaa/tree/e2ffc81278e8f61f4fb1af42d68232a57915f24b/benchmarks).
 
 ## What is still missing
@@ -166,7 +167,6 @@ A written rule is a start. Three gaps remain:
 - **One agreed specification.** A dataset needs many rules, and the team needs
   one place to agree on all of them.
 - **A test with independent answers.** An engine runs a wrong rule as
-  faithfully as a right one. Only answers worked out separately show the
-  difference.
+  faithfully as a right one. Answers worked out separately show the difference.
 - **A person who decides.** An engine can stop, and an agent can suggest a rule.
   A person chooses the rule and accepts the result.

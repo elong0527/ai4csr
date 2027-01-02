@@ -17,8 +17,8 @@ risks, human oversight, and prototypes, and to work with AI engineers.
   the first chapter exists so far.
 - **More examples** are ordered by increasing workflow maturity. Give each
   chapter one teaching purpose; do not add an example that repeats another.
-- Each chapter has one minimalist diagram that guides the reader through the key
-  concept.
+- Each chapter has minimalist diagrams that guide the reader through the key
+  concepts, one or more as needed.
 - Chapter file prefixes: `0*` for the introduction, `1*` for the two parts after
   the introduction (`1*-workflow-<topic>.qmd`), and `5*` for appendices. The
   order of the chapters is set in `_quarto.yml`, not by the prefix.
