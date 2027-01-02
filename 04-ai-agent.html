@@ -50,7 +50,10 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-df9f41857f9029548890ff99372e2978.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-891fa05aee36b8fd589cff3aed116240.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -257,17 +260,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#the-onboarding-analogy" id="toc-the-onboarding-analogy" class="nav-link active" data-scroll-target="#the-onboarding-analogy"><span class="header-section-number">2.1</span> The onboarding analogy</a></li>
-  <li><a href="#what-an-ai-agent-is" id="toc-what-an-ai-agent-is" class="nav-link" data-scroll-target="#what-an-ai-agent-is"><span class="header-section-number">2.2</span> What an AI agent is</a></li>
-  <li><a href="#make-the-task-contract-explicit" id="toc-make-the-task-contract-explicit" class="nav-link" data-scroll-target="#make-the-task-contract-explicit"><span class="header-section-number">2.3</span> Make the task contract explicit</a></li>
-  <li><a href="#a-minimal-ai-adoption-example" id="toc-a-minimal-ai-adoption-example" class="nav-link" data-scroll-target="#a-minimal-ai-adoption-example"><span class="header-section-number">2.4</span> A minimal AI-adoption example</a>
-  <ul class="collapse">
-  <li><a href="#two-teaching-artifacts" id="toc-two-teaching-artifacts" class="nav-link" data-scroll-target="#two-teaching-artifacts"><span class="header-section-number">2.4.1</span> Two teaching artifacts</a></li>
-  <li><a href="#one-prompt-in-arena-agent" id="toc-one-prompt-in-arena-agent" class="nav-link" data-scroll-target="#one-prompt-in-arena-agent"><span class="header-section-number">2.4.2</span> One prompt in Arena Agent</a></li>
-  <li><a href="#one-result" id="toc-one-result" class="nav-link" data-scroll-target="#one-result"><span class="header-section-number">2.4.3</span> One result</a></li>
-  </ul></li>
-  <li><a href="#why-the-demonstration-is-adoption-not-a-workflow" id="toc-why-the-demonstration-is-adoption-not-a-workflow" class="nav-link" data-scroll-target="#why-the-demonstration-is-adoption-not-a-workflow"><span class="header-section-number">2.5</span> Why the demonstration is adoption, not a workflow</a></li>
-  <li><a href="#from-one-result-to-an-ai-first-workflow" id="toc-from-one-result-to-an-ai-first-workflow" class="nav-link" data-scroll-target="#from-one-result-to-an-ai-first-workflow"><span class="header-section-number">2.6</span> From one result to an AI-first workflow</a></li>
+  <li><a href="#the-first-assignment" id="toc-the-first-assignment" class="nav-link active" data-scroll-target="#the-first-assignment"><span class="header-section-number">2.1</span> The first assignment</a></li>
+  <li><a href="#what-a-colleague-picks-up-an-agent-must-be-given" id="toc-what-a-colleague-picks-up-an-agent-must-be-given" class="nav-link" data-scroll-target="#what-a-colleague-picks-up-an-agent-must-be-given"><span class="header-section-number">2.2</span> What a colleague picks up, an agent must be given</a></li>
+  <li><a href="#write-the-task-contract" id="toc-write-the-task-contract" class="nav-link" data-scroll-target="#write-the-task-contract"><span class="header-section-number">2.3</span> Write the task contract</a></li>
+  <li><a href="#one-prompt-one-result" id="toc-one-prompt-one-result" class="nav-link" data-scroll-target="#one-prompt-one-result"><span class="header-section-number">2.4</span> One prompt, one result</a></li>
+  <li><a href="#what-one-prompt-still-lacks" id="toc-what-one-prompt-still-lacks" class="nav-link" data-scroll-target="#what-one-prompt-still-lacks"><span class="header-section-number">2.5</span> What one prompt still lacks</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/elong0527/ai4csr/edit/main/04-ai-agent.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/elong0527/ai4csr/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/elong0527/ai4csr/blob/main/04-ai-agent.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -303,129 +300,45 @@ Tip
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Adding an AI agent to a clinical trial workflow is an onboarding problem before it is a technology problem.</p>
+<p>Onboard an AI agent like a new colleague. Write down what the colleague would pick up by sitting nearby.</p>
 </div>
 </div>
-<section id="the-onboarding-analogy" class="level2" data-number="2.1">
-<h2 data-number="2.1" class="anchored" data-anchor-id="the-onboarding-analogy"><span class="header-section-number">2.1</span> The onboarding analogy</h2>
-<p>Imagine that a new team member has joined. They recently finished school and understand the basics of clinical trials. They know what a protocol and statistical analysis plan (SAP) are, but they do not yet know standard operating procedures (SOPs), computing environment, folder structure, naming conventions, or review habits of your organization.</p>
-<p>For their first assignment, you choose a simple task:</p>
+<section id="the-first-assignment" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="the-first-assignment"><span class="header-section-number">2.1</span> The first assignment</h2>
+<p>At the end of <a href="02-ai-first.html" class="quarto-xref"><span>Chapter 1</span></a>, the Chief Medical Officer (CMO) said, “Show me the first one.” Before you build the first workflow, a new colleague joins your team. The colleague knows clinical trials and can read a protocol. The colleague does not know your procedures, your folders, or your review habits.</p>
+<p>You choose a small first assignment:</p>
 <blockquote class="blockquote">
-<p>Summarize the age distribution in a clinical trial’s ADSL dataset.</p>
+<p>Summarize age in the subject-level analysis dataset (ADSL).</p>
 </blockquote>
-<p>The task is deliberately small. You are onboarding them more on the workflow than the tool. Can the new colleague find and use the relevant documents? Can they identify the correct analysis population, handle missing values, notice protocol deviations, and report findings and assumptions?</p>
-<p>Now replace “new colleague” with “AI agent.” Almost everything you would set up for a person still applies, but each item has to become something written down rather than something learned by sitting nearby.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>For a new colleague</th>
-<th>For an agent</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Orientation and procedural training</td>
-<td>Written instructions supplied when needed</td>
-</tr>
-<tr class="even">
-<td>An invitation to ask when uncertain</td>
-<td>Explicit conditions for stopping and escalation</td>
-</tr>
-<tr class="odd">
-<td>Shadowing and code review</td>
-<td>A record of sources, tool actions, and outputs</td>
-</tr>
-<tr class="even">
-<td>Access to the study environment</td>
-<td>A bounded set of files, tools, and destinations</td>
-</tr>
-<tr class="odd">
-<td>Managerial sign-off</td>
-<td>A named human accountable for the result</td>
-</tr>
-</tbody>
-</table>
-<p>The model matters, but a more capable model does not define an acceptable result. The surrounding task and workflow establish the evidence, boundaries, and human decision rights.</p>
+<p>The calculation is easy. The questions around the calculation are harder. Which participants belong in the summary? What should the colleague do when an age is missing or looks wrong? Who reviews the result?</p>
+<p>Before reading on, write down what you would tell the colleague.</p>
+<p>Now read your list again and replace “colleague” with “agent.” An <strong>AI agent</strong> is software that lets a large language model use tools, such as R, to work toward a goal (<a href="51-intro-agent.html" class="quarto-xref"><span>Appendix A</span></a>). The agent needs everything on your list, and everything you left off because the colleague would learn the rest from the team.</p>
 </section>
-<section id="what-an-ai-agent-is" class="level2" data-number="2.2">
-<h2 data-number="2.2" class="anchored" data-anchor-id="what-an-ai-agent-is"><span class="header-section-number">2.2</span> What an AI agent is</h2>
-<p><a href="51-intro-agent.html" class="quarto-xref"><span>Appendix A</span></a> explains how an LLM generates text and how a basic agent loop works.</p>
-<p>A <strong>large language model (LLM)</strong> interprets supplied context and generates a response. The <strong>context</strong> includes the request, instructions, documents, prior messages, and tool results made available for the current interaction.</p>
-<p>An <strong>AI agent</strong> adds a controlled execution loop around the model:</p>
-<ol type="1">
-<li>interpret the task and select a next step;</li>
-<li>use an allowed tool, such as a document reader or R;</li>
-<li>observe the tool result and update the plan; and</li>
-<li>continue until the task is complete, blocked, or requires approval.</li>
-</ol>
-<p>The main components are distinguished by their responsibilities:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Component</th>
-<th>Responsibility</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>LLM</strong></td>
-<td>Interpret context, plan steps, and draft an explanation</td>
-</tr>
-<tr class="even">
-<td><strong>Harness</strong></td>
-<td>Assemble context, call the model, invoke tools, record events, and control the loop</td>
-</tr>
-<tr class="odd">
-<td><strong>Model gateway</strong></td>
-<td>Route model requests and apply authentication, logging, or policy controls</td>
-</tr>
-<tr class="even">
-<td><strong>Tool interfaces</strong></td>
-<td>Perform observable actions such as reading a PDF, querying data, or running R</td>
-</tr>
-<tr class="odd">
-<td><strong>Working state</strong></td>
-<td>Hold messages, plans, tool results, and unresolved questions during the interaction</td>
-</tr>
-<tr class="even">
-<td><strong>Accessible environment</strong></td>
-<td>Limit the files, commands, APIs, network destinations, and credentials the agent can reach</td>
-</tr>
-</tbody>
-</table>
-<div id="fig-agent-anatomy" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A general AI-agent architecture with users and applications connected to a harness, which coordinates an LLM, working state, and tool interfaces inside a limited accessible environment.">
+<section id="what-a-colleague-picks-up-an-agent-must-be-given" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="what-a-colleague-picks-up-an-agent-must-be-given"><span class="header-section-number">2.2</span> What a colleague picks up, an agent must be given</h2>
+<p>Even an agent that does well on a benchmark needs onboarding into your organization’s environment before real work (<a href="https://ai4csr.org/slides/cmac-2027-01-07/#/from-quick-prototype-to-production">talk slide</a>). <a href="#fig-onboarding" class="quarto-xref">Figure&nbsp;<span>2.1</span></a> shows what changes when the newcomer is an agent.</p>
+<div id="fig-onboarding" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" alt="Two lists joined by one arrow from left to right. On the left, in blue: New colleague, learns from people nearby. Below is a loose list of five words: Training, Questions, Review, Access, and Sign-off. On the right, in purple: AI agent, needs every answer in writing. Below, one green sheet holds the five matching answers in the same order: Written instructions, When to stop and ask, A record of work, Allowed files and tools, and A named person. A named person is in blue, the color for people.">
 <figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-agent-anatomy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="assets/diagrams/intro-ai-agent.svg" class="img-fluid figure-img" alt="A general AI-agent architecture with users and applications connected to a harness, which coordinates an LLM, working state, and tool interfaces inside a limited accessible environment.">
+<div aria-describedby="fig-onboarding-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/diagrams/onboarding.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;2.1: A new colleague learns from people nearby. An AI agent needs the same answers in writing."><img src="assets/diagrams/onboarding.svg" class="img-fluid figure-img" alt="Two lists joined by one arrow from left to right. On the left, in blue: New colleague, learns from people nearby. Below is a loose list of five words: Training, Questions, Review, Access, and Sign-off. On the right, in purple: AI agent, needs every answer in writing. Below, one green sheet holds the five matching answers in the same order: Written instructions, When to stop and ask, A record of work, Allowed files and tools, and A named person. A named person is in blue, the color for people."></a>
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-agent-anatomy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2.1: A general AI-agent architecture. The harness coordinates the model, working state, and tool interfaces. The accessible environment limits which resources the agent can reach.
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-onboarding-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.1: A new colleague learns from people nearby. An AI agent needs the same answers in writing.
 </figcaption>
 </figure>
 </div>
-<p>Two distinctions are important:</p>
-<ul>
-<li><strong>Working state is not durable project memory.</strong> Rules and decisions that must survive an interaction belong in versioned artifacts rather than only in chat history.</li>
-<li><strong>Tool access is not authority.</strong> The technical ability to edit a file or call an API does not grant approval or decision rights.</li>
-</ul>
-<p>Tools also do not make a model reliable by default. An agent can omit a source, resolve ambiguity silently, write code without executing it, misread a tool result, or follow an instruction from an untrusted artifact. Bounded access, observable tool use, and human review limit the consequences and make failures easier to detect.</p>
+<p>Written answers can be short files. In a <a href="https://ai4csr.org/slides/deming-2026-12-07/#/topic-1-a-workflow-for-medical-monitoring">medical monitoring workflow</a> by Pingye (Eric) Zhang, an author of this book, each study has one folder. The agent reads the standing instructions in the folder at the start of every session. After a code change, an automated check stops the session from ending until the agent logs the reason. The next session, or a colleague, can then read what happened and why.</p>
+<p><strong>Limit what the agent can reach.</strong> The <strong>accessible environment</strong> is the set of files, tools, network destinations, and credentials that the agent can use. An agent may fail to follow a written instruction, so put the most important limits in the environment. In a <a href="https://ai4csr.org/slides/deming-2026-12-07/#/one-folder-per-study-on-a-shared-aws-platform">conceptual design</a> from the same slides, the agent can write to the development folder but can only read the production folder.</p>
+<p><strong>Access is not authority.</strong> In the same design, work moves to production only after a quality control review. An agent that can write a file still has no right to approve the file. A named person decides whether the result is acceptable.</p>
 </section>
-<section id="make-the-task-contract-explicit" class="level2" data-number="2.3">
-<h2 data-number="2.3" class="anchored" data-anchor-id="make-the-task-contract-explicit"><span class="header-section-number">2.3</span> Make the task contract explicit</h2>
-<p>The <strong>task contract</strong> records the expectations for a delegated task. It is a small specification for the assignment rather than a prompt-writing trick.</p>
+<section id="write-the-task-contract" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="write-the-task-contract"><span class="header-section-number">2.3</span> Write the task contract</h2>
+<p>The written answers belong in a <strong>task contract</strong>, which records the expectations for a delegated task. A task contract is a small specification, not a prompt-writing trick. The contract has six parts:</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 16%">
+<col style="width: 37%">
+<col style="width: 45%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -443,7 +356,7 @@ Figure&nbsp;2.1: A general AI-agent architecture. The harness coordinates the mo
 <tr class="even">
 <td><strong>Inputs</strong></td>
 <td>Which artifact versions govern the work?</td>
-<td>A public protocol and a named synthetic CSV snapshot</td>
+<td>The public protocol and one named version of the synthetic dataset</td>
 </tr>
 <tr class="odd">
 <td><strong>Scope</strong></td>
@@ -458,7 +371,7 @@ Figure&nbsp;2.1: A general AI-agent architecture. The harness coordinates the mo
 <tr class="odd">
 <td><strong>Boundaries</strong></td>
 <td>Which data, tools, and destinations are allowed?</td>
-<td>Read-only access to the two linked public artifacts</td>
+<td>R, and read-only access to the protocol and the dataset</td>
 </tr>
 <tr class="even">
 <td><strong>Escalation</strong></td>
@@ -467,136 +380,45 @@ Figure&nbsp;2.1: A general AI-agent architecture. The harness coordinates the mo
 </tr>
 </tbody>
 </table>
-<p>A task contract does not require every uncertainty to be resolved in advance. It requires uncertainties to be visible so the agent does not silently turn an assumption into a decision.</p>
+<p>Next to the six parts, name the person who is accountable for the result. The <a href="https://github.com/elong0527/ai4csr/blob/main/templates/task-contract.md">task contract template</a> has a place for the name and for the other details that a full workflow needs.</p>
+<p>A task contract does not have to settle every uncertainty in advance. The contract has to make each uncertainty visible, so that the agent does not silently turn an assumption into a decision.</p>
 </section>
-<section id="a-minimal-ai-adoption-example" class="level2" data-number="2.4">
-<h2 data-number="2.4" class="anchored" data-anchor-id="a-minimal-ai-adoption-example"><span class="header-section-number">2.4</span> A minimal AI-adoption example</h2>
-<p>This example demonstrates the smallest useful form of AI adoption: one person sends one prompt to an agent and receives one result. It is not presented as an AI-first workflow.</p>
+<section id="one-prompt-one-result" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="one-prompt-one-result"><span class="header-section-number">2.4</span> One prompt, one result</h2>
+<p>Now try the assignment. One person puts the main points of the contract into one prompt and sends the prompt to an agent. The prompt names two inputs: the public <a href="https://cdn.clinicaltrials.gov/large-docs/80/NCT02578680/Prot_SAP_001.pdf">KEYNOTE-189 protocol</a> and a synthetic ADSL dataset. The <a href="https://github.com/elong0527/ai4csr/tree/main/exercise/day1">day-one exercise</a> has the full prompt and links to both inputs.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Synthetic teaching data: not KEYNOTE-189 trial data
+<span class="screen-reader-only">Warning</span>Synthetic data, not KEYNOTE-189 trial data
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The CSV in this example is wholly synthetic and contains no participant data from KEYNOTE-189. It was constructed as a teaching example to be interpreted with the public KEYNOTE-189 protocol and cannot support any conclusion about that study.</p>
+<p>Every record in the dataset is invented for teaching. The dataset contains no participant data from KEYNOTE-189 and cannot support any conclusion about the trial.</p>
 </div>
 </div>
-<section id="two-teaching-artifacts" class="level3" data-number="2.4.1">
-<h3 data-number="2.4.1" class="anchored" data-anchor-id="two-teaching-artifacts"><span class="header-section-number">2.4.1</span> Two teaching artifacts</h3>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Artifact</th>
-<th>Role in the demonstration</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><a href="https://cdn.clinicaltrials.gov/large-docs/80/NCT02578680/Prot_SAP_001.pdf">Public KEYNOTE-189 protocol</a></td>
-<td>Supplies example population and age requirements</td>
-</tr>
-<tr class="even">
-<td><a href="https://raw.githubusercontent.com/elong0527/ai4csr/0b5d05e9137667b9a5b1b8e92a893b01f8fe5800/exercise/day1/kn189-synthetic-adsl.csv"><code>kn189-synthetic-adsl.csv</code></a></td>
-<td>Supplies fabricated ADSL-style records for calculation</td>
-</tr>
-</tbody>
-</table>
-<p>Both links are pinned so a later reader retrieves the same bytes. The CSV URL names commit <code>0b5d05e</code> (verified 2026-09-11 to serve content identical to the file in this repository); a later CSV revision needs a new pin. The protocol file <code>Prot_SAP_001.pdf</code> was served with <code>Last-Modified: 2024-07-09</code> and inspected 2026-09-11.</p>
-<p>The synthetic data include three enrolled but nonrandomized records, two missing <code>AGE</code> values, and one randomized record with an age below the protocol threshold. These conditions exist only to make assumptions and exceptions visible in the returned result.</p>
+<p>A good response gets three things right:</p>
+<ul>
+<li><strong>Population.</strong> The protocol’s intention-to-treat population includes all randomized participants. The response summarizes the 25 randomized records, not every record in the dataset.</li>
+<li><strong>Missing age.</strong> One of the 25 records has no age. The response reports the missing value and does not guess an age.</li>
+<li><strong>Age below the limit.</strong> One randomized record has an age of 17, and the protocol requires an age of at least 18. The response keeps the record in the population and flags the record for a person to review.</li>
+</ul>
+<p>The three findings are independently computed expected results, not a captured agent response.</p>
 </section>
-<section id="one-prompt-in-arena-agent" class="level3" data-number="2.4.2">
-<h3 data-number="2.4.2" class="anchored" data-anchor-id="one-prompt-in-arena-agent"><span class="header-section-number">2.4.2</span> One prompt in Arena Agent</h3>
-<p>For this demonstration, the entire assignment is sent to <a href="https://arena.ai/agent">arena.ai</a> in one request. The platform provides a concrete setting for showing what one agent interaction can accomplish; this chapter does not evaluate or benchmark the product.</p>
-<pre class="text"><code>This is a synthetic teaching exercise, not an analysis of KEYNOTE-189 trial data.
-
-Using only the public KEYNOTE-189 protocol and the synthetic CSV linked below,
-identify the protocol-defined analysis population and summarize its age
-distribution. Use R for the calculation. Report the randomized-record count, nonmissing and
-missing `AGE` counts, mean, standard deviation, median, Q1, Q3, minimum, and
-maximum. State the R quantile method. Return the statistics, executed R code,
-protocol sources, assumptions, and questions for human review.
-
-Protocol:
-https://cdn.clinicaltrials.gov/large-docs/80/NCT02578680/Prot_SAP_001.pdf
-
-Synthetic data:
-https://raw.githubusercontent.com/elong0527/ai4csr/0b5d05e9137667b9a5b1b8e92a893b01f8fe5800/exercise/day1/kn189-synthetic-adsl.csv
-
-Do not search for or use published KEYNOTE-189 results. Do not modify the data.</code></pre>
-</section>
-<section id="one-result" class="level3" data-number="2.4.3">
-<h3 data-number="2.4.3" class="anchored" data-anchor-id="one-result"><span class="header-section-number">2.4.3</span> One result</h3>
-<p>A sufficient response identifies the intention-to-treat population as the 25 synthetic records marked as randomized, runs the calculation in R, and reports one summary. The table is an independently computed expected result from the current synthetic CSV, not a captured Arena Agent response. The quartiles use R’s default <code>quantile()</code> method (type 7):</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Result from the synthetic ITT records</th>
-<th style="text-align: right;">Value</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Randomized records</td>
-<td style="text-align: right;">25</td>
-</tr>
-<tr class="even">
-<td>Nonmissing <code>AGE</code></td>
-<td style="text-align: right;">24</td>
-</tr>
-<tr class="odd">
-<td>Missing <code>AGE</code></td>
-<td style="text-align: right;">1</td>
-</tr>
-<tr class="even">
-<td>Mean</td>
-<td style="text-align: right;">50.58</td>
-</tr>
-<tr class="odd">
-<td>Standard deviation</td>
-<td style="text-align: right;">14.97</td>
-</tr>
-<tr class="even">
-<td>Median</td>
-<td style="text-align: right;">51</td>
-</tr>
-<tr class="odd">
-<td>Q1</td>
-<td style="text-align: right;">41.25</td>
-</tr>
-<tr class="even">
-<td>Q3</td>
-<td style="text-align: right;">61.25</td>
-</tr>
-<tr class="odd">
-<td>Minimum</td>
-<td style="text-align: right;">17</td>
-</tr>
-<tr class="even">
-<td>Maximum</td>
-<td style="text-align: right;">76</td>
-</tr>
-</tbody>
-</table>
-<p>The same response should flag the invented 17-year-old record for human review without removing it from the requested population. It should also include the executed code, cited protocol sections, assumptions, and unresolved questions requested by the prompt.</p>
-<p>Here, one prompt enabled an agent to inspect a document, read data, execute R, and combine the observations into one answer. However, it remains one result from one interaction, not evidence that the task will be performed consistently.</p>
-</section>
-</section>
-<section id="why-the-demonstration-is-adoption-not-a-workflow" class="level2" data-number="2.5">
-<h2 data-number="2.5" class="anchored" data-anchor-id="why-the-demonstration-is-adoption-not-a-workflow"><span class="header-section-number">2.5</span> Why the demonstration is adoption, not a workflow</h2>
-<p>The demonstration leaves the underlying process unchanged. One person chooses when to start the work, supplies the context, interprets the response, and decides what happens next.</p>
+<section id="what-one-prompt-still-lacks" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="what-one-prompt-still-lacks"><span class="header-section-number">2.5</span> What one prompt still lacks</h2>
+<p>You could show the CMO the age summary today, but the CMO asked for a workflow. One prompt is AI adoption, not an AI-first workflow. One person starts the work, supplies the inputs, reads the response, and decides what happens next. Six capabilities are missing:</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 37%">
+<col style="width: 62%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Missing workflow capability</th>
-<th>What the demonstration does instead</th>
+<th>What happens with one prompt</th>
 </tr>
 </thead>
 <tbody>
@@ -606,32 +428,28 @@ Do not search for or use published KEYNOTE-189 results. Do not modify the data.<
 </tr>
 <tr class="even">
 <td>Controlled artifact retrieval</td>
-<td>Links are assembled inside one interaction</td>
-</tr>
-<tr class="odd">
-<td>Repeatable execution contract</td>
-<td>The agent may choose a different path on another run</td>
-</tr>
-<tr class="even">
-<td>Predetermined benchmark</td>
-<td>The returned result is inspected after it is produced</td>
+<td>The source links sit inside one chat</td>
 </tr>
 <tr class="odd">
 <td>Durable state</td>
-<td>Findings and decisions remain in the interaction unless recorded elsewhere</td>
+<td>Findings and decisions stay in the chat unless recorded elsewhere</td>
 </tr>
 <tr class="even">
 <td>Explicit decision record</td>
-<td>Human follow-up is expected but not captured by the task</td>
+<td>A person follows up, but no shared record keeps the decision</td>
+</tr>
+<tr class="odd">
+<td>Repeatable execution</td>
+<td>The agent may take a different path on another run</td>
+</tr>
+<tr class="even">
+<td>Predetermined benchmark</td>
+<td>The person decides what counts as good only after seeing the result</td>
 </tr>
 </tbody>
 </table>
-<p>The distinction is not a criticism of prompt-based use. AI adoption is a fast way to discover whether a task is valuable and what an agent can accomplish. The single result reveals the artifacts, tools, assumptions, exceptions, and human decisions that a future workflow must govern.</p>
-</section>
-<section id="from-one-result-to-an-ai-first-workflow" class="level2" data-number="2.6">
-<h2 data-number="2.6" class="anchored" data-anchor-id="from-one-result-to-an-ai-first-workflow"><span class="header-section-number">2.6</span> From one result to an AI-first workflow</h2>
-<p>The next design step is not a longer prompt. The useful parts of the interaction must become a bounded, repeatable process that closes the gaps listed above.</p>
-<p><a href="03-principle.html" class="quarto-xref"><span>Chapter 3</span></a> is the next step. Its principles answer the gaps in triggers, controlled artifacts, durable state, and recorded decisions. <a href="05-ai-first-sdlc.html" class="quarto-xref"><span>Chapter 4</span></a> then covers the repeatable contract and the benchmark.</p>
+<p>The prompt was still worth sending. One result shows which inputs, rules, exceptions, and human decisions a workflow must cover.</p>
+<p>The principles in <a href="03-principle.html" class="quarto-xref"><span>Chapter 3</span></a> come next and address the first four gaps. <a href="05-ai-first-sdlc.html" class="quarto-xref"><span>Chapter 4</span></a> then covers the last two.</p>
 
 
 </section>
@@ -1126,8 +944,40 @@ Do not search for or use published KEYNOTE-189 results. Do not modify the data.<
   </div>
 </nav>
 </div> <!-- /content -->
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/elong0527/ai4csr/edit/main/04-ai-agent.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/elong0527/ai4csr/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/elong0527/ai4csr/blob/main/04-ai-agent.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/elong0527/ai4csr/edit/main/04-ai-agent.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/elong0527/ai4csr/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/elong0527/ai4csr/blob/main/04-ai-agent.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div></div></footer></body></html>
+</body></html>
