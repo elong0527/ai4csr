@@ -1,9 +1,10 @@
 # Principles of trustworthy assistance {#sec-principle-overview}
 
-@sec-ai-first-workflow defines an AI-first workflow as a bounded process in
-which artifacts, rules, events, benchmarks, and human decision rights govern an
-agent's work. This chapter develops the principles that make such a workflow
-inspectable, repeatable, and reviewable.
+@sec-ai-first-workflow defines an AI-first workflow as one in which AI does the
+first pass and a person reviews the result, within a bounded process governed
+by artifacts, rules, events, benchmarks, and human decision rights. This
+chapter develops the principles that make such a workflow inspectable,
+repeatable, and reviewable.
 
 Agents are **bounded human assistants**. Their exact role depends on the
 example: an agent may draft, calculate, compare, review, or monitor within its
@@ -67,9 +68,10 @@ new, repeated, fixed, acknowledged, and unresolved findings.
 
 ## Principle 3: Events and rules
 
-Trust requires predictable triggers rather than random or purely chat-driven
-action. An **event** indicates that something changed. A **rule** determines
-what the workflow should do next.
+Trust requires agreed triggers, including a person's request, rather than
+relying on someone remembering to ask. An **event** indicates that something
+changed or that a person asked. A **rule** determines what the workflow should
+do next.
 
 | Event | Rule |
 |---|---|

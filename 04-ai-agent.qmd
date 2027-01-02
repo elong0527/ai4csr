@@ -199,7 +199,7 @@ what happens next.
 
 | Missing workflow capability | What the demonstration does instead |
 |---|---|
-| Defined trigger | A person chooses when to send the prompt |
+| Agreed triggers | The only trigger is a person who remembers to send the prompt |
 | Controlled artifact retrieval | Links are assembled inside one interaction |
 | Repeatable execution contract | The agent may choose a different path on another run |
 | Predetermined benchmark | The returned result is inspected after it is produced |
