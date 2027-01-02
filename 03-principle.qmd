@@ -1,8 +1,8 @@
 # Principles of trustworthy assistance {#sec-principle-overview}
 
 ::: callout-tip
-You can trust an agent's finding when you can check the finding. Each of the
-five principles answers one question that a reviewer asks.
+You can trust an agent's finding when you can check the finding. Each principle
+answers one question that a reviewer asks.
 :::
 
 ## One finding, five questions
@@ -22,7 +22,7 @@ would sound just as right. Before you act, ask the five questions in
 ![You can trust a finding when you can check the answers to five questions.](assets/diagrams/one-finding.svg){#fig-one-finding .lightbox fig-alt="One question in the middle, joined by lines to five questions around it. The middle question, in purple, the color for the agent, is: can you trust this finding? The five questions are: What did the agent read? What changed since last time? Both are green, the color for shared artifacts. Why did the agent run? This question is orange, the color for events. What is the evidence? This question is white, the color for evidence. Who decides? This question is blue, the color for people."}
 
 **Trustworthy assistance** means that a person can inspect, repeat, challenge,
-and review the agent's work. In practice, the finding arrives with five answers:
+and review the agent's work. The finding arrives with five answers:
 
 ``` text
 Finding     Non-serious adverse event table leaves out events after rescue
@@ -39,20 +39,19 @@ The amendment and the record are invented for illustration.
 ## Principle 1: Inspectable artifacts
 
 **What did the agent read?** The record names the specification, the program,
-and the data, each with a version. You can open the same files, find the rescue
-rule, and see whether the agent read the rule correctly.
+and the data, each with a version. You can open the same files and see whether
+the agent read the rescue rule correctly.
 
 **Habit: plain text first.** Keep rules and specifications in plain text, such
-as Markdown or YAML, and generate any Word or Excel copy from the text. People
-and agents can search plain text, cite one line, and compare two versions.
+as Markdown for prose or YAML for structured rules, and generate any Word or
+Excel copy from the text. Plain text is easy to search, cite, and compare.
 
 ## Principle 2: Explicit state
 
 **What changed since last time?** A team checks the same tables many times
 before a submission. **State** is the saved record of versions, findings, and
-decisions from earlier runs. With the saved record, the agent can report that
-the rule changed and the program did not. The next run can report the finding as
-repeated or fixed.
+decisions from earlier runs. State shows that the rule changed and the program
+did not. The next run can report the finding as repeated or fixed.
 
 **Habit: a single source of truth.** Keep one current version of each rule,
 program, and decision in one shared place. A rule copied into a chat does not
@@ -71,8 +70,8 @@ SAP amendment is approved, check every table that uses a changed rule."
 ## Principle 4: Tools and evidence
 
 **What is the evidence?** Evidence states what was expected (include), what was
-observed (exclude), and where to look (line 42). Two counts show the effect.
-Without evidence, the agent has an opinion, not a finding.
+observed (exclude), and where to look (line 42). Without evidence, the agent has
+an opinion, not a finding.
 
 **Habit: deterministic steps first.** A deterministic step gives the same output
 for the same input. Let software count, compare, and round. Use the agent for
@@ -95,29 +94,31 @@ reviewers often rebuild a result from scratch, improve the evidence, not the
 reviewers.
 
 **Sampling.** Review every high-risk, new, or uncertain finding in depth, and
-spot-check the rest. No single percentage fits every team, so record your split
-and the reason in the
+spot-check the rest. No percentage fits every team, so record your split and the
+reason in the
 [benchmark report](https://github.com/elong0527/ai4csr/blob/main/templates/benchmark-report.md).
 
 **Independence.** A check must be independent of the work under review. Double
 programming works because the second program is written without looking at the
-first. Give a checking agent the rule and the data, but not the program.
-Reviewers need the same distance: for a high-risk finding, write down the answer
-you expect before you read the agent's answer.
+first. To check a result independently, give a second agent the rule and the
+data, but not the program. Reviewers need the same distance: for a high-risk
+finding, write down the answer you expect before you read the agent's answer.
 
-Agreement between two agents is still not proof. In
-[a study of 71 AI models](https://arxiv.org/abs/2506.07962) on general-knowledge
-multiple-choice questions, two models that were both wrong chose the same wrong
-answer about 60% of the time. Chance alone would give 33%. The study did not
-test clinical reporting, but two agents can share a mistake there too.
+Agreement between two agents is not proof. In one part of
+[a study of more than 350 AI models](https://arxiv.org/abs/2506.07962), 71 models
+answered multiple-choice questions with four options. On average, two models that
+were both wrong chose the same wrong option about 60% of the time. Chance alone,
+with three wrong options, would give 33%. The study did not test clinical
+reporting.
 
 **Calibration.** Reviewers can slip into approving everything. Track how often
 reviewers overrule the agent, and sometimes give two reviewers the same sample
 and compare their decisions. An overrule rate near zero can mean a better agent
-or a less careful review.
+or a less careful review. Record both checks in the
+[monitoring report](https://github.com/elong0527/ai4csr/blob/main/templates/monitoring-report.md),
+even when the results look healthy.
 
 ## From one finding to a workflow
 
 One finding that you can check does not prove that the next finding will be
-right. @sec-ai-first-sdlc shows how to build, test, and maintain the whole
-workflow.
+right. @sec-ai-first-sdlc shows how to build, test, and maintain the workflow.
