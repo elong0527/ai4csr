@@ -244,7 +244,7 @@ guardrail is stronger than an instruction in the prompt, because an LLM may fail
 to follow "do not edit the data." Guardrails may not be enough when the agent can
 run code, because an R script can also change a file. Protect study data in the
 environment as well, for example with read-only access. @sec-intro-ai-agent
-calls these limits the accessible environment.
+calls everything that the agent can reach the accessible environment.
 
 The loop ends when the LLM writes a **final answer** instead of an action. The
 loop can also pause to ask a person for input or approval, or stop early, for

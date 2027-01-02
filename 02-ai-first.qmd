@@ -211,8 +211,9 @@ evidence takes longer than doing the work ourselves."
 
 The CMO nods. "Good. Show me the first one."
 
-This book does not cover study data standardization yet. The closest worked
-example is @sec-workflow-sap-change.
+The part after the Introduction is about the first workflow, the standardization
+of study data. The part opens with @sec-workflow-rounding-prompt, which shows why
+the rules come first.
 
 ::: {.callout-note title="Compare your answer with ours"}
 Your answer may differ from ours, because your organization is probably not a

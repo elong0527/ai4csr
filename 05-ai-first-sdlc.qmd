@@ -161,6 +161,6 @@ A **maturity label** says how much evidence an example has:
 | **Comparative survey** | Several products compared on one contract and one benchmark, with dates |
 | **Reference implementation** | A maintained release with monitoring |
 
-The next part, "One workflow, start to finish," opens one step before Plan.
-@sec-workflow-rounding-prompt shows what happens when a rule is not written
-down.
+The next part, "One workflow, start to finish," returns to the first workflow and
+opens one step before Plan. @sec-workflow-rounding-prompt shows what happens when
+a rule is not written down.
