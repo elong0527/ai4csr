@@ -164,10 +164,11 @@ approves the content.
 
 You do not need to connect the whole organization at once. Choose one workflow
 that is small enough to observe closely and valuable enough to improve real
-work. Later chapters show why agents need written rules
-(@sec-workflow-rounding-prompt) and work through two examples: answering one
-study design question (@sec-workflow-study-design) and reviewing one SAP change
-across code and results (@sec-workflow-sap-change).
+work. Later chapters follow one workflow from a single written rule
+(@sec-workflow-rounding-prompt) to a whole study (@sec-workflow-whole-study),
+and then work through two more examples: answering one study design question
+(@sec-workflow-study-design) and reviewing one SAP change across code and
+results (@sec-workflow-sap-change).
 
 Before building, the team should answer six questions about the workflow.
 @fig-workflow-questions shows where each question belongs.

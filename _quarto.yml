@@ -47,6 +47,7 @@ book:
         - 12-workflow-rounding.qmd
         - 13-workflow-specification.qmd
         - 14-workflow-benchmark.qmd
+        - 16-workflow-whole-study.qmd
     - part: "More examples"
       chapters:
         - 11-workflow-study-design.qmd

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="730" height="328" viewBox="-24 -24 730 328">
+<rect x="-24" y="-24" width="730" height="328" fill="#ffffff"/>
+<rect x="236" y="0" width="446" height="76" rx="19" ry="19" fill="#ebfbee" stroke="#2b8a3e" stroke-width="3" opacity="1"/>
+<path d="M 301 84 L 301 197" fill="none" stroke="#454b53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="301" y1="197" x2="292.621" y2="185.784" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<line x1="301" y1="197" x2="309.379" y2="185.784" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<rect x="236" y="204" width="130" height="76" rx="19" ry="19" fill="#ffffff" stroke="#343a40" stroke-width="2" opacity="1"/>
+<path d="M 459 84 L 459 197" fill="none" stroke="#454b53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="459" y1="197" x2="450.621" y2="185.784" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<line x1="459" y1="197" x2="467.379" y2="185.784" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<rect x="394" y="204" width="130" height="76" rx="19" ry="19" fill="#ffffff" stroke="#343a40" stroke-width="2" opacity="1"/>
+<path d="M 617 84 L 617 197" fill="none" stroke="#454b53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="617" y1="197" x2="608.621" y2="185.784" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<line x1="617" y1="197" x2="625.379" y2="185.784" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<rect x="552" y="204" width="130" height="76" rx="19" ry="19" fill="#ffffff" stroke="#343a40" stroke-width="2" opacity="1"/>
+<rect x="0" y="102" width="132" height="76" rx="19" ry="19" fill="#e7f5ff" stroke="#1971c2" stroke-width="2" opacity="1"/>
+<path d="M 229 242 L 66 242 L 66 185" fill="none" stroke="#454b53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="66" y1="185" x2="74.3786" y2="196.216" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<line x1="66" y1="185" x2="57.6214" y2="196.216" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<path d="M 66 95 L 66 38 L 228 38" fill="none" stroke="#454b53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="228" y1="38" x2="216.784" y2="46.3786" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<line x1="228" y1="38" x2="216.784" y2="29.6214" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<text x="459" y="44.5" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#2b8a3e" text-anchor="middle" opacity="1" style="white-space:pre">Organization template</text>
+<text x="301" y="248.5" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">Study 1</text>
+<text x="459" y="248.5" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">Study 2</text>
+<text x="617" y="248.5" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">Study 3</text>
+<text x="66" y="134" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#1971c2" text-anchor="middle" opacity="1" style="white-space:pre">A person</text>
+<text x="66" y="159" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#1971c2" text-anchor="middle" opacity="1" style="white-space:pre">decides</text>
+<text x="150" y="265.2" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">A difference</text>
+<text x="150" y="25.2" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">An approved rule</text>
+</svg>
