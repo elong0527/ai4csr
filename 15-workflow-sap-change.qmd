@@ -21,9 +21,9 @@ How would your team find out that the table still follows the old rule? Nothing
 on the page shows the rule behind a number. Before reading on, write down who
 would check the table, and what the person would open first.
 
-This chapter follows one rule to one table in a **reproducible prototype**, as
-@sec-ai-first-sdlc defines the label. The chapter does not review a whole SAP or
-judge the results of the study.
+This chapter follows one rule to one table in a **reproducible prototype**
+(@sec-ai-first-sdlc). The chapter does not review a whole SAP or judge the
+results of the study.
 
 ## The change
 
@@ -39,8 +39,7 @@ The new rule is invented for teaching.
 ::: {.callout-important title="Public data, invented change"}
 The old rule, the data, and the table come from the public [R Consortium Pilot
 1](https://github.com/RConsortium/submissions-pilot1/tree/ba1d3e7af60e281def02df11c76c64f8352526f4/adam)
-materials. The new rule is not part of the real SAP. Nothing here supports a
-conclusion about the study.
+materials. Nothing here supports a conclusion about the study.
 :::
 
 ## Follow the chain
@@ -48,19 +47,18 @@ conclusion about the study.
 The rule does not reach the table in one step. A chain of links connects the
 rule to the table, as @fig-sap-chain shows.
 
-![The change moves along the chain, from the SAP rule to the table. The disposition data are not on the chain and do not change.](assets/diagrams/sap-chain.svg){#fig-sap-chain .lightbox fig-alt="Four green boxes in a row, joined by three orange arrows: SAP rule, Window, Flag, and Table. Below each box are the old value in gray and the new value in orange. SAP rule: no upper limit, then up to Day 182. Window: 141 or later, then 141 to 182. Flag: 234 records, then 212 records. Table: p = 0.245, then p = 0.215. To the right, apart from the row and with no arrow, a fifth green box holds the disposition data, marked no change."}
+![The change moves along the chain to the table, but does not reach the disposition data. The new values are results of this prototype.](assets/diagrams/sap-chain.svg){#fig-sap-chain .lightbox fig-alt="Four green boxes in a row, joined by three orange arrows: SAP rule, Window, Flag, and Table. Below each box are the old value in gray and the new value in orange. SAP rule: no upper limit, then up to Day 182. Window: 141 or later, then 141 to 182. Flag: 234 records, then 212 records. Table: p = 0.245, then p = 0.215. To the right, apart from the row and with no arrow, a fifth green box holds the disposition data, marked no change."}
 
-- **SAP rule.** Section 8.2 defines the window.
-- **Window.** The program reads the first day, the target day, and the last day
-  from a short SAP excerpt.
-- **Flag.** `ANL01FL` marks one record per participant for the analysis. The
-  program repeats the selection under each rule.
+- **SAP rule.** Section 8.2 of the SAP defines the window.
+- **Window.** The program reads the first day, the target day, and the last day.
+- **Flag.** `ANL01FL` marks one record per participant. The program repeats the
+  selection under each rule.
 - **Table.** Table 14-3.01 summarizes the selected records.
 
 The new rule excludes 22 records, from Day 183 to Day 286. Every mean in the
 table moves:
 
-| | Old rule | New rule |
+| | Old rule | New rule (prototype) |
 |---|---:|---:|
 | Selected records | 234 | 212 |
 | Mean change, placebo | 2.5 | 2.6 |
@@ -70,52 +68,57 @@ table moves:
 
 The old-rule column matches the [study
 report](https://github.com/RConsortium/submissions-pilot1/blob/ba1d3e7af60e281def02df11c76c64f8352526f4/adam/cdiscpilot_docs/cdiscpilot01.pdf).
-The disposition data, with 254 participants, do not use the window, so the
-disposition data stay the same.
+The new-rule column shows what this prototype gives, not what the full SAP would
+give: the prototype leaves out 22 participants whom the SAP rule for missing
+values would keep, as [Who decides](#sec-sap-change-decision) explains.
 
-One rule can start more than one chain. Section 8.2 uses the same window for a
-second endpoint, CIBIC+, so a real review would follow a second chain. The
-example follows one.
+The disposition data, with 254 participants, do not use the window and stay the
+same. A second endpoint, CIBIC+, does use the window, so a real review would
+follow a second chain.
 
 ## What goes wrong
 
 Three errors can hide behind a table that looks fine.
 
 **An old result under the new rule.** Every output file carries a **version
-stamp**: the version of the rule and the version of the program. The benchmark
-presents the old table as a result under the new rule. The check reads the stamp
-and rejects the table before anyone interprets a number.
+stamp**: the version of the rule and of the program. When the benchmark presents
+the old table as a result under the new rule, a check rejects the table before
+anyone interprets a number.
 
 **A rule without a window.** Suppose the upper limit is missing from the new SAP
 excerpt. An [earlier version of the
 program](https://github.com/elong0527/ai4csr/issues/58) guessed "no limit,"
 selected the old 234 records, and stamped the wrong result with the new version.
-The current program stops, writes no result, and leaves the question to a
-person.
+The current program stops and leaves the question to a person.
 
-**A wrong data type.** The site group has codes such as 701, which are names,
-not quantities. When we let the program read the codes as numbers, the p-value
-under the old rule moved from 0.245 to 0.201. The program gave no warning. A
+**A wrong data type.** The model adjusts for site group. The codes, such as 701,
+are names, not quantities. When we let the program read the codes as numbers,
+the p-value under the old rule moved from 0.245 to 0.201, without a warning. A
 comparison with the study report shows the error.
 
-## Who decides
+## Who decides {#sec-sap-change-decision}
 
 The software compares records, results, and stamps. An agent can then explain
-the difference and cite the evidence for each link: 22 records left the table,
-because the assessments came after Day 182.
+the difference and cite the evidence for each link. Neither can say whether the
+new limit makes clinical sense. Of the 22 excluded records, 14 come from the
+low-dose group.
 
-Neither the software nor the agent can say whether the new limit makes clinical
-sense. Of the 22 excluded records, 14 come from the low-dose group. For 79 other
-participants without a Week 24 assessment, the table uses an earlier value. The
-22 participants drop out of the table instead. Is the loss acceptable? A person
-decides, and records the decision with a reason.
+A person must also notice a link that nobody listed. When a Week 24 value is
+missing, Section 8.1 of the SAP carries the last earlier value forward. The
+prototype keeps such values for 79 participants, because the public data already
+hold the values. For the 22 excluded participants, the prototype carries nothing
+forward, although all 22 have an earlier value. The benchmark still passes,
+because the expected results have the same gap.
+
+Then a person decides: leave the 22 participants out, or carry an earlier value
+forward, as the SAP says. The person records the decision with a reason.
 
 In a medical monitoring workflow by Pingye (Eric) Zhang, an author of this book,
 [the history of the files shows what changed, and a log shows
 why](https://ai4csr.org/slides/deming-2026-12-07/#/the-audit-trail-three-layers).
 An SAP change needs both records, and the name of the person who decided. A year
 from now, the files will still show that 22 participants left the table. Only
-the log will show why the team agreed.
+the log will show why.
 
 ## What exists, and what is planned
 
@@ -125,28 +128,31 @@ The
 [README](https://github.com/elong0527/ai4csr/blob/main/examples/sap-change/README.md)
 lists the files, the commands, and the cases.
 
+No public record names a person who accepted a document. The workflow brief and
+the task contract exist only as notes in the example.
+
 | Stage | Document | What the document holds | Status |
 |---|------|---------|------|
-| Plan | Workflow brief | One rule, one table, and the expected results | Accepted |
-| Design | Task contract | The chain, the checks, and when to stop | Accepted |
-| Build | Prototype | The program, the data, and both versions of the rule | Not yet accepted |
-| Test | Benchmark report | Seven cases, all passed | Not yet accepted |
-| Deploy | Release record | The tested versions and the limits of use | Planned, not released |
+| Plan | Workflow brief | One rule, one table, and the expected results | Notes, not yet accepted |
+| Design | Task contract | The chain, the checks, and when to stop | Notes, not yet accepted |
+| Build | Prototype | The program, the data, and both versions of the rule | Built, not yet accepted |
+| Test | Benchmark report | Seven cases, all passed | Written, not yet accepted |
+| Deploy | Release record | The tested versions and the limits of use | Planned |
 | Maintain | Monitoring report | Repeated findings, skipped cases, and stops | Planned |
 
-Three parts are planned, not built:
+Four parts are planned, not built:
 
-- **A test of the agent.** The benchmark tests the software, not how well an
-  agent explains a change.
+- **The carry-forward step** for the 22 participants.
+- **A test of the agent.** The benchmark tests only the software.
 - **A place for the reason.** A script records the decision and the name of the
   person, but not the reason.
-- **State between runs**, as @sec-principle-overview describes. The next run does
-  not read the recorded decision, so a person would have to recognize the same
-  finding again.
+- **State between runs** (@sec-principle-overview). The next run does not read
+  the recorded decision.
 
 To practice, use the [45-minute
 worksheet](https://github.com/elong0527/ai4csr/blob/main/workshop/participant/sap-change-set.md),
-which needs no code.
+which needs no code, and compare your answers with the [facilitator
+notes](https://github.com/elong0527/ai4csr/blob/main/workshop/facilitator/sap-change-set.md).
 
 ## What to do next week
 

@@ -63,6 +63,14 @@ only. See provenance.md.
 ## Limits
 
 - The benchmark compares numbers, stamps, and stops. No agent was tested.
+- The results under v1.1 (212 records, p 0.215) are results of this prototype,
+  not of the full SAP. Section 8.1 carries the last earlier value forward when a
+  Week 24 value is missing. `data/adadas_week24_extract.csv` already holds such
+  values (`DTYPE` is `LOCF`) for 79 selected participants. For the 22
+  participants whom v1.1 excludes, the program does not carry a value forward,
+  although all 22 have an earlier value in the public `adadas.xpt` (Week 16 for
+  13, Week 8 for 9). The expected results have the same gap, so the benchmark
+  passes.
 - The example takes the visit assignment (AVISITN) as given and covers one
   table. Section 8.2 uses the same Week 24 window for CIBIC+, which the example
   does not cover.
@@ -71,6 +79,8 @@ only. See provenance.md.
 
 ## Planned, not built
 
+- The carry-forward step of SAP Section 8.1 for the 22 excluded participants,
+  with new expected results, or a recorded decision to leave the 22 out.
 - A sensitivity analysis of the 22 excluded participants.
 - A reason and a date in the decision record.
 - A next run that reads the recorded decision, so that an acknowledged finding
@@ -83,5 +93,12 @@ only. See provenance.md.
 ## Maturity
 
 Reproducible prototype: others can rerun the code, the data, and the benchmark.
-The prototype and the benchmark report are not yet accepted, and nothing is
-released.
+
+The workflow brief and the task contract have no file of their own. The scope and
+the limits are in this README, the expected results are in `expected-impacts.md`,
+the chain is in `change-manifest.md`, and the checks and the reasons to stop are
+in `review-instructions.md`. [Issue 6](https://github.com/elong0527/ai4csr/issues/6)
+records an earlier scope, with invented records.
+
+No public record names a person who accepted the brief, the contract, the
+prototype, or the benchmark report, and nothing is released.

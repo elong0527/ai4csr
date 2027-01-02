@@ -54,9 +54,16 @@ reviewer should select `rejected` or `escalated`, identify the missing or
 conflicting evidence, and state the remaining coverage needed. The exercise
 does not prescribe a clinical acceptability decision.
 
-Good questions for the discussion: 14 of the 22 excluded records come from the
-low-dose group, and the 22 participants leave the table although 79 other
-participants keep an earlier value. Is the loss acceptable?
+Two points for the discussion:
+
+- 14 of the 22 excluded records come from the low-dose group. Does the new limit
+  make clinical sense?
+- The chain misses a link. Section 8.1 of the SAP carries the last earlier value
+  forward when a Week 24 value is missing. The Week 24 extract already holds such
+  values for 79 participants. All 22 excluded participants have an earlier value
+  in the full public data (Week 16 for 13, Week 8 for 9), but the prototype reads
+  only the Week 24 extract and leaves the 22 out. Should the team leave the 22
+  out, or carry an earlier value forward?
 
 The worksheet holds the reason. The script `benchmark/record-disposition.R`
 stores only the decision and the name.
