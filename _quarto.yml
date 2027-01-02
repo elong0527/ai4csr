@@ -45,6 +45,7 @@ book:
     - part: "One workflow, start to finish"
       chapters:
         - 12-workflow-rounding.qmd
+        - 13-workflow-specification.qmd
     - part: "More examples"
       chapters:
         - 11-workflow-study-design.qmd
