@@ -9,9 +9,9 @@ independently.
 
 ## Which records belong in the test?
 
-An engine runs a wrong rule as faithfully as a right one, so
-@sec-workflow-specification ends with a test against independent answers. Which
-records belong in the test, and how many are enough?
+An engine runs a wrong rule faithfully, so @sec-workflow-specification ends with
+a test against independent answers. Which records belong in the test, and how
+many are enough?
 
 Choose records where two careful programmers could disagree. One [yamaa task
 about ties](https://github.com/elong0527/yamaa/tree/e2ffc81278e8f61f4fb1af42d68232a57915f24b/benchmarks/schema-round-half-away-from-zero-ties)
@@ -32,8 +32,7 @@ slightly off, so the rule counts a value just below a tie as a tie. A programmer
 who has not read the rule would return 2.
 
 The expected answers exist before any agent runs, as in independent double
-programming. For one rule, one record per hard case is enough; ordinary values
-add little.
+programming. For one rule, one record per hard case is enough.
 
 ## From one task to a trial
 
@@ -54,12 +53,18 @@ group. @fig-benchmark-trial shows the design.
 | Intervention | The prompt; the agent and the model stay the same |
 | Arms | **Full:** all rules. **Conventions:** some rules, such as labels and rounding, but not the logic. **Brief:** no rules. |
 | Repeated measurements | Five attempts per task in each arm |
-| Endpoint | Pass only if every dataset matches the expected answer, cell by cell |
+| Endpoint | Pass only if every dataset matches the expected answer cell by cell, also on changed data |
 | Reference standard | Expected answers, worked out independently of the tested agent |
 
-The tasks, the endpoint, and the expected answers were fixed before the first
-attempt. [Harbor](https://github.com/harbor-framework/harbor), an open-source
-tool, ran and graded every attempt. The grader is a program, not an AI model.
+[Harbor](https://github.com/harbor-framework/harbor), an open-source tool, ran
+every attempt, and a program, not an AI model, graded the answers.
+
+The prompts and the expected answers stayed the same, but the grading program
+did not. After the runs, the author of yamaa corrected the program, which [had
+failed some right answers](https://github.com/elong0527/yamaa/pull/5735), and
+graded every saved answer again; two R grades changed, both from fail to pass. A
+trial must report a change to the endpoint after the data are in, and so must a
+benchmark.
 
 ::: {.callout-note title="Maturity: design pattern"}
 This chapter covers the stage Test of @sec-ai-first-sdlc. The results below are
@@ -67,7 +72,7 @@ for R, one agent, and one model (`muse-ember-1.1`);
 @sec-workflow-rounding-prompt gives the setup. We recomputed the results from
 the run logs, which are not public. The tasks, the prompts, and the [grading
 rules](https://github.com/elong0527/yamaa/blob/e2ffc81278e8f61f4fb1af42d68232a57915f24b/evaluations/harbor/README.md#grading-contract)
-are public. To pass, a program must also give the right answer on changed data.
+are public.
 :::
 
 ## Read the result like a trial result
@@ -84,10 +89,10 @@ The average hides how reliable one run is. With the conventions prompt, 55
 tasks always passed, 108 never passed, and 42 passed in some attempts and failed
 in others. For those 42 tasks, one attempt proves little.
 
-The experiment compared prompts and had no pass mark. Before testing an agent
-for real work, the team sets a pass mark, as a protocol does. The design, the
-results, and the limits below form the benchmark report. A person reads the
-report and accepts, changes, or rejects the agent.
+The experiment compared prompts and did not ask whether the agent is good enough
+for real work. For that question, the team sets a pass mark before the test, as
+a protocol does. The design, the results, and the limits below form the
+benchmark report, and a person accepts, changes, or rejects the agent.
 
 ## What a benchmark does not tell you
 
@@ -97,8 +102,8 @@ Three limits have names from trials:
   answers in training.
 - **Within-subject variability.** The same task can pass once and fail the next
   time.
-- **Generalizability.** Benchmark inputs are small and prepared. Real data are
-  larger and less tidy.
+- **Generalizability.** Real data are larger and less tidy than benchmark
+  inputs.
 
 A passed benchmark is not proof that a real study will be right.
 
