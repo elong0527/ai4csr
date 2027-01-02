@@ -53,8 +53,9 @@ Use the skill in rounding/SKILL.md for this review.
 ```
 
 Referencing the file directly keeps installation and skill selection outside
-the exercise. After evaluation, a team can install the same folder at
-`.agents/skills/rounding/` when automatic discovery is useful.
+the exercise. After evaluation, a team can copy only `rounding/SKILL.md` to
+`.agents/skills/rounding/SKILL.md` when automatic discovery is useful. Do not
+copy this lab, because the lab contains the answer key.
 
 ## Review the synthetic example
 

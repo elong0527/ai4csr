@@ -590,9 +590,10 @@ communicate externally.
 
 The lab references `rounding/SKILL.md` directly. This keeps the source artifact
 easy to find but does not make it an auto-discovered repository skill. For a
-later Codex installation, copy the `rounding` directory under `.agents/skills/`
-in the working directory or repository where it should be available. The
-installed path becomes `.agents/skills/rounding/SKILL.md`.
+later Codex installation, copy only `rounding/SKILL.md` to
+`.agents/skills/rounding/SKILL.md` in the working directory or repository where
+the skill should be available. Do not copy the other files, because `lab.md`
+contains the answer key.
 
 A maintained package adds distribution choices, but the rule is the same:
 install an immutable version that matches the accepted benchmark, record where

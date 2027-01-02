@@ -27,8 +27,8 @@ prior experience building AI agents. The optional technical route uses R.
 The book has three parts:
 
 - **Introduction** defines the shared concepts once: what an AI-first workflow
-  is, what an AI agent is, the principles of trustworthy assistance, the task
-  contract, and the AI-first SDLC that the examples share.
+  is, how to onboard an AI agent with a task contract, the principles of
+  trustworthy assistance, and the AI-first SDLC that the examples share.
 - **One workflow, start to finish** is about clinical data standardization with
   yamaa, an open-source language and engine that an author of this book created.
   The part opens with @sec-workflow-rounding-prompt, which shows why a rule must
