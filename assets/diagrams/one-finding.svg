@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="730" height="390" viewBox="-24 -24 730 390">
+<rect x="-24" y="-24" width="730" height="390" fill="#ffffff"/>
+<ellipse cx="341" cy="171" rx="125" ry="55" fill="#f3f0ff" stroke="#6741d9" stroke-width="2" opacity="1"/>
+<rect x="0" y="0" width="184" height="64" rx="16" ry="16" fill="#ebfbee" stroke="#2b8a3e" stroke-width="3" opacity="1"/>
+<rect x="249" y="0" width="184" height="64" rx="16" ry="16" fill="#ebfbee" stroke="#2b8a3e" stroke-width="3" opacity="1"/>
+<rect x="498" y="0" width="184" height="64" rx="16" ry="16" fill="#fff9db" stroke="#f08c00" stroke-width="2" opacity="1"/>
+<rect x="96" y="278" width="184" height="64" rx="16" ry="16" fill="#ffffff" stroke="#343a40" stroke-width="2" opacity="1"/>
+<rect x="402" y="278" width="184" height="64" rx="16" ry="16" fill="#e7f5ff" stroke="#1971c2" stroke-width="2" opacity="1"/>
+<path d="M 132 70 L 250.5 127.3" fill="none" stroke="#454b53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M 341 70 L 341 109" fill="none" stroke="#454b53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M 550 70 L 431.5 127.3" fill="none" stroke="#454b53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M 212 272 L 274.2 223.3" fill="none" stroke="#454b53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M 470 272 L 407.8 223.3" fill="none" stroke="#454b53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="341" y="165" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#6741d9" text-anchor="middle" opacity="1" style="white-space:pre">Can you trust</text>
+<text x="341" y="190" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#6741d9" text-anchor="middle" opacity="1" style="white-space:pre">this finding?</text>
+<text x="92" y="26.9" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">What did the</text>
+<text x="92" y="48.15" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">agent read?</text>
+<text x="341" y="26.9" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">What changed</text>
+<text x="341" y="48.15" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">since last time?</text>
+<text x="590" y="26.9" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">Why did the</text>
+<text x="590" y="48.15" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">agent run?</text>
+<text x="188" y="304.9" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">What is</text>
+<text x="188" y="326.15" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">the evidence?</text>
+<text x="494" y="315.525" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">Who decides?</text>
+</svg>
