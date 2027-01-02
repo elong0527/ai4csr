@@ -161,5 +161,4 @@ Write down every link between the rule and the cell, and name the person who
 decides when the rule changes. Where nobody can name a link, an old result can
 hide.
 
-In @sec-ai-first-workflow, the Chief Medical Officer said, "Show me the first
-one." One rule, one table, and one recorded decision are enough to show.
+One rule, one table, and one recorded decision are enough to start.
