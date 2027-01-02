@@ -50,7 +50,10 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-891fa05aee36b8fd589cff3aed116240.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-df9f41857f9029548890ff99372e2978.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -257,11 +260,12 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#from-ai-adoption-to-ai-first" id="toc-from-ai-adoption-to-ai-first" class="nav-link active" data-scroll-target="#from-ai-adoption-to-ai-first"><span class="header-section-number">1.1</span> From AI adoption to AI-first</a></li>
-  <li><a href="#how-an-ai-first-workflow-works" id="toc-how-an-ai-first-workflow-works" class="nav-link" data-scroll-target="#how-an-ai-first-workflow-works"><span class="header-section-number">1.2</span> How an AI-first workflow works</a></li>
-  <li><a href="#human-accountability-is-not-optional" id="toc-human-accountability-is-not-optional" class="nav-link" data-scroll-target="#human-accountability-is-not-optional"><span class="header-section-number">1.3</span> Human accountability is not optional</a></li>
-  <li><a href="#where-ai-first-workflows-apply-in-biometrics" id="toc-where-ai-first-workflows-apply-in-biometrics" class="nav-link" data-scroll-target="#where-ai-first-workflows-apply-in-biometrics"><span class="header-section-number">1.4</span> Where AI-first workflows apply in Biometrics</a></li>
-  <li><a href="#start-with-one-bounded-workflow" id="toc-start-with-one-bounded-workflow" class="nav-link" data-scroll-target="#start-with-one-bounded-workflow"><span class="header-section-number">1.5</span> Start with one bounded workflow</a></li>
+  <li><a href="#shall-we-build-an-ai-native-biometrics-organization" id="toc-shall-we-build-an-ai-native-biometrics-organization" class="nav-link active" data-scroll-target="#shall-we-build-an-ai-native-biometrics-organization"><span class="header-section-number">1.1</span> Shall we build an AI-native Biometrics organization?</a></li>
+  <li><a href="#from-ai-adoption-to-ai-native" id="toc-from-ai-adoption-to-ai-native" class="nav-link" data-scroll-target="#from-ai-adoption-to-ai-native"><span class="header-section-number">1.2</span> From AI adoption to AI-native</a></li>
+  <li><a href="#agree-on-the-rules-before-ai-starts" id="toc-agree-on-the-rules-before-ai-starts" class="nav-link" data-scroll-target="#agree-on-the-rules-before-ai-starts"><span class="header-section-number">1.3</span> Agree on the rules before AI starts</a></li>
+  <li><a href="#ai-does-the-first-pass-people-decide" id="toc-ai-does-the-first-pass-people-decide" class="nav-link" data-scroll-target="#ai-does-the-first-pass-people-decide"><span class="header-section-number">1.4</span> AI does the first pass, people decide</a></li>
+  <li><a href="#choose-your-first-workflow" id="toc-choose-your-first-workflow" class="nav-link" data-scroll-target="#choose-your-first-workflow"><span class="header-section-number">1.5</span> Choose your first workflow</a></li>
+  <li><a href="#back-to-the-cmo" id="toc-back-to-the-cmo" class="nav-link" data-scroll-target="#back-to-the-cmo"><span class="header-section-number">1.6</span> Back to the CMO</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/elong0527/ai4csr/edit/main/02-ai-first.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/elong0527/ai4csr/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/elong0527/ai4csr/blob/main/02-ai-first.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -297,16 +301,27 @@ Tip
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>AI adoption adds AI to an existing task. An AI-first workflow redesigns a bounded process so an agent can perform structured work under explicit rules, evidence requirements, and human decision rights.</p>
+<p>Build an AI-native Biometrics organization one AI-first workflow at a time. In each workflow, people agree on the rules, AI agents and software do the first pass and return evidence, and people make the decisions.</p>
 </div>
 </div>
-<p>Clinical trial development is already organized as a chain of connected workflows. The study protocol informs trial operations and the statistical analysis plan (SAP). Collected data move through the Study Data Tabulation Model (SDTM) and Analysis Data Model (ADaM) into tables, listings, and figures (TLFs). Those results support the clinical study report and regulatory submission. Every step has inputs, rules, handoffs, reviews, and accountable owners.</p>
-<p>AI can do more than accelerate one isolated task. An agent can inspect artifacts, use tools, execute several steps, observe results, and return evidence-backed findings or recommendations. Using that capability reliably requires the surrounding workflow to be designed for human-agent collaboration.</p>
-<p>In this book, an <strong>AI-first workflow</strong> is a bounded, repeatable process designed for an AI agent to perform structured work with tools, while explicit artifacts, rules, events, benchmarks, and human decision rights govern its execution and improvement.</p>
-<section id="from-ai-adoption-to-ai-first" class="level2" data-number="1.1">
-<h2 data-number="1.1" class="anchored" data-anchor-id="from-ai-adoption-to-ai-first"><span class="header-section-number">1.1</span> From AI adoption to AI-first</h2>
-<p><strong>AI adoption</strong> begins when an individual uses AI for an isolated task inside an existing workflow. A person decides when to invoke AI, assembles the context, reviews the response, and moves the work forward. This can improve personal productivity, but the workflow itself remains unchanged. The KEYNOTE-189 demonstration in <a href="04-ai-agent.html" class="quarto-xref"><span>Chapter 2</span></a> uses this pattern to show what a single prompt can accomplish and why a repeatable workflow needs more than a prompt.</p>
-<p>An <strong>AI-first workflow</strong> begins with the work rather than the model. The team defines the objective, boundary, evidence, success measures, and decision rights, then assigns each step to the component best suited to perform it. AI does not need to perform every task or make final decisions.</p>
+<section id="shall-we-build-an-ai-native-biometrics-organization" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="shall-we-build-an-ai-native-biometrics-organization"><span class="header-section-number">1.1</span> Shall we build an AI-native Biometrics organization?</h2>
+<p>Let’s start with a mental game. You have just joined a small to midsize biopharmaceutical company as its Head of Biometrics, and you are the first hire. Contract research organizations (CROs) ran the earlier studies. In-house, you start from a blank slate.</p>
+<p>In your first month, you meet the Chief Medical Officer (CMO) about the pipeline. One compound is about to enter its pivotal trial, two more are close behind, and the board wants submission dates. As you close your laptop, the CMO adds one more thing.</p>
+<p>“By the way, a board member asked me about AI-native organizations last week. Faster work, fewer surprises, that’s the pitch. Shall we build an AI-native Biometrics organization, or is it just a buzzword?”</p>
+<p>“Maybe,” you say. “What are you hoping AI-native would fix?”</p>
+<p>The CMO thinks for a moment. “Which tools you pick is up to you. I want our compounds submitted smoothly. If this helps, show me how. If it doesn’t, let’s not do it just because everyone is talking about it.”</p>
+<p>“Fair enough. Whatever we try, it can’t put the pivotal trial at risk. What headcount can I plan for?”</p>
+<p>“Nothing is fixed. I’ve seen Biometrics run with twenty people and with five. Now I even hear about a one-person organization. Tell me what you need, what stays outsourced, and why. Come back in two weeks with a plan.”</p>
+<p>Before you answer, decide what the buzzword means. For now, AI-native means AI does the first pass in most workflows, and people decide.</p>
+<p>Assume that the company already provides approved models and agents, with secure access to study data. However many agents do the work, people remain accountable for the results and for meeting regulatory requirements.</p>
+<p>So what would you bring to that meeting? Write down your answer before reading on: yes, no, or not yet; which workflow would come first and how a submission would benefit; how many people you would need; and what you would outsource.</p>
+<p>Suppose you say yes. Within hours, you could have a working prototype of one small task, such as a single table from a completed study. But the CMO asked for submissions, not prototypes. A prototype works for its builder. A production workflow must also work for a colleague, on the next project, and after the analysis plan, the data, or the AI model changes. The workflow must show what was checked and who decided.</p>
+<p>The gap between prototype and production is why we wrote this book. A better prompt does not close the gap. Your organization must decide which rules everyone shares, who or what does each step, what proves a workflow is good enough to use, and who keeps the workflow running when something changes. This chapter covers the shared rules and who does each step. <a href="05-ai-first-sdlc.html" class="quarto-xref"><span>Chapter 4</span></a> covers testing and maintaining a workflow. The book offers one opinionated way, not the only way. If your team is small, keep each decision simple and do not over-engineer.</p>
+</section>
+<section id="from-ai-adoption-to-ai-native" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="from-ai-adoption-to-ai-native"><span class="header-section-number">1.2</span> From AI adoption to AI-native</h2>
+<p>Clinical trial development is already a chain of connected workflows. The protocol informs the statistical analysis plan (SAP). Collected data move through the Study Data Tabulation Model (SDTM) and Analysis Data Model (ADaM) into tables, listings, and figures (TLFs), and then into the clinical study report (CSR) and the submission. AI can enter this chain in three ways.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -315,86 +330,68 @@ Tip
 </colgroup>
 <thead>
 <tr class="header">
-<th>Characteristic</th>
 <th>AI adoption</th>
 <th>AI-first workflow</th>
+<th>AI-native organization</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Unit of work</strong></td>
-<td>An isolated task</td>
-<td>A bounded, repeatable process</td>
+<td><strong>AI helps one person with one task</strong></td>
+<td><strong>AI does the first pass in one workflow</strong></td>
+<td><strong>Most workflows are AI-first and connected</strong></td>
 </tr>
 <tr class="even">
-<td><strong>Invocation</strong></td>
-<td>A person starts a prompt</td>
-<td>A defined event or rule starts the work</td>
+<td>The workflow does not change.</td>
+<td>People agree on the rules. AI agents and software do the first pass and return evidence. People decide.</td>
+<td>Workflows share specifications, data, and recorded decisions.</td>
 </tr>
 <tr class="odd">
-<td><strong>Context</strong></td>
-<td>Assembled for the interaction</td>
-<td>Supplied through controlled, versioned artifacts</td>
-</tr>
-<tr class="even">
-<td><strong>Output</strong></td>
-<td>A response for a person to interpret</td>
-<td>A structured artifact with evidence, coverage, and uncertainty</td>
-</tr>
-<tr class="odd">
-<td><strong>Success</strong></td>
-<td>Immediate usefulness</td>
-<td>Performance against a defined benchmark</td>
-</tr>
-<tr class="even">
-<td><strong>Continuity</strong></td>
-<td>The next interaction starts largely anew</td>
-<td>State and human decisions inform the next run</td>
+<td><em>Example: one person asks a chatbot to draft a table footnote.</em></td>
+<td><em>Example: an approved rule change starts an agent, which drafts updates to the affected tables for review.</em></td>
+<td><em>Example: an approved SAP change reaches the analysis data, tables, and study report, and a person decides at each step.</em></td>
 </tr>
 </tbody>
 </table>
+<p><strong>AI adoption</strong> begins when one person uses AI for an isolated task. Trying one task is a quick way to learn where AI can help, but people still look up the rules and check the results as before. <a href="04-ai-agent.html" class="quarto-xref"><span>Chapter 2</span></a> walks through an example.</p>
+<p>In an <strong>AI-first workflow</strong>, people agree on the rules before the run, AI agents and software do the first pass and return evidence, and people review the evidence and decide. AI-first does not mean AI-only.</p>
+<p>Shared artifacts, agreed rules, events, benchmarks (test cases with known answers), and human decisions keep the workflow bounded and repeatable. The team agrees when a run is due. The starting event can be a prompt, a changed SAP, a new data transfer, or the result of another workflow.</p>
+<p>An organization is <strong>AI-native</strong> when most of its workflows are AI-first and connected through shared, inspectable artifacts, such as specifications, data, and recorded decisions.</p>
 </section>
-<section id="how-an-ai-first-workflow-works" class="level2" data-number="1.2">
-<h2 data-number="1.2" class="anchored" data-anchor-id="how-an-ai-first-workflow-works"><span class="header-section-number">1.2</span> How an AI-first workflow works</h2>
-<p>An AI-first workflow does not begin and end with a prompt. It connects AI to a repeatable process:</p>
-<blockquote class="blockquote">
-<p>Event -&gt; Task -&gt; Tools and agent -&gt; Evidence -&gt; Human decision -&gt; Recorded state</p>
-</blockquote>
-<p>An event starts the workflow, such as a change to an SAP, dataset, program, or output. The task definition states the objective, source artifacts, allowed tools, expected result, conditions for stopping, and responsible reviewer.</p>
-<p>The workflow gives the agent current, versioned artifacts instead of relying on whatever happens to be available in a chat. The agent returns a structured finding that states what was checked, the supporting evidence, any uncertainty, and what it could not cover. A human reviews the finding, makes the decision, and records that decision for the next run.</p>
-<p>The design separates three kinds of work:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Work</th>
-<th>Best-suited component</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Apply an exact rule, calculation, or comparison</td>
-<td>Deterministic software</td>
-</tr>
-<tr class="even">
-<td>Interpret written requirements, trace context, or plan variable steps</td>
-<td>AI agent</td>
-</tr>
-<tr class="odd">
-<td>Exercise domain judgment, approve policy, or accept accountability</td>
-<td>Human role</td>
-</tr>
-</tbody>
-</table>
-<p>The simplest capable component should perform each step. An AI agent should not replace a deterministic test, and access to a tool should never be confused with approval authority. <a href="03-principle.html" class="quarto-xref"><span>Chapter 3</span></a> develops the design principles that make this division of work inspectable and trustworthy.</p>
+<section id="agree-on-the-rules-before-ai-starts" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="agree-on-the-rules-before-ai-starts"><span class="header-section-number">1.3</span> Agree on the rules before AI starts</h2>
+<p>In some diabetes trials, a participant whose blood glucose exceeds a limit set in the protocol can receive additional glucose-lowering treatment, called glycemic rescue. Should an adverse event that happens after rescue be counted?</p>
+<p>In the <a href="https://clinicaltrials.gov/study/NCT01682759?tab=results">public record of one completed trial</a>, the rule depends on the table. The serious adverse event table includes data after rescue. The non-serious table excludes the same data, as does one primary outcome, the percentage of participants with any adverse event.</p>
+<p>The completed trial is public, so an AI model may already know the rule. Your ongoing trial may follow a different rule, written only in your team’s documents. Unless someone provides your rule, even the best model may apply the public one instead. So before you choose a model, decide where your rule should live.</p>
+<div id="fig-one-rule" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" alt="Two ways to supply one rule. On the left, AI adoption: three people each supply the rule in a different way. One pastes the SAP into the chat, one types the rule from memory, and one does not mention the rule. On the right, an AI-first workflow: the team agrees on the rule, a reviewer checks it, and it is kept in a shared specification. For adverse events after glycemic rescue, by table: serious events, include; non-serious events, exclude; any event (primary outcome), exclude.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-one-rule-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/diagrams/one-rule.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1.1: In AI adoption, each person supplies the rule. In an AI-first workflow, the team agrees on, checks, and shares one rule."><img src="assets/diagrams/one-rule.svg" class="img-fluid figure-img" alt="Two ways to supply one rule. On the left, AI adoption: three people each supply the rule in a different way. One pastes the SAP into the chat, one types the rule from memory, and one does not mention the rule. On the right, an AI-first workflow: the team agrees on the rule, a reviewer checks it, and it is kept in a shared specification. For adverse events after glycemic rescue, by table: serious events, include; non-serious events, exclude; any event (primary outcome), exclude."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-one-rule-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.1: In AI adoption, each person supplies the rule. In an AI-first workflow, the team agrees on, checks, and shares one rule.
+</figcaption>
+</figure>
+</div>
+<p>On the left side of <a href="#fig-one-rule" class="quarto-xref">Figure&nbsp;<span>1.1</span></a>, each person finds their own way. Each may receive a table that looks right, but the same table may follow three different rules. The gap is in the process, not the people: there is no shared place for the rule.</p>
+<p>In an AI-first workflow, the team agrees on the rule first. Then a reviewer who did not write the rule checks three things: the rule is complete for every table, the wording is clear, and the rule matches the SAP. After the check, the team adds the rule to a shared specification. People, software, and agents all work from the same specification.</p>
+<p>The check matters as much as the agreement, because a gap in a shared rule reaches every table built on the rule.</p>
 </section>
-<section id="human-accountability-is-not-optional" class="level2" data-number="1.3">
-<h2 data-number="1.3" class="anchored" data-anchor-id="human-accountability-is-not-optional"><span class="header-section-number">1.3</span> Human accountability is not optional</h2>
-<p>In an AI-first workflow, the human role shifts from manually executing every step toward defining the work, supervising agents and tools, reviewing exceptions, challenging evidence, and improving the workflow. The agent can retrieve, compare, draft, run approved tools, and monitor routine conditions. The accountable human retains responsibility for the decision and its consequences.</p>
-<p>This makes three human capabilities especially valuable: systems thinking, end-to-end knowledge, and exception handling.</p>
+<section id="ai-does-the-first-pass-people-decide" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="ai-does-the-first-pass-people-decide"><span class="header-section-number">1.4</span> AI does the first pass, people decide</h2>
+<p>Suppose an approved SAP amendment changes the rescue rule before the study is unblinded: non-serious adverse event tables now include data after rescue. The amendment is invented for illustration. The team updates the shared specification and has the new rule checked before the run. <a href="#fig-one-run" class="quarto-xref">Figure&nbsp;<span>1.2</span></a> shows who does what.</p>
+<div id="fig-one-run" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" alt="One run from left to right. The event, an approved SAP amendment with the new rule checked, starts the first pass. In the first pass, an agent finds what the new rule affects and drafts updates. The agent calls software to recount the adverse events and gets the results back. A person then reviews the evidence and decides. Below, shared artifacts hold the agreed rule, evidence, and recorded decisions. They supply the rule to the first pass and receive the decision and evidence from the person.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-one-run-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/diagrams/one-run.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;1.2: One run after an approved SAP amendment changes the rescue rule. The agent does the first pass and uses software for exact work. A person reviews the evidence and decides."><img src="assets/diagrams/one-run.svg" class="img-fluid figure-img" alt="One run from left to right. The event, an approved SAP amendment with the new rule checked, starts the first pass. In the first pass, an agent finds what the new rule affects and drafts updates. The agent calls software to recount the adverse events and gets the results back. A person then reviews the evidence and decides. Below, shared artifacts hold the agreed rule, evidence, and recorded decisions. They supply the rule to the first pass and receive the decision and evidence from the person."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-one-run-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.2: One run after an approved SAP amendment changes the rescue rule. The agent does the first pass and uses software for exact work. A person reviews the evidence and decides.
+</figcaption>
+</figure>
+</div>
+<p>Once the new rule is checked, the run starts automatically or with a person’s prompt. The agent finds the programs, tables, and footnotes affected and drafts the updates. Software, not the agent, counts the adverse events. A reviewer then checks the drafts and the new counts, and nothing is final until the reviewer approves. If the rule is unclear, the agent stops and asks a person instead of guessing.</p>
+<p>People now spend less time on repetitive updates and more time on the rules, the exceptions, and the evidence. Knowing a study from end to end becomes more valuable, not less. <a href="03-principle.html" class="quarto-xref"><span>Chapter 3</span></a> explains the principles behind who does what.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -405,100 +402,53 @@ Tip
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>An April 2026 <a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/purolea-cosmetics-lab-722591-04022026">FDA warning letter to Purolea Cosmetics Lab</a> described a drug manufacturer that used AI agents to create specifications, procedures, and production records. FDA found that the firm had not adequately reviewed the generated documents for accuracy and Current Good Manufacturing Practice (CGMP) compliance. The firm also reportedly relied on the agent’s failure to mention a requirement as a reason for not knowing that the requirement applied.</p>
-<p>The letter concerns pharmaceutical manufacturing and CGMP, not clinical study reporting. Its workflow lesson still transfers: AI-generated content remains a draft until an authorized person verifies and approves it. The workflow must check authoritative requirements, disclose what it did not cover, and preserve the evidence behind the decision. An agent cannot be the source of regulatory truth or its own approver.</p>
+<p>An April 2026 <a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/purolea-cosmetics-lab-722591-04022026">FDA warning letter</a> cited a drug manufacturer that used AI agents to create specifications, procedures, and production records without adequately reviewing the documents. The letter concerns manufacturing, not clinical study reporting, but the lesson still applies: AI output is a draft until an authorized person verifies and approves the content.</p>
 </div>
 </div>
 </section>
-<section id="where-ai-first-workflows-apply-in-biometrics" class="level2" data-number="1.4">
-<h2 data-number="1.4" class="anchored" data-anchor-id="where-ai-first-workflows-apply-in-biometrics"><span class="header-section-number">1.4</span> Where AI-first workflows apply in Biometrics</h2>
-<p>AI-first workflows can support each Biometrics pillar without changing who is accountable for the work.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Pillar</th>
-<th>Useful first pass</th>
-<th>Human decision</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Data management</strong></td>
-<td>Compare edit checks, draft queries, trace unresolved issues</td>
-<td>Approve queries and database readiness</td>
-</tr>
-<tr class="even">
-<td><strong>Statistical science</strong></td>
-<td>Find inconsistencies across the protocol and SAP, assemble evidence, draft questions</td>
-<td>Approve design, methods, and interpretation</td>
-</tr>
-<tr class="odd">
-<td><strong>Analysis and reporting</strong></td>
-<td>Check traceability, execute code, compare TLFs, draft findings</td>
-<td>Validate results and approve deliverables</td>
-</tr>
-</tbody>
-</table>
-<p>Many valuable workflows cross these boundaries. Reviewing a TLF may require the SAP, ADaM metadata, executed code, rendered output, and prior decisions. Domain expertise and end-to-end knowledge therefore become more important, not less.</p>
+<section id="choose-your-first-workflow" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="choose-your-first-workflow"><span class="header-section-number">1.5</span> Choose your first workflow</h2>
+<p>You do not need to connect the whole organization at once. Choose one workflow that is small enough to observe closely and valuable enough to improve real work. Later chapters work through three examples: answering one study design question (<a href="11-workflow-study-design.html" class="quarto-xref"><span>Chapter 5</span></a>), checking rounding rules in analysis and reporting (<a href="12-workflow-rounding.html" class="quarto-xref"><span>Chapter 6</span></a>), and reviewing one SAP change across code and results (<a href="15-workflow-sap-change.html" class="quarto-xref"><span>Chapter 9</span></a>).</p>
+<p>Before building, the team should answer six questions about the workflow. <a href="#fig-workflow-questions" class="quarto-xref">Figure&nbsp;<span>1.3</span></a> shows where each question belongs.</p>
+<div id="fig-workflow-questions" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" alt="A workflow with one question for each component. One, event: what starts the workflow? Two, first pass: what do the agent and software do? Three, evidence: what shows the result is right? Four, decision: who decides, and on what basis? Five, stop: when must the agent ask a person? Six, shared artifacts: which rules and data may the workflow use, and where are the decisions kept? The event leads to the first pass, the evidence, and the decision. The first pass can also stop and go directly to a person. Shared artifacts supply the first pass and receive the decision.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-workflow-questions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/diagrams/workflow-questions.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;1.3: Six questions to answer before building a workflow."><img src="assets/diagrams/workflow-questions.svg" class="img-fluid figure-img" alt="A workflow with one question for each component. One, event: what starts the workflow? Two, first pass: what do the agent and software do? Three, evidence: what shows the result is right? Four, decision: who decides, and on what basis? Five, stop: when must the agent ask a person? Six, shared artifacts: which rules and data may the workflow use, and where are the decisions kept? The event leads to the first pass, the evidence, and the decision. The first pass can also stop and go directly to a person. Shared artifacts supply the first pass and receive the decision."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-workflow-questions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.3: Six questions to answer before building a workflow.
+</figcaption>
+</figure>
+</div>
+<p>A workflow is <strong>bounded</strong> when the team can answer all six questions. If one answer is missing, make the workflow smaller, or settle the answer first.</p>
+<p>The six questions describe one run. Three more questions decide whether the workflow is worth building and will last. What problem does the workflow solve? What proves the workflow is good enough to rely on? Who keeps the workflow running when the rules, the data, or the AI model changes? <a href="05-ai-first-sdlc.html" class="quarto-xref"><span>Chapter 4</span></a> shows how to answer all three.</p>
+<p>Begin in advisory mode: the workflow reports, and people act. Try the workflow on a completed study, where you can compare the findings with known answers. At first, a person can start each run with a prompt, if the team has agreed when a run is due. Automated triggers can wait until the workflow proves useful.</p>
 </section>
-<section id="start-with-one-bounded-workflow" class="level2" data-number="1.5">
-<h2 data-number="1.5" class="anchored" data-anchor-id="start-with-one-bounded-workflow"><span class="header-section-number">1.5</span> Start with one bounded workflow</h2>
-<p>An organization does not need to begin with autonomous, end-to-end execution. A useful first workflow is small enough to observe closely but valuable enough to improve real work. It has a clear beginning and end, accessible source artifacts, a reviewable output, and a named person responsible for the decision.</p>
-<p>A workflow is <strong>bounded</strong> when the team can state:</p>
-<ul>
-<li>what event starts it;</li>
-<li>which artifacts and tools it may use;</li>
-<li>which actions the agent may take;</li>
-<li>what output it must return;</li>
-<li>when it must stop or escalate; and</li>
-<li>who reviews the result and makes the decision.</li>
-</ul>
-<p>The initial implementation should include a task contract, a deterministic foundation wherever exact rules can be encoded, and a reviewable result. It can begin in advisory mode and expand one boundary at a time. The applied examples develop these implementations through the shared AI-first SDLC rather than introducing a separate development sequence for each workflow.</p>
-<p>For example, a first workflow for reviewing a changed table could be defined as follows:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Element</th>
-<th>Definition</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Trigger</strong></td>
-<td>A pull request changes a table program or rendered output</td>
-</tr>
-<tr class="even">
-<td><strong>Inputs</strong></td>
-<td>Current SAP, output specification, analysis metadata, source code, and rendered table</td>
-</tr>
-<tr class="odd">
-<td><strong>Agent task</strong></td>
-<td>Compare the change with the requirements and identify inconsistencies or missing evidence</td>
-</tr>
-<tr class="even">
-<td><strong>Required output</strong></td>
-<td>Structured findings with source references, coverage, uncertainty, and recommended follow-up</td>
-</tr>
-<tr class="odd">
-<td><strong>Stop conditions</strong></td>
-<td>A required artifact is missing, versions conflict, or the finding requires statistical judgment</td>
-</tr>
-<tr class="even">
-<td><strong>Human decision</strong></td>
-<td>The accountable reviewer accepts, rejects, or investigates each finding</td>
-</tr>
-</tbody>
-</table>
-<p>This workflow is deliberately narrow, but it establishes reusable capabilities: artifact retrieval, traceable review, structured findings, escalation, and a recorded human decision. Those capabilities become the foundation for broader AI-first workflows and for the lifecycle described in <a href="05-ai-first-sdlc.html" class="quarto-xref"><span>Chapter 4</span></a>.</p>
+<section id="back-to-the-cmo" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="back-to-the-cmo"><span class="header-section-number">1.6</span> Back to the CMO</h2>
+<p>Two weeks have passed, and you are back in the CMO’s office.</p>
+<p>“So,” the CMO says, “shall we build it?”</p>
+<p>“Yes, but one workflow at a time. The first is small enough to observe closely: standardizing one dataset from a completed study. We learn before the next two compounds need the workflow. A CRO runs the pivotal trial, and we agree on the shared rules together.”</p>
+<p>“And headcount?”</p>
+<p>“A small team that owns the rules and reviews the evidence. I’ll size the full team after the first workflow.”</p>
+<p>“What would make you stop?”</p>
+<p>“If the workflow misses errors we should have caught, or if checking the evidence takes longer than doing the work ourselves.”</p>
+<p>The CMO nods. “Good. Show me the first one.”</p>
+<p>This book does not cover study data standardization yet. The closest worked example is <a href="15-workflow-sap-change.html" class="quarto-xref"><span>Chapter 9</span></a>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Compare your answer with ours
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Your answer may differ from ours, because your organization is probably not a blank slate. The order can still help: agree on the rules, let AI do the first pass, and prove one workflow before you redesign the organization.</p>
+<p>The aim is not a smaller team. The aim is to support more compounds well, and to give people more time for work that needs judgment. Whatever the team size, the company’s quality and validation requirements still apply.</p>
+</div>
+</div>
 
 
 </section>
@@ -993,8 +943,40 @@ Tip
   </div>
 </nav>
 </div> <!-- /content -->
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/elong0527/ai4csr/edit/main/02-ai-first.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/elong0527/ai4csr/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/elong0527/ai4csr/blob/main/02-ai-first.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/elong0527/ai4csr/edit/main/02-ai-first.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/elong0527/ai4csr/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/elong0527/ai4csr/blob/main/02-ai-first.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div></div></footer></body></html>
+</body></html>
