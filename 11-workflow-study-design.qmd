@@ -8,7 +8,7 @@ aliases:
 ::: callout-tip
 An agent can help with a study design only after the open request becomes a
 bounded question. A skill makes this step repeatable, because the skill asks
-the questions that an expert would ask.
+what an expert would ask.
 :::
 
 ## The request leaves the design open
@@ -22,7 +22,7 @@ the patients, the endpoint, the expected effect, and the number of analyses. An
 agent can fill every gap with a guess, and the next run may guess differently.
 Each guess is a design decision that nobody made.
 
-![The open request narrows to a bounded question before any software runs. A request outside the scope stops and goes back to a person.](assets/diagrams/bounded-question.svg){#fig-bounded-question .lightbox fig-alt="A funnel from top to bottom. A wide box, the open request to design the study, leads to a narrower box, where an agent with the skill checks the scope and asks questions. From there, one arrow goes down to a narrow box, the bounded question with its accepted assumptions. Below, software computes and simulates, and then a person decides. A second arrow leaves the agent to the right, labeled out of scope, and ends at a person who takes over."}
+![The open request narrows to a bounded question before any software runs. A request outside the scope goes back to a person.](assets/diagrams/bounded-question.svg){#fig-bounded-question .lightbox fig-alt="A funnel from top to bottom. A wide box, the open request to design the study, leads to a narrower box, where an agent with the skill checks the scope and asks questions. From there, one arrow goes down to a narrow box, the bounded question with its accepted assumptions. Below, software computes and simulates, and then a person decides. A second arrow leaves the agent to the right, labeled out of scope, and ends at a person who takes over."}
 
 The workflow in @fig-bounded-question starts with a design request and ends when
 a person accepts or rejects the design report. The workflow is a **design
@@ -35,26 +35,25 @@ A **skill** is a folder of instructions, reference files, and scripts that an
 agent loads for one kind of task. The
 [`group-sequential-design`](https://github.com/RConsortium/pharma-skills/tree/3569fdedec74397d324bfb35b64cf1aa8432ad6c/group-sequential-design)
 skill designs trials with a survival endpoint and planned interim analyses.
-Pingye Zhang, an author of this book, wrote the first version. In a [short
-course](https://ai4csr.org/slides/deming-2026-12-07/), Zhang calls the skill's
-16 questions "my design philosophy": which inputs an expert needs, and in which
-order.
+Pingye Zhang, an author of this book, wrote the first version and, in a [short
+course](https://ai4csr.org/slides/deming-2026-12-07/), calls the skill's 16
+numbered design questions "my design philosophy": which inputs an expert needs,
+and in which order.
 
-The agent asks one question at a time and offers options without a
-recommendation, so a person makes each choice. The person then confirms all
-answers in one table. Scripts, not the model, compute the design and check the
-design by simulation.
+The agent asks one question at a time and recommends no answer. A person makes
+each choice and confirms all answers in one table. Scripts, not the model,
+compute and simulate the design.
 
 ## The scope check comes first
 
-Before the first question, the agent checks whether the request fits the skill.
+The agent first checks whether the request fits the skill.
 
 | The skill accepts | The skill refuses |
 |---|---|
 | Survival endpoints, such as progression-free survival (PFS) | Only a binary, continuous, or count primary endpoint |
 | A fixed set of hypotheses | Arms dropped or added during the trial |
 | One population, or nested populations | A population chosen based on interim data |
-| Analyses and alpha spending planned in advance | Sample size or randomization changed based on interim data |
+| Analyses and alpha spending (the split of the false positive rate across analyses) planned in advance | Sample size or randomization changed based on interim data |
 
 If the request is out of scope, the agent stops, names the type of design, and
 points to other methods and tools. The person can correct a misreading. If the
@@ -65,15 +64,14 @@ A failure led to the scope check. In April 2026, one [test
 scenario](https://github.com/RConsortium/pharma-skills/issues/36) described a
 trial that may continue in only one biomarker group after the interim analysis.
 The agent with the skill computed a standard design anyway and passed 0 of 7
-checks. The same model without the skill passed 4. Zhang then [added the scope
-check](https://github.com/RConsortium/pharma-skills/commit/415f08e546916161064e9aae0dc3a021aa858c44).
+checks. The same model without the skill passed 4. Pingye Zhang then [added the
+scope check](https://github.com/RConsortium/pharma-skills/commit/415f08e546916161064e9aae0dc3a021aa858c44).
 In five later runs, the agent with the skill refused and scored at least 6 of 7.
 Those runs used other models, so the scope check may not explain the whole gain.
 
 ## The bounded question
 
-If the request is in scope, the team answers the questions. The answers here are
-invented for teaching.
+The team then answers the skill's questions. The answers here are invented.
 
 > Prepare a group sequential design for a two-arm Phase 3 trial with PFS as the
 > primary endpoint, one interim analysis, and one final analysis.
@@ -87,8 +85,7 @@ invented for teaching.
 | Alpha spending | Lan-DeMets, O'Brien-Fleming type |
 
 In a real study, every row needs a source and a person who accepts the row.
-Other answers are still missing, such as the time of the interim analysis and
-the enrollment rate.
+Other answers, such as the time of the interim analysis, are still missing.
 
 For a fixed design, without an interim analysis, the Schoenfeld approximation
 gives the number of PFS events:
@@ -98,28 +95,32 @@ gives the number of PFS events:
 #> [1] 330.3779
 ```
 
-The factor 4 comes from 1:1 randomization. Rounded up, the result is 331 events.
+The factor 4 comes from 1:1 randomization, and 0.975 is 1 minus the one-sided
+alpha of 0.025. Rounded up, the result is 331 events.
 A design with an interim analysis usually needs more events to keep 90% power,
 and no simulation has confirmed the number.
 
 ## Test whether the skill helps
 
 A skill can also make an agent worse, so compare the agent with and without the
-skill. In the skill's benchmark, one model works on each scenario twice, once
-with the skill and once without. An agent then scores both outputs against a
-checklist.
+skill. In the skill's benchmark, one model works on each scenario both ways, and
+an agent scores both outputs against a checklist.
 
 | Report | Runs in the average | With skill | Without skill |
 |---|---|---:|---:|
-| [May 2026](https://github.com/RConsortium/pharma-skills/issues/146) | Best run with the skill, 20 scenarios | 90% | 62% |
 | [April 2026](https://github.com/RConsortium/pharma-skills/issues/80) | Latest run, 14 scenarios | 66% | 56% |
+| [May 2026](https://github.com/RConsortium/pharma-skills/issues/146) | Best run with the skill, 20 scenarios | 90% | 62% |
 
-We averaged the scenario scores in each report, without one trivial scenario.
-The summary line of the April report does not match the scenario scores.
+Each average uses the exact fraction of checks passed in each scenario, without
+one trivial scenario.
+Choosing each scenario's best run with the skill favors the skill, so the May
+row shows a ceiling, not a typical run. Pingye Zhang wrote the analysis, and
+every run is older than the skill version linked above.
 
-The best run shows what the skill can reach, not what to expect from one run.
-The reports also differ in scenarios, models, and skill versions. Zhang wrote
-both reports, and both are older than the skill version linked above.
+The two rows cannot be compared, because the scenarios, models, checklists, and
+skill versions differ. One 0% score in April comes from a routing error in the
+test setup, not from the skill. The summary line of the April report does not
+match the scenario scores.
 
 [TrialDesignBench](https://github.com/BBSW-org/TrialDesignBench/tree/1e44f0a024c29d842b143dec7ae5442df983d52f),
 to which both authors of this book contribute, asks a wider question: can an
@@ -128,15 +129,15 @@ agent reproduce a design from its protocol, or draft a new one?
 ## What exists and what is planned
 
 Most of this workflow is planned, not done. Of the six stages in
-@sec-ai-first-sdlc, only the first two have drafts, kept in the workshop files.
+@sec-ai-first-sdlc, two have drafts, in the workshop files.
 
 | Stage | What the team produces | Status |
 |---|---|---|
 | Plan | Workflow brief | Draft |
 | Design | Task contract | Draft |
-| Build | Prototype: one run on the bounded question | Planned |
-| Test | Benchmark report for the whole workflow | Planned |
-| Deploy | Release record for a pilot | Planned |
+| Build | Prototype | Planned |
+| Test | Benchmark report for the workflow | Planned |
+| Deploy | Release record | Planned |
 | Maintain | Monitoring report | Planned |
 
 ## Start with one request
@@ -144,6 +145,6 @@ Most of this workflow is planned, not done. Of the six stages in
 Take one open request from your own work. Write down what the request leaves
 open and who can answer each question. Until people have settled the endpoint,
 the hypotheses, and the analyses, an agent can ask questions but should not
-compute a design. The [workshop
-worksheet](https://github.com/elong0527/ai4csr/blob/main/workshop/participant/study-design-set.md)
-guides you through this step.
+compute a design. To practice narrowing a request, use the synthetic example in
+the [workshop
+worksheet](https://github.com/elong0527/ai4csr/blob/main/workshop/participant/study-design-set.md).

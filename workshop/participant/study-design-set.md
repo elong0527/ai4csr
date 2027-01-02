@@ -13,13 +13,15 @@ bounded brief with an explicit list of gaps, not a finished design.
 
 1. **Expose (10 minutes).** List everything that the starting request leaves
    open.
-2. **Narrow (15 minutes).** Complete the brief in section 1 for the synthetic
-   question. Record one assumption that needs a human decision.
+2. **Narrow (15 minutes).** Now read the synthetic question in section 4, and
+   complete the brief in section 1 for the synthetic question. Record one
+   assumption that needs a human decision.
 3. **Contract (10 minutes).** In section 2, name one condition that stops or
    narrows the workflow, and who decides.
 4. **Debrief (5 minutes).** Compare your brief with the facilitator example.
 
-The 40 minutes cover sections 1 and 2, not section 3.
+Do not read section 4 before the first step is done. The 40 minutes do not
+cover section 3.
 
 ## 1. Workflow brief (partially completed)
 
@@ -28,19 +30,6 @@ The 40 minutes cover sections 1 and 2, not section 3.
 **Unbounded starting request.** "Design the study for our new first-line
 therapy." TODO: list what the request leaves open, and explain in one sentence
 why the request is not yet a workflow.
-
-**Synthetic question (pre-filled).** Prepare a group sequential design for a
-two-arm Phase 3 trial with progression-free survival (PFS) as the primary
-endpoint, one interim analysis, and one final analysis. The accepted
-assumptions are invented for teaching:
-
-| Open in the request | Accepted assumption |
-|---|---|
-| Patients | One population, intention to treat |
-| Hypothesis | Superiority, one-sided alpha 0.025 |
-| Randomization | 1:1 |
-| Effect and power | Hazard ratio 0.70, 90% power |
-| Alpha spending | Lan-DeMets, O'Brien-Fleming type |
 
 **Narrowed workflow (pre-filled).** Turn design parameters into an analytical
 approximation, confirm by simulation, and report the design decision:
@@ -79,3 +68,17 @@ agree. TODO: state what coverage you still require before accepting.
 
 **Biometrics decision required.** TODO: accept, revise, or reject with
 reasons.
+
+## 4. Synthetic question (read after the Expose step)
+
+Prepare a group sequential design for a two-arm Phase 3 trial with
+progression-free survival (PFS) as the primary endpoint, one interim analysis,
+and one final analysis. The accepted assumptions are invented for teaching:
+
+| Design element | Accepted assumption |
+|---|---|
+| Patients | One population, intention to treat |
+| Hypothesis | Superiority, one-sided alpha 0.025 |
+| Randomization | 1:1 |
+| Effect and power | Hazard ratio 0.70, 90% power |
+| Alpha spending | Lan-DeMets, O'Brien-Fleming type |

@@ -12,6 +12,9 @@ therapy") and the partially completed worksheet. The steps are expose
 (5 minutes). Success is a bounded brief with an explicit list of gaps, not a
 finished design.
 
+Section 4 of the worksheet gives away the answers to the expose step. On paper,
+hand out section 4 only after the expose step.
+
 Expected answers for the expose step. Each missing item is a decision, not a
 detail, because each one changes the design:
 
