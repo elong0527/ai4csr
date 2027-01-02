@@ -163,5 +163,7 @@ A **maturity label** says how much evidence an example has:
 | **Reference implementation** | A maintained release with monitoring |
 
 The next part, "One workflow, start to finish," returns to the first workflow
-and opens one step before Plan. @sec-workflow-rounding-prompt shows what happens
-when a rule is not written down.
+and goes through the loop once. @sec-workflow-rounding-prompt names the problem:
+a rule that is not written down. @sec-workflow-specification covers Design and
+Build, @sec-workflow-benchmark covers Test, and @sec-workflow-whole-study covers
+Deploy and Maintain.

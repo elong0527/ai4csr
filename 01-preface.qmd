@@ -33,13 +33,14 @@ The book has three parts:
   yamaa, an open-source language and engine that an author of this book created.
   The part opens with @sec-workflow-rounding-prompt, which shows why a rule must
   be written down. @sec-workflow-specification then puts every rule for one
-  dataset in one specification, and @sec-workflow-benchmark tests an agent the
-  way a trial tests a treatment.
+  dataset in one specification, @sec-workflow-benchmark tests an agent the way a
+  trial tests a treatment, and @sec-workflow-whole-study shares the rules across
+  studies and keeps the rules right after release.
 - **More examples** develops other bounded workflows through the AI-first SDLC:
   study design (@sec-workflow-study-design) and a change to the statistical
-  analysis plan (@sec-workflow-sap-change). Each example states its teaching
-  purpose, maturity, and prerequisites up front, and the examples are ordered by
-  increasing maturity.
+  analysis plan (@sec-workflow-sap-change). Each chapter states the problem and
+  its maturity near the start, and the chapters are ordered by increasing
+  maturity.
 
 An appendix, @sec-agent-overview, is a short refresher on how LLMs and AI agents
 work.

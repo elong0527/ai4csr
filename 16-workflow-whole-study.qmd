@@ -1,0 +1,167 @@
+# From one dataset to a whole study {#sec-workflow-whole-study}
+
+::: callout-tip
+Share rules instead of copying rules, and let people decide what to do with
+every difference. A match with a reference is evidence, not approval.
+:::
+
+## One passed task is not enough
+
+A benchmark task covers one derivation (@sec-workflow-benchmark). A study has
+many datasets, and a company has many studies.
+
+In @fig-rule-loop, an **organization template** holds the rules that every study
+shares. When a study shows a difference, a person decides. An approved rule
+enters the template once and reaches every study.
+
+![One difference becomes one approved rule, and the template carries the rule to every study.](assets/diagrams/rule-loop.svg){#fig-rule-loop .lightbox fig-alt="A loop with five boxes. At the top right, a wide green box is the organization template. Three arrows lead down from the template to three white boxes: Study 1, Study 2, and Study 3. From Study 1, an arrow labeled A difference leads left and up to a blue box: A person decides. From the blue box, an arrow labeled An approved rule leads up and right to the template, which closes the loop."}
+
+::: {.callout-note title="Maturity: design pattern"}
+This chapter covers Deploy and Maintain, the last two stages of
+@sec-ai-first-sdlc. The examples are public, but none shows the whole loop in a
+company.
+:::
+
+## Share the rule, do not copy the rule
+
+If every study copies the rounding rule of @sec-workflow-rounding-prompt, a
+change to the rule means correcting every copy. One missed copy leaves one study
+with the old rule.
+
+A template holds the rule once. In a [yamaa
+example](https://elong0527.github.io/yamaa/benchmark/schema-inheritance.html),
+the organization's file defines the analysis value:
+
+```yaml
+- name: AVAL
+  type: float
+  label: Standardized Numeric Result
+  derivation: LB.LBSTRESN
+```
+
+The study's file names a parent and states only what is different:
+
+```yaml
+parent: spec_compound.yaml
+
+columns:
+  - name: AVAL
+    label: Analysis Value
+```
+
+The parent is a file for the compound, whose own parent is the organization's
+file. The study inherits the type and the derivation.
+
+What happens when the template changes? We added `decimals: 4` under `output` in
+the organization's file only. In the study's next run, the input value 12.5
+became 12.5000. When the study's file stated `decimals: 3`, the study kept three
+decimals. A changed template reaches every study at the next run, except where a
+study [states its own
+rule](https://github.com/elong0527/yamaa/blob/e2ffc81278e8f61f4fb1af42d68232a57915f24b/rules/inheritance.md#layer-3).
+
+The `parent` line names a file, not a version, so each study's release record
+should name the approved version of the template.
+
+## Try the method on finished studies
+
+The R Consortium's [Pilot
+7](https://rconsortium.github.io/submissions-pilot7-synthetic-data/), in which
+the author of yamaa takes part, tried the method on public studies. Agents
+drafted the specifications, yamaa built the ADaM datasets, and scripts compared
+the cells with the submitted datasets. On December 27, 2026, 178 of 178 counted
+datasets matched:
+
+| Reference data | Counted datasets matched |
+|------|---:|
+| CDISC Pilot 01 and R Consortium Pilots 3 and 5, all from one CDISC study | [20 of 20](https://rconsortium.github.io/submissions-pilot7-synthetic-data/studies/) |
+| Four COVID-19 vaccine trials, published on [phmpt.org](https://phmpt.org/) | [158 of 158](https://github.com/RConsortium/submissions-pilot7-synthetic-data/blob/2f0ae474bb5774146386451091044de8e92abb1f/docs/phmpt/results.md) |
+
+The match has limits:
+
+- **Some data are not counted:** [8 of 166 vaccine datasets and a quarter of the
+  cells](https://rconsortium.github.io/submissions-pilot7-synthetic-data/phmpt/analysis-set/),
+  because the public release lacks some inputs.
+- **The agents had the answers.** The agents compared drafts with the submitted
+  datasets and revised the drafts. Some vaccine specifications read a submitted
+  dataset as input.
+- **The agents had programs.** For three of the four vaccine trials, the agents
+  [translated the sponsors' released analysis
+  programs](https://rconsortium.github.io/submissions-pilot7-synthetic-data/phmpt/#ai-inputs)
+  into specifications. Some specifications for Pilots
+  [3](https://github.com/RConsortium/submissions-pilot7-synthetic-data/blob/d1b3c4a7768f9ad9c0a6d993948b58d5c29ba99e/submission-pilot3/program/adam/adadas.yaml)
+  and
+  [5](https://github.com/RConsortium/submissions-pilot7-synthetic-data/blob/3e286b243923e790b3c3ee614ee37b09ce00cd40/submission-pilot5/program/adam/adlbc-eot-rn.yaml)
+  also follow submitted programs.
+- **No review is finished.** Every result is a draft.
+
+The match shows that written specifications can reproduce the datasets of whole
+studies. The match does not show that agents can find the rules in the study
+documents alone, or that the rules follow the SAP. Agreement is not validation.
+
+## People decide the differences
+
+A dataset that matches can still disagree with the Define-XML, the file that
+explains each variable to a regulator. In the three pilots, agents flagged [153
+findings](https://rconsortium.github.io/submissions-pilot7-synthetic-data/studies/).
+Each finding is a question until a person decides.
+
+One finding is about body mass index, with height in centimeters:
+
+| Source | Formula |
+|---|---|
+| The Define-XML states | `weight / (height * 100)^2` |
+| The data match | `weight / (height / 100)^2` |
+
+Which source is right? Decide before reading on.
+
+1. **An agent flagged the difference.** The first formula disagrees with the
+   data of 253 of 254 participants. The second formula matches all 254.
+2. **A reviewer gave an opinion.** On October 31, 2026, a reviewer
+   [agreed](https://github.com/RConsortium/submissions-pilot7-synthetic-data/discussions/254)
+   and judged the data right.
+3. **The decision is open.** The public record shows no final decision.
+
+## Keep the rules right after release
+
+One public change in yamaa shows how feedback becomes an approved rule. The
+[age-group
+task](https://elong0527.github.io/yamaa/benchmark/adam-adsl-age-group.html)
+gives each participant an age group as text and as a number. For a missing age,
+the text said `Missing`, but the number was blank.
+
+| Step | Public record |
+|---|------|
+| Raise | On December 21, 2026, a reviewer [objected](https://github.com/elong0527/yamaa/discussions/5669): leave both blank, or give `Missing` a number. The objection opened [an issue](https://github.com/elong0527/yamaa/issues/5670). |
+| Decide | The review coordinator chose two blanks: a missing age belongs to no group. |
+| Change | A [pull request](https://github.com/elong0527/yamaa/pull/5675) (a proposed change), written with an agent, changed the rule and one expected answer. |
+| Check | The automated checks [passed](https://github.com/elong0527/yamaa/pull/5675/checks). |
+| Approve | The coordinator merged the change. On December 23, the reviewer [approved](https://github.com/elong0527/yamaa/discussions/5718) the changed task. |
+| Release | The new rule is in [yamaa 1.0.0](https://github.com/elong0527/yamaa/blob/e2ffc81278e8f61f4fb1af42d68232a57915f24b/benchmarks/adam-adsl-age-group/spec.yaml). |
+
+The record also shows a gap: no second person approved the change before the
+merge. In a company, an agent may propose a rule, but a second person approves
+before the rule enters the template. The monitoring report lists the changes and
+the open findings.
+
+## Start with a study you already trust
+
+You can start next week:
+
+1. Choose one completed study that your team trusts. First settle where study
+   data may go (@sec-ai-first-sdlc).
+2. Let an agent draft the specification of one dataset. Keep the final dataset
+   away from the agent.
+3. Build the dataset, and compare every cell with the final dataset.
+4. Check the specification against the protocol and the SAP, and decide every
+   difference.
+
+The specification and the decisions belong to your team.
+
+## Back to the CMO
+
+"Show me the first one," the CMO said in @sec-ai-first-workflow. You can now show
+one written rule, one agreed specification, one independent test, and people who
+decide.
+
+The next part, "More examples," goes beyond datasets and starts with study
+design (@sec-workflow-study-design).
