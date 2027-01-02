@@ -51,6 +51,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-891fa05aee36b8fd589cff3aed116240.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -257,16 +260,16 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#root-principle-trustworthy-assistance" id="toc-root-principle-trustworthy-assistance" class="nav-link active" data-scroll-target="#root-principle-trustworthy-assistance"><span class="header-section-number">3.1</span> Root principle: Trustworthy assistance</a></li>
+  <li><a href="#one-finding-five-questions" id="toc-one-finding-five-questions" class="nav-link active" data-scroll-target="#one-finding-five-questions"><span class="header-section-number">3.1</span> One finding, five questions</a></li>
   <li><a href="#principle-1-inspectable-artifacts" id="toc-principle-1-inspectable-artifacts" class="nav-link" data-scroll-target="#principle-1-inspectable-artifacts"><span class="header-section-number">3.2</span> Principle 1: Inspectable artifacts</a></li>
   <li><a href="#principle-2-explicit-state" id="toc-principle-2-explicit-state" class="nav-link" data-scroll-target="#principle-2-explicit-state"><span class="header-section-number">3.3</span> Principle 2: Explicit state</a></li>
   <li><a href="#principle-3-events-and-rules" id="toc-principle-3-events-and-rules" class="nav-link" data-scroll-target="#principle-3-events-and-rules"><span class="header-section-number">3.4</span> Principle 3: Events and rules</a></li>
   <li><a href="#principle-4-tools-and-evidence" id="toc-principle-4-tools-and-evidence" class="nav-link" data-scroll-target="#principle-4-tools-and-evidence"><span class="header-section-number">3.5</span> Principle 4: Tools and evidence</a></li>
   <li><a href="#principle-5-human-judgment" id="toc-principle-5-human-judgment" class="nav-link" data-scroll-target="#principle-5-human-judgment"><span class="header-section-number">3.6</span> Principle 5: Human judgment</a>
   <ul class="collapse">
-  <li><a href="#designing-review-so-the-gate-pays-for-itself" id="toc-designing-review-so-the-gate-pays-for-itself" class="nav-link" data-scroll-target="#designing-review-so-the-gate-pays-for-itself"><span class="header-section-number">3.6.1</span> Designing review so the gate pays for itself</a></li>
+  <li><a href="#design-the-review" id="toc-design-the-review" class="nav-link" data-scroll-target="#design-the-review"><span class="header-section-number">3.6.1</span> Design the review</a></li>
   </ul></li>
-  <li><a href="#putting-the-principles-together" id="toc-putting-the-principles-together" class="nav-link" data-scroll-target="#putting-the-principles-together"><span class="header-section-number">3.7</span> Putting the principles together</a></li>
+  <li><a href="#from-one-finding-to-a-workflow" id="toc-from-one-finding-to-a-workflow" class="nav-link" data-scroll-target="#from-one-finding-to-a-workflow"><span class="header-section-number">3.7</span> From one finding to a workflow</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/elong0527/ai4csr/edit/main/03-principle.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/elong0527/ai4csr/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/elong0527/ai4csr/blob/main/03-principle.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -292,126 +295,80 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><a href="04-ai-agent.html" class="quarto-xref"><span>Chapter 2</span></a> shows what a single prompt leaves open. One person decides when to start the work, the source links sit inside one chat, and findings and decisions stay in the chat unless recorded elsewhere. This chapter develops the principles that close these gaps and make an AI-first workflow inspectable, repeatable, and reviewable.</p>
-<p>Agents are <strong>bounded human assistants</strong>. Their exact role depends on the example: an agent may draft, calculate, compare, review, or monitor within its assigned boundary. In a code-review workflow, for example, an agent may act as an independent reviewer assistant. It does not make final statistical decisions, approve deliverables, or replace the responsible human role.</p>
-<section id="root-principle-trustworthy-assistance" class="level2" data-number="3.1">
-<h2 data-number="3.1" class="anchored" data-anchor-id="root-principle-trustworthy-assistance"><span class="header-section-number">3.1</span> Root principle: Trustworthy assistance</h2>
-<p>The root principle of an AI-first workflow is <strong>trustworthy assistance</strong>.</p>
-<p>Trustworthy assistance means the agent’s work can be inspected, repeated, challenged, and reviewed. The agent should not rely on hidden memory, unsupported claims, or vague reasoning. It should work from visible artifacts, preserve explicit state, act through defined events and rules, use tools to gather evidence, and escalate judgment to accountable humans.</p>
-<blockquote class="blockquote">
-<p>A workflow is trustworthy when its inputs are visible, its actions are traceable, its findings are evidence-backed, and its limits are clear.</p>
-</blockquote>
-<p>The five principles below translate trustworthy assistance into a practical design pattern.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>You can trust an agent’s finding when you can check the finding. Each principle answers one question that a reviewer asks.</p>
+</div>
+</div>
+<section id="one-finding-five-questions" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="one-finding-five-questions"><span class="header-section-number">3.1</span> One finding, five questions</h2>
+<p><a href="04-ai-agent.html" class="quarto-xref"><span>Chapter 2</span></a> ends with the gaps that one prompt leaves. The gaps matter most to the reviewer.</p>
+<p>Return to the run in <a href="02-ai-first.html#fig-one-run" class="quarto-xref">Figure&nbsp;<span>1.2</span></a>. An approved amendment to the statistical analysis plan (SAP) changed one rule: non-serious adverse event tables now include events after glycemic rescue. An agent checks the affected tables and reports that one table still leaves the events out.</p>
+<p>Suppose you are the reviewer. The finding sounds right, but a wrong finding would sound just as right. Before you act, ask the five questions in <a href="#fig-one-finding" class="quarto-xref">Figure&nbsp;<span>3.1</span></a>.</p>
+<div id="fig-one-finding" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" alt="One question in the middle, joined by lines to five questions around it. The middle question, in purple, the color for the agent, is: can you trust this finding? The five questions are: What did the agent read? What changed since last time? Both are green, the color for shared artifacts. Why did the agent run? This question is orange, the color for events. What is the evidence? This question is white, the color for evidence. Who decides? This question is blue, the color for people.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-one-finding-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/diagrams/one-finding.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;3.1: You can trust a finding when you can check the answers to five questions."><img src="assets/diagrams/one-finding.svg" class="img-fluid figure-img" alt="One question in the middle, joined by lines to five questions around it. The middle question, in purple, the color for the agent, is: can you trust this finding? The five questions are: What did the agent read? What changed since last time? Both are green, the color for shared artifacts. Why did the agent run? This question is orange, the color for events. What is the evidence? This question is white, the color for evidence. Who decides? This question is blue, the color for people."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-one-finding-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.1: You can trust a finding when you can check the answers to five questions.
+</figcaption>
+</figure>
+</div>
+<p><strong>Trustworthy assistance</strong> means that a person can inspect, repeat, challenge, and review the agent’s work. The finding arrives with five answers:</p>
+<pre class="text"><code>Finding     Non-serious adverse event table leaves out events after rescue
+Read        Specification v2, table program v5, adverse event data v3
+Changed     Rescue rule: "exclude" became "include". Program: no change.
+Started by  Approval of the SAP amendment
+Evidence    Expected: include. Observed: program line 42 excludes.
+            Software count: 118 participants now, 131 under the new rule.
+Decision    Open. Assigned to D. Reed.</code></pre>
+<p>The amendment and the record are invented for illustration.</p>
 </section>
 <section id="principle-1-inspectable-artifacts" class="level2" data-number="3.2">
 <h2 data-number="3.2" class="anchored" data-anchor-id="principle-1-inspectable-artifacts"><span class="header-section-number">3.2</span> Principle 1: Inspectable artifacts</h2>
-<p>Trust requires the agent and humans to inspect the same source materials.</p>
-<p>Artifacts should be readable, structured where possible, versioned, citable, and diffable. Examples include:</p>
-<ul>
-<li>SAP sections that are searchable and citable;</li>
-<li>ADaM metadata that expose dataset names, variable names, labels, types, codelists, and analysis flags;</li>
-<li>TLF outputs with stable table identifiers, titles, footnotes, and source references; and</li>
-<li>findings stored as structured records rather than only narrative comments.</li>
-</ul>
-<blockquote class="blockquote">
-<p>If the agent cannot inspect the work, it cannot reliably assist with the work.</p>
-</blockquote>
+<p><strong>What did the agent read?</strong> The record names the specification, the program, and the data, each with a version. You can open the same files and see whether the agent read the rescue rule correctly.</p>
+<p><strong>Habit: plain text first.</strong> Keep rules and specifications in plain text, such as Markdown for prose or YAML for structured rules, and generate any Word or Excel copy from the text. Plain text is easy to search, cite, and compare.</p>
 </section>
 <section id="principle-2-explicit-state" class="level2" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="principle-2-explicit-state"><span class="header-section-number">3.3</span> Principle 2: Explicit state</h2>
-<p>Trust requires knowing what changed, what was checked, what was decided, and what remains unresolved. The workflow should remember through artifacts, not through chat alone.</p>
-<p>State should show:</p>
-<ul>
-<li>which artifact versions are current;</li>
-<li>what changed;</li>
-<li>what was checked;</li>
-<li>which findings were produced;</li>
-<li>what humans decided and why; and</li>
-<li>what remains unresolved.</li>
-</ul>
-<p>Clinical study work changes repeatedly. Without explicit state, every agent run becomes a disconnected review. With explicit state, the workflow can distinguish new, repeated, fixed, acknowledged, and unresolved findings.</p>
-<blockquote class="blockquote">
-<p>Workflow state should be visible, reusable, and reviewable.</p>
-</blockquote>
+<p><strong>What changed since last time?</strong> A team checks the same tables many times before a submission. <strong>State</strong> is the saved record of versions, findings, and decisions from earlier runs. State shows that the rule changed and the program did not. The next run can report the finding as repeated or fixed.</p>
+<p><strong>Habit: a single source of truth.</strong> Keep one current version of each rule, program, and decision in one shared place. A rule copied into a chat does not change when the team changes the rule.</p>
 </section>
 <section id="principle-3-events-and-rules" class="level2" data-number="3.4">
 <h2 data-number="3.4" class="anchored" data-anchor-id="principle-3-events-and-rules"><span class="header-section-number">3.4</span> Principle 3: Events and rules</h2>
-<p>Trust requires agreed triggers. A person’s prompt is a good trigger if the team has agreed when a run is due. An <strong>event</strong> indicates that something changed or that a person asked. A <strong>rule</strong> determines what the workflow should do next.</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Event</th>
-<th>Rule</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>SAP section updated</td>
-<td>Rerun affected SAP-to-TLF checks</td>
-</tr>
-<tr class="even">
-<td>ADaM metadata changed</td>
-<td>Rerun checks that use the changed variables</td>
-</tr>
-<tr class="odd">
-<td>ADaM dataset refreshed</td>
-<td>Rerun affected population and value checks</td>
-</tr>
-<tr class="even">
-<td>TLF output regenerated</td>
-<td>Rerun affected TLF checks</td>
-</tr>
-<tr class="odd">
-<td>Human requests a recheck</td>
-<td>Run the requested review</td>
-</tr>
-<tr class="even">
-<td>Another agent changes a deliverable</td>
-<td>Verify downstream impact</td>
-</tr>
-</tbody>
-</table>
-<p>Without agreed triggers, review coverage depends on one person deciding alone when to ask. Events and rules make the workflow easier to repeat and explain.</p>
-<blockquote class="blockquote">
-<p>Events trigger attention; rules trigger action.</p>
-</blockquote>
+<p><strong>Why did the agent run?</strong> An <strong>event</strong>, here the approved amendment, starts the run. A <strong>workflow rule</strong> says what the run must do. A person’s prompt is a good trigger if the team has agreed when a run is due. Without an agreement, nobody notices a missed run.</p>
+<p><strong>Habit: write down when a run is due.</strong> One line per event is enough: “When an SAP amendment is approved, check every table that uses a changed rule.”</p>
 </section>
 <section id="principle-4-tools-and-evidence" class="level2" data-number="3.5">
 <h2 data-number="3.5" class="anchored" data-anchor-id="principle-4-tools-and-evidence"><span class="header-section-number">3.5</span> Principle 4: Tools and evidence</h2>
-<p>Trust requires findings grounded in the actual study artifacts rather than model memory or guesses. Tools expose real content and perform deterministic operations; the model uses the resulting evidence to interpret the task and prepare findings.</p>
-<p>Example tools include:</p>
-<ul>
-<li><code>parse_sap_requirements()</code>;</li>
-<li><code>inspect_adam_metadata()</code>;</li>
-<li><code>query_adam_population()</code>;</li>
-<li><code>extract_tlf_metadata()</code>; and</li>
-<li><code>compare_expected_actual()</code>.</li>
-</ul>
-<p>A finding should state what was checked, what was expected, what was observed, where the evidence came from, and which human role should review it. A statement without traceable evidence is an unsupported opinion, not a finding.</p>
-<blockquote class="blockquote">
-<p>No finding without evidence.</p>
-</blockquote>
+<p><strong>What is the evidence?</strong> Evidence states what was expected (include), what was observed (exclude), and where to look (line 42). Without evidence, the agent has an opinion, not a finding.</p>
+<p><strong>Habit: deterministic steps first.</strong> A deterministic step gives the same output for the same input. Let software count, compare, and round. Use the agent for work that needs reading, such as finding the affected tables.</p>
 </section>
 <section id="principle-5-human-judgment" class="level2" data-number="3.6">
 <h2 data-number="3.6" class="anchored" data-anchor-id="principle-5-human-judgment"><span class="header-section-number">3.6</span> Principle 5: Human judgment</h2>
-<p>Trust requires clear accountability. AI-first does not mean AI-only.</p>
-<p>An agent may identify discrepancies, assemble evidence, classify likely severity, and recommend follow-up. The accountable human decides whether a finding is valid, whether an artifact should change, and how the decision should be recorded.</p>
-<p>The agent should stop or escalate when language is ambiguous, a required artifact is missing, evidence conflicts, a decision requires domain judgment, or the workflow rule does not cover the case.</p>
-<section id="designing-review-so-the-gate-pays-for-itself" class="level3" data-number="3.6.1">
-<h3 data-number="3.6.1" class="anchored" data-anchor-id="designing-review-so-the-gate-pays-for-itself"><span class="header-section-number">3.6.1</span> Designing review so the gate pays for itself</h3>
-<p>Accountability is a slogan until review is designed as work. Three questions decide whether the human gate functions or merely exists.</p>
-<p><strong>Review cost.</strong> Checking prepared evidence should cost less than redoing the work or absorbing an escaped defect. That is the economic test of the gate: if reviewers routinely re-derive results from scratch, the workflow has failed its evidence-preparation duty. Fix the workflow, not the reviewers. Principle 4 sets up this economy: a finding that states what was checked, what was expected, what was observed, and where the evidence came from is cheap to verify; an unsupported opinion is expensive because the reviewer must rebuild the missing reasoning.</p>
-<p><strong>Sampling.</strong> Not every finding needs the same depth of review. Stratify by risk: deep review for high-severity, novel, or low-confidence findings, and spot checks for the rest. Record which finding class received which depth and why, so the split itself is inspectable. This book gives no universal fraction because the appropriate split depends on a workflow’s observed finding mix, severity definitions, and reviewer capacity; a percentage from another setting would be a false benchmark. Each team sets and justifies its own fractions, then records the plan with the benchmark report (<code>templates/benchmark-report.md</code>) and the monitoring report (<code>templates/monitoring-report.md</code>).</p>
-<p><strong>Calibration.</strong> Review quality decays when reviewers start rubber-stamping. Watch for the signals: an override rate falling toward zero, shrinking variance in review dispositions, or poor agreement when two reviewers check a shared sample. Report the calibration signal even when it looks healthy; silence is not evidence that review still works.</p>
-<blockquote class="blockquote">
-<p>Agents prepare evidence; humans make accountable decisions. Design the review so checking stays cheaper than redoing, sample by risk, and calibrate the reviewers.</p>
-</blockquote>
+<p><strong>Who decides?</strong> The agent proposes. A named person decides whether the finding is valid and what to change, and records the decision and the reason. When a rule is unclear or the evidence conflicts, the agent stops and asks.</p>
+<p><strong>Habit: a separate identity for each agent.</strong> Give each agent its own account, not a colleague’s. The record then shows which steps an agent took and which decisions a person made.</p>
+<section id="design-the-review" class="level3" data-number="3.6.1">
+<h3 data-number="3.6.1" class="anchored" data-anchor-id="design-the-review"><span class="header-section-number">3.6.1</span> Design the review</h3>
+<p><strong>Cost.</strong> Checking a finding should cost less than redoing the work. If reviewers often rebuild a result from scratch, improve the evidence, not the reviewers.</p>
+<p><strong>Sampling.</strong> Review every high-risk, new, or uncertain finding in depth, and spot-check the rest. No percentage fits every team, so record your split and the reason in the <a href="https://github.com/elong0527/ai4csr/blob/main/templates/benchmark-report.md">benchmark report</a>.</p>
+<p><strong>Independence.</strong> A check must be independent of the work under review. Double programming works because the second program is written without looking at the first. To check a result independently, give a second agent the rule and the data, but not the program. Reviewers need the same distance: for a high-risk finding, write down the answer you expect before you read the agent’s answer.</p>
+<p>Agreement between two agents is not proof. In one part of <a href="https://arxiv.org/abs/2506.07962">a study of more than 350 AI models</a>, 71 models answered multiple-choice questions with four options. On average, two models that were both wrong chose the same wrong option about 60% of the time. Chance alone, with three wrong options, would give 33%. The study did not test clinical reporting.</p>
+<p><strong>Calibration.</strong> Reviewers can slip into approving everything. Track how often reviewers overrule the agent, and sometimes give two reviewers the same sample and compare their decisions. An overrule rate near zero can mean a better agent or a less careful review. Record both checks in the <a href="https://github.com/elong0527/ai4csr/blob/main/templates/monitoring-report.md">monitoring report</a>, even when the results look healthy.</p>
 </section>
 </section>
-<section id="putting-the-principles-together" class="level2" data-number="3.7">
-<h2 data-number="3.7" class="anchored" data-anchor-id="putting-the-principles-together"><span class="header-section-number">3.7</span> Putting the principles together</h2>
-<p>The five principles form a connected system. Inspectable artifacts establish a shared basis for the work. Explicit state provides continuity. Events and rules make action predictable. Tools connect findings to evidence. Human judgment sets the boundary of authority and accountability. <a href="15-workflow-sap-change.html" class="quarto-xref"><span>Chapter 9</span></a> applies the principles to one SAP change.</p>
-<p>If any one element is missing, the workflow becomes harder to evaluate and trust. Together, the principles provide the foundation for the example-first, AI-first SDLC defined in <a href="05-ai-first-sdlc.html" class="quarto-xref"><span>Chapter 4</span></a>.</p>
+<section id="from-one-finding-to-a-workflow" class="level2" data-number="3.7">
+<h2 data-number="3.7" class="anchored" data-anchor-id="from-one-finding-to-a-workflow"><span class="header-section-number">3.7</span> From one finding to a workflow</h2>
+<p>One finding that you can check does not prove that the next finding will be right. <a href="05-ai-first-sdlc.html" class="quarto-xref"><span>Chapter 4</span></a> shows how to build, test, and maintain the workflow.</p>
 
 
 </section>
@@ -906,8 +863,40 @@ ul.task-list li input[type="checkbox"] {
   </div>
 </nav>
 </div> <!-- /content -->
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/elong0527/ai4csr/edit/main/03-principle.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/elong0527/ai4csr/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/elong0527/ai4csr/blob/main/03-principle.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/elong0527/ai4csr/edit/main/03-principle.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/elong0527/ai4csr/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/elong0527/ai4csr/blob/main/03-principle.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div></div></footer></body></html>
+</body></html>
