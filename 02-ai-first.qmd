@@ -101,7 +101,7 @@ in the protocol can receive additional glucose-lowering treatment, called
 glycemic rescue. Should an adverse event that happens after rescue be counted?
 
 In the [public record of one completed
-trial](https://clinicaltrials.gov/study/NCT01682759?tab=results#adverse-events),
+trial](https://clinicaltrials.gov/study/NCT01682759?tab=results),
 the rule depends on the table. The serious adverse event table includes data
 after rescue. The non-serious table excludes the same data, as does one primary
 outcome, the percentage of participants with any adverse event.
