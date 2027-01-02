@@ -25,5 +25,5 @@ filter -> CSR Table 14-3.01 rows. Every finding cites this chain.
 Regenerate with: sha256sum sap/* data/* code/* outputs/* (excluding runs/)
 
 - sap/REQ-WIN-01_v1.0.md, sap/REQ-WIN-01_v1.1.md: paraphrased excerpts, see provenance.md
-- data/adsl_extract.csv: eb9652e0b2affca97114c24aa79f1f9e6d679d97dc2459b11b414dc5edab42c6
-- data/adadas_week24_extract.csv: f0c6a0baf7b9f25bdebc15922c8a378db4cd02d3fc411feee399d4d73e07f914
+- data/adsl_extract.csv: 0a408f04c7968a96f2d212cf8409f54c492c2ec722fdc4ec3499d7fe818e4cf9
+- data/adadas_week24_extract.csv: c7412ccb5fe611b02d649e58ba1a49928a38c3e7cbaf2a60ab73253a2e4896b5
