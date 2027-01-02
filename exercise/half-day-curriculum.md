@@ -25,7 +25,7 @@ staffing) stay open; they do not block this draft.
 | Slot | Purpose | Book source |
 |---|---|---|
 | 1. Study design | Turn an unbounded request into a testable workflow. | `11-workflow-study-design.qmd` |
-| 2. Rounding | Translate business rules into checks and evaluate findings. | `12-workflow-rounding.qmd`, `13-workflow-rounding-skill.qmd`, `14-workflow-rounding-lab.qmd` |
+| 2. Rounding | Translate business rules into checks and evaluate findings. | `12-workflow-rounding.qmd`, `rounding/exploratory-review.md`, `rounding/design.md`, `rounding/lab.md` |
 | 3. SAP change review | Trace an accepted requirement change through code and results, including coverage and unresolved decisions. | `15-workflow-sap-change.qmd` |
 
 The warm-up pattern for slot 2 is the existing day-1 exercise
@@ -55,7 +55,7 @@ half-day window.
 - Task contract form: the agent's role, the accountable human, acceptance criteria.
 - Evaluation form: finding, evidence, decision (accept / escalate), approver, date.
 
-Completed examples for each form are supplied from the chapters listed
+Completed examples for each form are supplied from the sources listed
 above. A plain-language scoring guide rewards correct accountable
 decisions over coding speed.
 

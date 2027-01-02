@@ -1,61 +1,93 @@
 ---
 aliases:
   - 06-workflow-rounding.html
+  - 07-workflow-rounding-skill.html
+  - 08-workflow-rounding-lab.html
+  - 13-workflow-rounding-skill.html
+  - 14-workflow-rounding-lab.html
 ---
 
-# Rounding in analysis and reporting {#sec-workflow-rounding-prompt}
+# Rounding: why agents disagree {#sec-workflow-rounding-prompt}
 
 ::: callout-tip
-Treat a rounding review as a scope question before treating it as a coding
-question. Write the business rule and define where it applies before evaluating
-solutions.
+When a rule is not written down, every tool and every agent fills the gap with
+its own answer. Write the rule down, and there is one answer to check.
 :::
 
+## A term goes missing
 
-Imagine a Biometrics team preparing an adverse-event table. The display
-specification requires integer percentages and includes only terms whose
-percentages meet a reporting threshold. Only after the table is produced does a
-reviewer notice that team convention turns 2.5 percent into 3, while R's
-default `round()` function turns it into 2. This halfway case is called a
-decimal tie. The correction is small. The deeper problem is that the
-organization's rounding rules were not explicit enough to check when the code
-changed.
+A team prepares an adverse event table. The table shows whole percentages and
+lists only the terms that show 3 percent or more. Headache occurs in 5 of 200
+participants, which is exactly 2.5 percent.
 
-Common programming languages differ in their default handling of decimal ties:
+By team convention, 2.5 becomes 3, so headache belongs in the table. The
+program uses R, where `round(2.5)` returns 2, so headache is missing. The
+program runs without an error. Only a reviewer who remembers the convention
+notices the gap.
 
-| Language or tool | Default tie behavior | `-2.5` | `2.5` |
+The table is invented to show one problem: nobody wrote the team's rule down.
+
+## Why tools disagree
+
+A value exactly halfway between two candidates, such as 2.5, is called a
+**tie**. Languages break ties in different ways:
+
+| Function | Default for a tie | `2.5` | `-2.5` |
 |---|---|---:|---:|
-| SAS `ROUND()` | half away from zero | -3 | 3 |
-| R `round()` | half to even | -2 | 2 |
-| Python `round()` | half to even | -2 | 2 |
+| [SAS `ROUND`](https://documentation.sas.com/doc/en/lefunctionsref/9.4/p0tj6cmga7p8qln1ejh6ebevm0c9.htm) | Away from zero | 3 | -3 |
+| [R `round()`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Round.html) | To the even digit | 2 | -2 |
+| [Python `round()`](https://docs.python.org/3/library/functions.html#round) | To the even digit | 2 | -2 |
 
-The lesson is not that one language is correct. A language default is an
-implementation choice, not organizational policy.
+The SAS row follows the SAS documentation. We ran the other rows in R 4.6.1 and
+Python 3.14.0.
 
-This chapter explores the problem, writes three related rules down, and sends
-one prompt to an agent to check a real R package against the first rule. The
-exercise can reveal a real finding, but a one-off prompt does not produce a
-workflow. In the AI-first SDLC from @sec-ai-first-sdlc, the problem, rules,
-scope, and evidence gathered here are discovery inputs rather than completed
-Plan or Design artifacts. @sec-workflow-rounding-skill starts from those inputs
-and the limits identified here.
+Rounding is not the only such gap. Is a missing value less than zero? [SAS says
+yes](https://documentation.sas.com/doc/en/lrcon/9.4/p0tmoipp0ci6wkn0z27ev47sv0ov.htm),
+Python says no for `nan`, and R answers `NA`.
 
-## Define the rules before checking the work
+No language is wrong. But a default is not a policy, because your team did not
+choose the default.
 
-A reviewer cannot ask an agent or a team member to verify conventions that
-exist only in habit. The first task is not writing a prompt. It is producing a
-short, versioned set of statements describing what the organization requires.
+## Why agents disagree
 
-### Three business rules
+Suppose two agents get the same request, without the rounding rule. One writes
+SAS and reports 3. The other writes R and reports 2. Both say the work is
+complete, and a reviewer must find out why the results differ.
+@fig-unwritten-rule shows the problem and the fix.
 
-This example uses three separate, illustrative business rules: BR-001, BR-002,
-and BR-003.
-They are not approved industry standards, and they are not the stated rules of any package reviewed
-here.
+![Without a written rule, the answer depends on the tool or agent. With a written rule, there is one answer.](assets/diagrams/unwritten-rule.svg){#fig-unwritten-rule .lightbox fig-alt="One value, 2.5, follows two paths. On the upper path there is no written rule, and the value becomes either 3 or 2. On the lower path there is a written rule, and the value becomes 3."}
 
-The rules answer three different questions: how ties are rounded, when rounding
-occurs, and how display precision is preserved. The exercise below checks only
-tie behavior; rounding stage and display precision remain explicit gaps.
+An experiment shows the same gap. The task was to build a laboratory dataset
+with the ratio of each result to the lower limit of normal. Only one of two
+prompts [stated the rounding rule](https://github.com/elong0527/yamaa/blob/e2ffc81278e8f61f4fb1af42d68232a57915f24b/evaluations/harbor/prompts/adam-adlb-reported-precision/conventions.md):
+report four decimals, round once, and round an exact half away from zero.
+
+- **Without the rule:** 0 of 15 attempts passed.
+- **With the rule:** 15 of 15 attempts passed.
+
+In one saved attempt without the rule, the agent wrote `0.03125`, and the
+expected file has `0.0313`. The agent did not make a calculation error. The
+agent even worked out the formula for the ratio, which neither prompt gave. But
+the prompt never said how many decimals to report, and no agent could guess.
+
+Rounding is only one rule. Across 205 tasks, an average attempt in R [passed 99
+percent](https://ai4csr.org/slides/cmac-2027-01-07/) of the tasks with every
+rule stated, and 17 percent with [no rule
+stated](https://github.com/elong0527/yamaa/blob/e2ffc81278e8f61f4fb1af42d68232a57915f24b/evaluations/harbor/prompts/README.md).
+
+::: {.callout-note title="About these numbers"}
+The author of yamaa, introduced below, ran the experiment on December 29, 2026:
+one agent (OpenCode), one model (`muse-ember-1.1`), and five attempts per
+prompt in each of Python, R, and `opensas`, an open-source SAS interpreter.
+Claude models in Claude Code showed the same pattern on the laboratory task: 0
+of 13 without the rule (Haiku 5.5, Sonnet 5.6, and Opus 5.6) and 15 of 15 with
+the rule (the same models and Fable 5.2). The saved attempt comes from an
+earlier run with the same prompt. The run logs are not public.
+:::
+
+## Write the rules down
+
+Three short rules close the rounding gap:
 
 > **BR-001:** Values intended as exact decimal ties are rounded half away
 > from zero. A displayed value is never a negative zero.
@@ -66,161 +98,75 @@ tie behavior; rounding stage and display precision remain explicit gaps.
 > **BR-003:** Display precision is specified for each reported statistic
 > and preserved, including trailing zeros.
 
-BR-003 covers a problem that is easy to overlook because it is not arithmetic.
-The values `76`, `76.0`, and `76.00` are numerically equal, but they communicate
-different precision in a table. A program can calculate the intended number and
-still produce an output that violates a reporting convention.
+These rules are illustrations, not industry standards, and your team may choose
+differently. Under BR-001, headache stays in the table in every language.
 
-::: {.callout-note title="Beyond this example: A community rounding skill"}
-This book uses all three rules to define the policy, then deliberately limits
-the skill design in @sec-workflow-rounding-skill to BR-001. A broader
-`rounding` skill covering tie method, rounding stage, and display precision is
-being developed through
-[`RConsortium/pharma-skills` issue #208](https://github.com/RConsortium/pharma-skills/issues/208).
-As of 2026-09-06, the issue defines the first benchmark and states that the
-skill does not yet exist. Interested readers can follow the issue as the
-community turns the three-rule policy into a tested skill.
-:::
+## Two ways to use a written rule
 
-### Define which calls are in scope
+**Check existing code against the rule.** A **skill** is a file of instructions
+for an agent. The book's
+[rounding skill](https://github.com/elong0527/ai4csr/tree/main/rounding) checks
+R code against BR-001 and comes with its design and a hands-on lab. The R
+Consortium's
+[rounding skill](https://github.com/RConsortium/pharma-skills/tree/544aa0818208a973e6e22901118c8f97b758c146/rounding)
+covers all three rules. The agent reports evidence, and a person decides.
 
-Naming BR-001 is not enough. The rule must also say where it applies. A request
-to check that source code "properly rounds half away from zero" does not say
-which calls are in scope, and the answer changes completely depending on that
-definition. BR-001 therefore carries this scope:
+**Put the rule in a specification that an engine runs.**
+[yamaa](https://elong0527.github.io/yamaa/) is an open-source language and
+engine for clinical data standardization. yamaa builds datasets, not tables, so
+the example now moves from the table to the data behind a table. An author of
+this book created yamaa, which is one way to apply the idea; teams can use other
+tools.
 
-> For this review, include any function call that can change a numeric value
-> displayed in a report or used to decide which rows the report includes.
-> Formatting functions round as a side effect of display, so `formatC()`,
-> `sprintf()`, and `format()` are candidates. Finding one `round()` call does
-> not establish complete coverage.
+A yamaa specification names the rule. This excerpt rounds `VAL0` to a whole
+number:
 
-That clause is the difference between a review that inspects one function name
-and a review that inspects the calls that actually reach the table. The rest of
-this chapter shows how much difference it makes.
-
-## An exploratory request
-
-The review target is
-[`Merck/metalite.ae` v0.1.4](https://github.com/Merck/metalite.ae/releases/tag/v0.1.4),
-an open source R package that analyzes adverse events from ADaM data and produces
-tables, listings, and figures using the `metalite` data structure. The release
-is pinned to commit
-[`bdb23d472b16bc9dadbc774e64c5ca40321e9c6b`](https://github.com/Merck/metalite.ae/tree/bdb23d472b16bc9dadbc774e64c5ca40321e9c6b).
-
-A reviewer beginning a check against BR-001 might write this:
-
-> In `metalite.ae` v0.1.4 (commit
-> `https://github.com/Merck/metalite.ae/tree/bdb23d472b16bc9dadbc774e64c5ca40321e9c6b`),
-> verify whether the R source uses round half away from zero for analysis and reporting.
-> If not, identify the source and draft a GitHub issue to report the finding.
-
-The request names a target and a rule while leaving the search method open.
-That gives the agent room to inspect the package, follow unexpected paths, and
-surface assumptions, which is useful during an exploratory review. The same
-freedom makes the result difficult to evaluate or repeat: the request does not
-define the minimum files that must be covered, the evidence needed to
-demonstrate a violation, or who classifies the finding. A reusable workflow
-must clarify those evaluation and decision boundaries without prescribing
-every step in the agent's reasoning.
-
-### Try it yourself
-
-Send the following prompt to [arena.ai](https://arena.ai/agent) before reading
-the rest of this chapter. The prompt deliberately leaves the investigation
-open. It fixes the target and rule, then lets the agent choose how to search,
-which clues to follow, and what supporting evidence to gather.
-
-```text
-Review the R source of the metalite.ae package at release v0.1.4 and the exact
-commit linked below.
-
-Verify whether it follows BR-001: values intended as exact decimal ties must
-round half away from zero, and a displayed value must never be a negative zero.
-
-Release: v0.1.4
-Pinned commit:
-https://github.com/Merck/metalite.ae/tree/bdb23d472b16bc9dadbc774e64c5ca40321e9c6b
-
-If evidence diverges from the rule, draft a GitHub issue.
+```yaml
+- name: RND0
+  type: float
+  derivation:
+    round_half_away_from_zero:
+      source: VAL0
+      digits: 0
 ```
 
-::: {.callout-note title="Example output"}
-Arena.ai cannot create a GitHub issue. A person manually copied one response to
-this prompt into [issue
-#249](https://github.com/Merck/metalite.ae/issues/249); neither Arena.ai nor the
-skill designed in the next chapter posted it. Treat the saved response as an
-example to review, not as the answer key or a finding approved by the package
-maintainers.
-:::
+In the [ties
+example](https://elong0527.github.io/yamaa/benchmark/schema-round-half-away-from-zero-ties.html),
+2.5 becomes 3 and -2.5 becomes -3. Half away from zero is the only rounding rule
+built into yamaa 1.0.0, so a team that chooses another rule must add its own
+function.
 
-Agent responses vary between runs, and that variability is part of the lesson.
-Do not treat any particular response as the answer key. Judge the response you
-receive by asking:
+Now ask for a whole number (`int`) without a rounding rule:
 
-- Did it inspect formatting functions as well as `round()`?
-- Did it follow wrappers or other unexpected paths through the code?
-- Did it give locations at the pinned commit rather than general advice?
-- Did it demonstrate behavior at ties of both signs?
-- Did it state what it checked and what it did not?
-- Did it distinguish observed behavior from the assumption that BR-001 applies?
-- Did it keep source evidence, causal explanations, defect classification, and
-  proposed solutions separate?
+```yaml
+- name: AVAL
+  type: int
+  derivation: VS.VSSTRESN
+```
 
-The prompt did not ask the agent to search only for `round()`. It also did not
-prescribe a function catalog or a minimum search procedure. The response saved
-in issue #249 interpreted the request broadly: it examined an explicit
-`round()` call, formatting helpers, decimal-tie examples, negative-zero output,
-and a possible effect on report filtering. That breadth illustrates the value
-of leaving an exploratory investigation open.
+One [pulse
+rate](https://elong0527.github.io/yamaa/benchmark/negative-conversion-fractional.html)
+is 72.5. yamaa does not choose 72 or 73: the run stops with an
+error and writes no dataset. The
+[main idea of yamaa](https://elong0527.github.io/yamaa/articles/principles/)
+applies to every rule:
 
-## What one exploratory prompt cannot provide
+> A yamaa specification has exactly one execution. Where it would have two,
+> yamaa fails instead of choosing.
 
-Reviewing the saved response makes that response easier to judge.
-It does not turn the interaction into a workflow. No workflow brief has been
-accepted, and no task contract specifies a repeatable check.
+The laboratory task above is also a [yamaa
+example](https://elong0527.github.io/yamaa/benchmark/adam-adlb-reported-precision.html).
+One line, `decimals: 4`, states the rule, and 1/32 is rounded once, to `0.0313`,
+as the file is written. All three examples are in
+[yamaa 1.0.0](https://github.com/elong0527/yamaa/tree/e2ffc81278e8f61f4fb1af42d68232a57915f24b/benchmarks).
 
-Leaving the search open can reveal functions, wrappers, and code paths that the
-reviewer did not anticipate. The tradeoff is that the prompt sets no minimum
-check against which another run can be compared. Four workflow capabilities
-are still missing:
+## What is still missing
 
-- **Coverage assurance.** A response can state which files and rules it checked,
-  but the interaction provides no required file list or minimum set of checks
-  against which to test that claim. Silence is not evidence that every file or
-  rule was reviewed.
-- **Repeatability.** Repeatability does not require the agent to reason the same
-  way on every run. It does require a stable minimum procedure and expected results.
-  The exploratory prompt supplies none
-  of those controls, so another run can follow a different path and return
-  different coverage.
-- **Separation of checks from judgment.** The response can mix reproduced
-  observations, causal explanations, provisional triage, and proposed decisions.
-  A workflow must label deterministic evidence separately from agent judgment
-  and human classification.
-- **A named human gate.** The prompt requests a draft but does not name who
-  classifies each finding as a defect, a documented convention, an accepted
-  exception, or not applicable, or who decides whether to post it.
+A written rule is a start. Three gaps remain:
 
-These are workflow requirements, not criticisms of the response's breadth. The
-gaps, together with the problem, rules, and reviewed
-evidence, are inputs to Plan in @sec-workflow-rounding-skill. The next chapter
-organizes them into a workflow brief, then carries them into a task contract in
-Design. That design establishes required checks as a minimum while preserving
-a separate exploratory pass.
-
-## Summary
-
-Rounding looks like a settled question until two tools disagree at a tie. The
-disagreement is not a bug in a language; it is an unwritten policy. Writing
-the three rules down makes the policy explicit. Defining where BR-001 applies
-is what makes the response reviewable. The later source review contrasts one
-direct `round()` match with eight `formatC()` candidates.
-
-An exploratory prompt can surface useful candidates and testable claims, and it
-may reveal paths the reviewer did not anticipate. Reading its output requires
-separating candidate evidence, reproduced observations, causal explanations,
-and proposed decisions. Turning that review into a workflow additionally
-requires assured coverage, repeatable minimum checks and a recorded human decision.
-@sec-workflow-rounding-skill begins the lifecycle by turning those gaps into
-workflow requirements.
+- **One agreed specification.** A dataset needs many rules, and the team needs
+  one place to agree on all of them.
+- **A test with independent answers.** An engine runs a wrong rule as
+  faithfully as a right one. Answers worked out separately show the difference.
+- **A person who decides.** An engine can stop, and an agent can suggest a rule.
+  A person chooses the rule and accepts the result.

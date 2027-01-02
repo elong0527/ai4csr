@@ -59,7 +59,7 @@ reproduced (see Test below). It is not a validated production system, and
 the release and monitoring records in this chapter are proposed designs
 without operating history.
 
-This chapter currently follows the rounding lab in the Applied examples
+This chapter currently follows the study design chapter in the More examples
 part. It moves after the code-review survey chapter once that chapter
 exists, as the example ordering requires.
 

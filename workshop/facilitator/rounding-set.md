@@ -1,7 +1,7 @@
 # Rounding: facilitator example (completed, with scoring notes)
 
-> Facilitator-only. Worked with repository evidence from the rounding
-> chapters. Scoring notes reference the assessment rubric criteria.
+> Facilitator-only. Worked with repository evidence from the notes in
+> `rounding/`. Scoring notes reference the assessment rubric criteria.
 
 ## 1. Workflow brief (completed)
 
