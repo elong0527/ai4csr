@@ -76,13 +76,15 @@ rule stated, and 17 percent with [no rule
 stated](https://github.com/elong0527/yamaa/blob/e2ffc81278e8f61f4fb1af42d68232a57915f24b/evaluations/harbor/prompts/README.md).
 
 ::: {.callout-note title="About these numbers"}
-The author of yamaa, introduced below, ran the experiment on December 29, 2026:
-one agent (OpenCode), one model (`muse-ember-1.1`), and five attempts per
-prompt in each of Python, R, and `opensas`, an open-source SAS interpreter.
-Claude models in Claude Code showed the same pattern on the laboratory task: 0
-of 13 without the rule (Haiku 5.5, Sonnet 5.6, and Opus 5.6) and 15 of 15 with
-the rule (the same models and Fable 5.2). The saved attempt comes from an
-earlier run with the same prompt. The run logs are not public.
+The author of yamaa, introduced below, ran the experiment from December 25 to
+28, 2026: one agent (OpenCode), one model (`muse-ember-1.1`), and five attempts
+per prompt in each of Python, R, and `opensas`, an open-source SAS interpreter.
+On December 29, a corrected grading program graded every saved answer again; no
+grade on the laboratory task changed. Claude models in Claude Code showed the
+same pattern on the laboratory task: 0 of 13 without the rule (Haiku 5.5, Sonnet
+5.6, and Opus 5.6) and 15 of 15 with the rule (the same models and Fable 5.2).
+The saved attempt comes from an earlier run with the same prompt. The run logs
+are not public.
 :::
 
 ## Write the rules down
@@ -103,11 +105,11 @@ differently. Under BR-001, headache stays in the table in every language.
 
 ## Two ways to use a written rule
 
-**Check existing code against the rule.** A **skill** is a file of instructions
-for an agent. The book's
-[rounding skill](https://github.com/elong0527/ai4csr/tree/main/rounding) checks
-R code against BR-001 and comes with its design and a hands-on lab. The R
-Consortium's
+**Check existing code against the rule.** A **skill** is a folder of
+instructions that an agent loads for one kind of task. The book's
+[rounding skill](https://github.com/elong0527/ai4csr/tree/main/rounding) is one
+file, `SKILL.md`, which checks R code against BR-001 and comes with its design
+and a hands-on lab. The R Consortium's
 [rounding skill](https://github.com/RConsortium/pharma-skills/tree/544aa0818208a973e6e22901118c8f97b758c146/rounding)
 covers all three rules. The agent reports evidence, and a person decides.
 

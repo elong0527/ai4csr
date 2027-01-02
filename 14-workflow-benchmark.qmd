@@ -1,0 +1,132 @@
+# A benchmark is a trial {#sec-workflow-benchmark}
+
+::: callout-tip
+You already know how to test whether something works: run a trial. A benchmark
+is a trial of an agent, with a clear objective, the same tasks in every arm,
+answers worked out independently, and an endpoint set before the run, with any
+later change reported.
+:::
+
+## Which records belong in the test?
+
+An engine runs a wrong rule faithfully, so @sec-workflow-specification ends with
+a test against independent answers. Which records belong in the test, and how
+many are enough?
+
+Choose records where two careful programmers could disagree. One [yamaa task
+about ties](https://github.com/elong0527/yamaa/tree/e2ffc81278e8f61f4fb1af42d68232a57915f24b/benchmarks/schema-round-half-away-from-zero-ties)
+tests the rounding rule in @sec-workflow-rounding-prompt with 16 records. Six
+records show the hard cases for whole numbers:
+
+| Input | Expected answer | What the record tests |
+|---:|---:|---|
+| 2.5 | 3 | An exact tie |
+| -2.5 | -3 | A negative tie: away from zero, not up to -2 |
+| 2.4999999999 | 3 | Just short of a tie, but counts as a tie |
+| 2.4999999 | 2 | Slightly further away: no longer a tie |
+| -0.4 | 0 | A result that could print as -0 |
+| missing | missing | A missing value stays missing |
+
+The third record is a decision, not arithmetic. Computers store many decimals
+slightly off, so a value that falls short of a tie by a tiny amount counts as a
+tie. A programmer who has not read the rule would return 2.
+
+The expected answers exist before any agent runs, as in independent double
+programming. For one rule, one record per hard case is enough.
+
+## From one task to a trial
+
+The ties task tests the yamaa engine. Testing an agent takes more tasks, because
+the work has many rules, and several attempts, because an agent can answer
+differently on every run.
+
+The experiment in @sec-workflow-rounding-prompt used 205 other tasks, each
+one small piece of SDTM or ADaM work, such as a study day or an age group.
+@fig-benchmark-trial shows the design.
+
+![A benchmark is designed like a trial: every task runs in every arm, with one endpoint.](assets/diagrams/benchmark-trial.svg){#fig-benchmark-trial .lightbox fig-alt="A study design drawn from left to right under three headings. Under Sample, one tall white box holds 205 tasks. Three arrows lead to three purple boxes under Arms: one agent, three prompts. The boxes are labeled all rules, some rules, and no rules. Three arrows lead from the boxes to one tall gray box under Endpoint, which asks: matches the expected answer?"}
+
+| Part of a trial | In the experiment |
+|------|---------------|
+| Objective | Does an agent pass more tasks when the prompt states more rules? |
+| Population and sample | SDTM and ADaM derivations; 205 curated tasks, not a random sample |
+| Intervention | The [prompt](https://github.com/elong0527/yamaa/blob/e2ffc81278e8f61f4fb1af42d68232a57915f24b/evaluations/harbor/prompts/README.md); the agent and the model stay the same |
+| Arms | Every prompt names the input and output datasets, the record level, and the columns. **All rules** adds every rule for the values. **Some rules** adds labels, codes, rounding, and counting, but not the logic. **No rules** adds nothing. |
+| Replicates | Five attempts per task in each arm |
+| Endpoint | Pass only if every dataset matches the expected answer cell by cell, also after the grader changes the input data, so fixed answers fail |
+| Reference standard | Expected answers, worked out independently of the tested agent |
+
+[Harbor](https://github.com/harbor-framework/harbor), an open-source tool, ran
+every attempt. A program, not an AI model, graded the answers.
+
+The prompts and the expected answers stayed the same, but the grading program
+did not. After the runs, the author of yamaa corrected the program, which [had
+failed some right answers](https://github.com/elong0527/yamaa/pull/5735), and
+graded every saved answer again; two R grades changed, both from fail to pass. A
+trial must report a change to the endpoint after the data are in, and so must a
+benchmark.
+
+::: {.callout-note title="Maturity: design pattern"}
+This chapter covers the Test stage of @sec-ai-first-sdlc. The results below use
+the second grading, for R, one agent, and one model (`muse-ember-1.1`);
+@sec-workflow-rounding-prompt gives the setup. We recomputed the results from
+the run logs, which are not public. The tasks, the prompts, and the [grading
+rules](https://github.com/elong0527/yamaa/blob/e2ffc81278e8f61f4fb1af42d68232a57915f24b/evaluations/harbor/README.md#grading-contract)
+are public.
+:::
+
+## Read the result like a trial result
+
+More rules, more tasks passed:
+
+| Prompt | Passed in an average attempt | Passed in all five attempts (of 205) |
+|------|---------:|-------------:|
+| All rules | 99.2% | 96.1% (197) |
+| Some rules | 37.2% | 26.8% (55) |
+| No rules | 17.2% | 10.7% (22) |
+
+The average hides how reliable one run is. With some rules, 55 tasks always
+passed, 108 never passed, and 42 passed only sometimes. For those 42 tasks, one
+attempt proves little.
+
+The experiment compared prompts and did not ask whether the agent is good enough
+for real work. For that question, the team sets a pass mark before the test. The
+design, the results, and the limits below form the benchmark report, and a
+person accepts, changes, or rejects the agent.
+
+## What a benchmark does not tell you
+
+Three limits remain:
+
+- **Data leakage.** The expected answers are public, so a model may have seen
+  the answers in training, like a model validated on its own training data.
+- **Run-to-run variability.** The agent can pass a task once and fail the next
+  time.
+- **Generalizability.** Real data are larger and less tidy than benchmark
+  inputs.
+
+A passed benchmark is not proof that a real study will be right.
+
+## People finalize the answers
+
+A wrong expected answer fails a correct agent. An agent may draft a task, but
+the task counts only after people who do the work agree with the task, the
+inputs, and the expected answer.
+
+In the [yamaa review](https://elong0527.github.io/yamaa/benchmark/review/),
+anyone can review a task in public. A task is approved when two reviewers agree
+and nobody disagrees; a disagreement sends the task back for rework. On December
+31, 2026, the review page showed all 205 tasks approved. The
+[repository](https://github.com/elong0527/yamaa/blob/e2ffc81278e8f61f4fb1af42d68232a57915f24b/benchmarks/README.md#lifecycle)
+marked only 3 as finalized, the last step, after a coordinator confirms the
+reviewers. The ties task is outside the review and is still a draft.
+
+Review one task yourself, in about five minutes. Open the [status
+table](https://elong0527.github.io/yamaa/benchmark/review/#status) and choose
+`adam-adlb-reported-precision`, the laboratory task from
+@sec-workflow-rounding-prompt. Would you sign off the expected answer?
+
+## One task is not a study
+
+One passed task covers one derivation. In a study, datasets build on each other,
+and one error can reach a table. What would it take to trust a whole study?
