@@ -314,139 +314,73 @@
     "href": "05-ai-first-sdlc.html",
     "title": "4  The AI-first SDLC",
     "section": "",
-    "text": "4.1 Why an AI-first workflow needs a lifecycle\nImagine that a statistical programmer asks an agent to review a table program. The agent finds a rounding problem and explains it clearly. The result is useful, but it leaves several questions unanswered.\nThese questions cannot be answered by improving the prompt alone. They concern the process used to develop and operate the workflow. That process is the AI-first software development lifecycle, abbreviated AI-first SDLC.\nThe word software includes more than application code. An AI-first workflow may contain R functions, agent instructions, business rules, retrieval logic, tool interfaces, test cases, evaluation data, release configuration, and monitoring rules. It also depends on human roles and decisions. The lifecycle develops this complete working system.\nThe six stages in this chapter are adapted from the conventional SDLC and from Anthropic’s AI-Native SDLC Playbook, which connects stages through committed artifacts and human gates. Anthropic’s security perspective on its lifecycle also emphasizes bounded access, deterministic and agentic review, monitoring, and human accountability. The sources use the term AI-native; this book uses AI-first SDLC to keep the focus on developing a bounded AI-first workflow.",
+    "text": "4.1 One good finding is not enough\nWith the principles in Chapter 3, a reviewer can check one finding. One good finding does not prove that the next finding will be right. The next run may use new data, a changed rule, or a newer AI model.\nA team can rely on a workflow when the team knows what the workflow should do, how often the workflow is wrong, and when to stop. Software teams use a software development lifecycle (SDLC): a series of stages that takes an idea into daily use and keeps the result working. The AI-first SDLC does the same for an AI-first workflow: the rules, the agent’s instructions, and the test cases, not only the code.",
     "crumbs": [
       "Introduction",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>The AI-first SDLC</span>"
     ]
   },
   {
-    "objectID": "05-ai-first-sdlc.html#why-an-ai-first-workflow-needs-a-lifecycle",
-    "href": "05-ai-first-sdlc.html#why-an-ai-first-workflow-needs-a-lifecycle",
+    "objectID": "05-ai-first-sdlc.html#a-document-connects-every-two-stages",
+    "href": "05-ai-first-sdlc.html#a-document-connects-every-two-stages",
     "title": "4  The AI-first SDLC",
-    "section": "",
-    "text": "Will the same check run after the next code change?\nWhich rules govern the review? What counts as a successful finding?\nWho decides whether the code must change?\nWhat happens when the agent misses a known problem?",
+    "section": "4.2 A document connects every two stages",
+    "text": "4.2 A document connects every two stages\nIn Figure 4.1, each stage ends with one document, and the last document can start the loop again.\n\n\n\n\n\n\nFigure 4.1: Each stage leaves one document. The next stage starts when a person accepts the document.\n\n\n\nA document can be a file, a report, or an approved ticket. The prototype is working code with a short description. Every document has a version and names the person who accepted the version. The book has a form for each document. The forms and other chapters call the document a canonical artifact and the acceptance a human gate.\nThe six stages are standard in software engineering. The link between the stages is adapted from the committed artifacts in Anthropic’s AI-native SDLC playbook. The six documents are this book’s version for Biometrics.\nEach stage needs two kinds of knowledge. People from Biometrics bring the clinical problem, the rules, and the expected answers. AI engineers bring the tools, the access limits, and the monitoring. In a small team, one person may bring both.\nThe loop inside an agent finishes one task (Appendix A), but the lifecycle builds and changes the workflow that the agent follows.",
     "crumbs": [
       "Introduction",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>The AI-first SDLC</span>"
     ]
   },
   {
-    "objectID": "05-ai-first-sdlc.html#distinguish-the-development-loop-from-the-agent-loop",
-    "href": "05-ai-first-sdlc.html#distinguish-the-development-loop-from-the-agent-loop",
+    "objectID": "05-ai-first-sdlc.html#one-dataset-six-stages",
+    "href": "05-ai-first-sdlc.html#one-dataset-six-stages",
     "title": "4  The AI-first SDLC",
-    "section": "4.2 Distinguish the development loop from the agent loop",
-    "text": "4.2 Distinguish the development loop from the agent loop\nAppendix A describes the execution loop inside an agent interaction: the model selects a step, uses a tool, observes the result, and continues. The AI-first SDLC is a different loop. It governs how the workflow itself changes over days, releases, and repeated use.\n\n\n\n\n\n\n\n\n\nAgent execution loop\nAI-first SDLC\n\n\n\n\nUnit of work\nOne assigned task\nThe workflow as a maintained system\n\n\nTime scale\nOne interaction or run\nMultiple development and operating cycles\n\n\nState\nMessages, plans, and tool results\nVersioned requirements, code, evaluations, releases, and monitoring decisions\n\n\nSuccess\nCompletion of the assigned task\nSustained performance against the workflow’s intended outcome\n\n\nHuman role\nReview exceptions and make the task decision\nApprove intent, design, benchmark, release, and improvement\n\n\n\nAn agent may assist in every SDLC stage, but it should not approve its own requirements, evaluation, release, or proposed policy change.",
+    "section": "4.3 One dataset, six stages",
+    "text": "4.3 One dataset, six stages\nThe first workflow in Chapter 1 was small: standardize one dataset from a completed study. As an illustration, here is how the workflow could go through the loop.\n\n4.3.1 Plan: workflow brief\nIs the problem worth solving? The brief covers one dataset, leaves the pivotal trial out, and says when to stop: if the workflow misses errors that the team should catch, or if checking the evidence takes longer than doing the work. A person accepts the problem, the boundary, and the measures of success.\n\n\n4.3.2 Design: task contract\nWhat exactly should the workflow do? The task contract from Chapter 2 names the source data, the rules for the dataset, and the cases where the agent must stop and ask. The team also agrees on the test cases and the pass mark before anyone sees a result. A person accepts the rules and the list of decisions that stay with people.\n\n\n4.3.3 Build: prototype\nDoes the workflow run from start to end? The team builds the smallest version that reads source data, creates the dataset, and shows the evidence. The prototype comes with a list of known gaps. A person accepts the prototype as ready to test, not to use.\n\n\n4.3.4 Test: benchmark report\nHow often is the workflow wrong, and how does the workflow fail? The completed study already has a final dataset, so the team can compare every value. The agent never sees the final dataset. The team repeats the test, because an agent can give a different answer on another run. The report lists what was right, what was wrong, and what was not tested. A person accepts the workflow for release, sends the work back, or stops.\n\n\n4.3.5 Deploy: release record\nHow does the workflow enter real work? The first release is a pilot on one new study, in advisory mode: the workflow drafts the dataset, and people decide what to use. The release record names the version, the users, the limits, the person who keeps the workflow running, and the way to switch the workflow off. A named person authorizes the release.\n\n\n4.3.6 Maintain: monitoring report\nIs the workflow still good enough? A new data standard or a newer AI model can make an old test result out of date, even when the workflow still runs. The report tracks missed errors, corrections by reviewers, and review time. A person decides to continue, change, restrict, or retire the workflow.",
     "crumbs": [
       "Introduction",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>The AI-first SDLC</span>"
     ]
   },
   {
-    "objectID": "05-ai-first-sdlc.html#artifacts-connect-the-six-stages",
-    "href": "05-ai-first-sdlc.html#artifacts-connect-the-six-stages",
+    "objectID": "05-ai-first-sdlc.html#two-rules-for-the-loop",
+    "href": "05-ai-first-sdlc.html#two-rules-for-the-loop",
     "title": "4  The AI-first SDLC",
-    "section": "4.3 Artifacts connect the six stages",
-    "text": "4.3 Artifacts connect the six stages\nThe lifecycle uses six stages:\n\nPlan — Frame the workflow\nDesign — Specify the workflow\nBuild — Prototype the workflow\nTest — Benchmark and evaluate\nDeploy — Operationalize the workflow\nMaintain — Monitor and improve\n\n\n\n\n\n\n\n\nflowchart TB\n  P[\"Plan&lt;br/&gt;Workflow brief\"] --&gt; D[\"Design&lt;br/&gt;Task contract\"]\n  D --&gt; B[\"Build&lt;br/&gt;Prototype\"]\n  B --&gt; T[\"Test&lt;br/&gt;Benchmark report\"]\n  T --&gt; O[\"Deploy&lt;br/&gt;Release record\"]\n  O --&gt; M[\"Maintain&lt;br/&gt;Monitoring report\"]\n  M --&gt;|new need or accepted improvement| P\n\n\n\n\nFigure 4.1: The AI-first SDLC is a loop connected by six accepted artifacts.\n\n\n\n\n\nEach stage ends with a canonical artifact:\n\n\n\n\n\n\n\n\n\nStage\nPrimary question\nCanonical artifact\nHuman gate\n\n\n\n\nPlan\nIs there a valuable, bounded workflow to develop?\nWorkflow brief\nAccept the problem, boundary, and success measures\n\n\nDesign\nWhat exactly should the workflow do?\nTask contract\nAccept the specification and decision rights\n\n\nBuild\nCan the specified path work end to end?\nPrototype\nAccept the implementation for formal evaluation\n\n\nTest\nDoes it meet the benchmark, and how does it fail?\nBenchmark report\nAccept, revise, or reject the candidate\n\n\nDeploy\nHow will the accepted candidate enter real work?\nRelease record\nAuthorize the release or advisory pilot\n\n\nMaintain\nIs the released workflow still useful and reliable?\nMonitoring report\nContinue, change, restrict, or retire the workflow\n\n\n\nA committed artifact is durable, versioned, reviewable, and accepted into the team’s system of record. It does not have to be a long document or a Git commit. Depending on the environment, it may be a Markdown file, YAML specification, R package, test report, approved ticket, release entry, or dashboard snapshot.\nThe artifact becomes the shared interface between Biometrics and engineering. It records the decision in terms both groups can inspect, and its acceptance provides the event that begins the next stage.",
+    "section": "4.4 Two rules for the loop",
+    "text": "4.4 Two rules for the loop\nGo back when the evidence says so. A failed test sends the work back to Build, or to Design when a rule is missing. A warning sign in the monitoring report sends the work back to Plan.\nAn agent does not approve its own work. An agent can help in every stage, such as by drafting the brief or running the tests, but a person accepts each document. Anthropic’s security team draws a similar line: the agent that finds the cause of a production problem cannot deploy the fix.",
     "crumbs": [
       "Introduction",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>The AI-first SDLC</span>"
     ]
   },
   {
-    "objectID": "05-ai-first-sdlc.html#plan-frame-the-workflow",
-    "href": "05-ai-first-sdlc.html#plan-frame-the-workflow",
+    "objectID": "05-ai-first-sdlc.html#where-the-data-may-go",
+    "href": "05-ai-first-sdlc.html#where-the-data-may-go",
     "title": "4  The AI-first SDLC",
-    "section": "4.4 Plan — Frame the workflow",
-    "text": "4.4 Plan — Frame the workflow\nThe Plan stage asks whether a problem is worth solving and whether it can be bounded as an AI-first workflow. A broad ambition such as “use AI for study design” is not yet a workable unit. A bounded candidate identifies a repeatable beginning, a reviewable end, and a decision that remains with a named human role.\nThe Biometrics workflow owner contributes the clinical problem, current process, expected value, known failure costs, source artifacts, non-goals, and success measures. The AI engineer contributes an early feasibility assessment: which artifacts can be accessed, which steps can be deterministic, where model reasoning may help, and which constraints could make the proposed boundary unworkable.\n\n4.4.1 Canonical artifact: Workflow brief\nThe workflow brief records:\n\nthe problem and the people affected;\nthe current process and the event that starts the work;\nthe minimum valuable workflow and explicit non-goals;\nexpected inputs, output, and accountable decision owner;\ncandidate success measures and baseline performance;\nmaterial assumptions, risks, and dependencies; and\nthe reason AI is useful within the proposed boundary.\n\nPlanning ends when the workflow owner accepts the brief as a valuable and testable development target. That accepted brief initiates Design. If the problem cannot be bounded or measured, the correct decision is to revise or stop rather than proceed to implementation.",
+    "section": "4.5 Where the data may go",
+    "text": "4.5 Where the data may go\nDecide where study data may go before an agent reads real data, and record the decision in the task contract and the release record. There are three options:\n\nInside. The agent and the model run on systems that your company controls, such as a private cloud. Start here when files hold patient-level records.\nOutside. A vendor hosts the agent or the model, so file contents leave the company, even when the agent runs on a company computer. Send only synthetic or de-identified data, under an agreement that your security team has reviewed.\nMixed. Planning and review happen outside, and work on study data happens inside. The release record lists what crosses the boundary in each direction.\n\nA study dataset with coded participant numbers is not automatically de-identified. Dates, sites, and clinical details can still identify a patient.\nTwo rules apply when data may leave the company. First, patient-level data leave only after a named person has confirmed the de-identification and recorded what was removed. Second, some material never leaves: passwords and other credentials, and anything that a company procedure or an agreement excludes. A new vendor or a new data flow sends the workflow back to Plan.\nYour privacy, legal, and security teams decide what counts as de-identified and which option applies. The options are not legal advice.",
     "crumbs": [
       "Introduction",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>The AI-first SDLC</span>"
     ]
   },
   {
-    "objectID": "05-ai-first-sdlc.html#design-specify-the-workflow",
-    "href": "05-ai-first-sdlc.html#design-specify-the-workflow",
+    "objectID": "05-ai-first-sdlc.html#how-to-start",
+    "href": "05-ai-first-sdlc.html#how-to-start",
     "title": "4  The AI-first SDLC",
-    "section": "4.5 Design — Specify the workflow",
-    "text": "4.5 Design — Specify the workflow\nThe Design stage converts intent into an executable specification. It defines what happens from the triggering event through the recorded human decision, including the parts performed by deterministic software, the agent, and people.\nThe Biometrics workflow owner defines the business rules, required evidence, acceptable outputs, examples, exceptions, escalation paths, and decision rights. The AI engineer defines artifact retrieval, tool interfaces, state, permissions, model context, failure handling, and observability. Both roles agree on the cases that will later demonstrate success or failure.\n\n4.5.1 Canonical artifact: Task contract\nThe task contract introduced in Chapter 2 becomes the central Design artifact. It records:\n\nobjective, inputs, scope, output, boundaries, and escalation conditions;\ntrigger events and stopping conditions;\ndeterministic rules and model-assisted tasks;\ntool access and prohibited actions;\nevidence, coverage, and uncertainty requirements;\nhuman review and approval points;\ndurable state and decision records; and\nbenchmark cases and acceptance thresholds.\n\nDesign ends when the responsible roles can read the contract and agree on what will be built, how it will be evaluated, and which decisions the agent cannot make. The accepted task contract initiates Build.",
+    "section": "4.6 How to start",
+    "text": "4.6 How to start\nAnthropic’s article on where and how to start gives software teams three steps, adapted here to Biometrics:\n\nAgree on one measure of speed and one of quality. The quality measure shows whether more speed harms the result. For the first dataset, the two reasons to stop give both measures: review time and missed errors.\nFind where work waits longest. Faster drafting does not help when the drafts then wait for review.\nRun a pilot with one team, next to the current process. Compare the agent’s results with the team’s decisions. Add a second team when speed improves and quality holds.",
     "crumbs": [
       "Introduction",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>The AI-first SDLC</span>"
     ]
   },
   {
-    "objectID": "05-ai-first-sdlc.html#build-prototype-the-workflow",
-    "href": "05-ai-first-sdlc.html#build-prototype-the-workflow",
+    "objectID": "05-ai-first-sdlc.html#what-the-examples-show",
+    "href": "05-ai-first-sdlc.html#what-the-examples-show",
     "title": "4  The AI-first SDLC",
-    "section": "4.6 Build — Prototype the workflow",
-    "text": "4.6 Build — Prototype the workflow\nThe Build stage creates the smallest end-to-end implementation that can test the design. The objective is not to reproduce the full operating environment. It is to make the important assumptions executable and observable.\nThe Biometrics workflow owner supplies representative examples, expected behavior, business-rule interpretations, and rapid feedback. The AI engineer implements the instructions, R code or other deterministic functions, tool connections, structured outputs, logging, and test fixtures. Where practical, the first prototype uses synthetic or public data.\n\n4.6.1 Canonical artifact: Prototype\nThe prototype is a versioned package of working materials, which may include:\n\nexecutable R code and deterministic checks;\nmodel instructions and task-specific context;\ntool definitions and access boundaries;\nsynthetic inputs, seeded violations, and expected outputs;\nstructured finding and decision formats;\nautomated tests and a reproducible run command; and\nknown gaps between the prototype and the intended workflow.\n\nBuild ends when the prototype completes the specified path, exposes its tool activity and evidence, and is reproducible enough for independent evaluation. The accepted prototype initiates Test. A successful demonstration is not yet a release decision.",
-    "crumbs": [
-      "Introduction",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>The AI-first SDLC</span>"
-    ]
-  },
-  {
-    "objectID": "05-ai-first-sdlc.html#test-benchmark-and-evaluate",
-    "href": "05-ai-first-sdlc.html#test-benchmark-and-evaluate",
-    "title": "4  The AI-first SDLC",
-    "section": "4.7 Test — Benchmark and evaluate",
-    "text": "4.7 Test — Benchmark and evaluate\nThe Test stage asks whether the prototype meets the success criteria defined before results were observed. It also asks how the workflow fails, not only whether it succeeds on an ordinary case.\nThe Biometrics workflow owner confirms that the evaluation cases represent the intended work and judges the usefulness of findings, false positives, missed issues, and escalations. The AI engineer runs controlled evaluations, preserves the component versions and settings, measures repeatability and coverage, and investigates technical failure modes.\n\n4.7.1 Canonical artifact: Benchmark report\nThe benchmark report records:\n\nthe benchmark dataset, cases, and independently stated expected results;\nthe workflow, model, instruction, tool, and dependency versions;\npredefined metrics and acceptance thresholds;\nresults for ordinary, boundary, negative, and missing-context cases;\nfalse positives, missed findings, unsupported claims, and escalation quality;\ncoverage, reproducibility, latency, and cost when relevant; and\nlimitations, residual uncertainty, and recommended disposition.\n\nTesting ends with a human decision: return to Plan, Design, or Build; reject the candidate; or accept it for a controlled release. An agent may prepare the evidence and diagnose failures, but it does not approve its own benchmark.",
-    "crumbs": [
-      "Introduction",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>The AI-first SDLC</span>"
-    ]
-  },
-  {
-    "objectID": "05-ai-first-sdlc.html#deploy-operationalize-the-workflow",
-    "href": "05-ai-first-sdlc.html#deploy-operationalize-the-workflow",
-    "title": "4  The AI-first SDLC",
-    "section": "4.8 Deploy — Operationalize the workflow",
-    "text": "4.8 Deploy — Operationalize the workflow\nThe Deploy stage connects an accepted candidate to real work. Deployment does not require immediate autonomous execution. An advisory pilot, in which the agent produces findings and a person decides every action, is often the first operating mode.\nThe Biometrics workflow owner confirms the operating roles, handoffs, communication, exception handling, and intended scope. The AI engineer packages the accepted components, configures the trigger and environment, applies the approved access boundary, connects logging and monitoring, and prepares a way to suspend or reverse the release.\n\n4.8.1 Canonical artifact: Release record\nThe release record identifies:\n\nthe approved workflow and component versions;\nthe target environment, users, inputs, and operating scope;\nthe trigger, schedule, and expected outputs;\naccess permissions and human approval gates;\ninstallation, configuration, and verification results;\nmonitoring measures and control bands;\nsupport ownership, escalation contacts, and recovery procedure;\nthe person authorizing the release and the release decision; and\nthe deployment context and the data boundary: which artifacts may leave the company boundary, under which agreement, and what never leaves.\n\n\n\n4.8.2 Where the data may go\nClinical artifacts can carry patient-level data, so the first deployment question is not which model to use but where data is allowed to travel. Three options cover most Biometrics settings:\n\nOn-premises or virtual-private-cloud execution: data stays inside the company boundary. This is the default when artifacts contain patient-level records.\nSoftware-as-a-service agents: artifact content leaves the building. Use this option only for de-identified or synthetic inputs, under an agreement the security team has reviewed.\nMixed routing: planning and review happen outside while execution on data happens inside. The release record states exactly which artifacts cross the boundary in each direction.\n\nTwo rules hold regardless of option. First, de-identification happens before an artifact leaves the building, not after it arrives; the workflow owner confirms what was removed and the evidence is recorded. Second, some material never leaves: patient-level datasets, credentials, and anything the governing SOP or agreement excludes. When the deployment context changes – a new vendor, a new data flow, a moved boundary – the release returns to Plan rather than silently continuing.\nDeploy ends when the authorized release is available to its intended users and monitoring is active. That release event initiates Maintain.",
-    "crumbs": [
-      "Introduction",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>The AI-first SDLC</span>"
-    ]
-  },
-  {
-    "objectID": "05-ai-first-sdlc.html#maintain-monitor-and-improve",
-    "href": "05-ai-first-sdlc.html#maintain-monitor-and-improve",
-    "title": "4  The AI-first SDLC",
-    "section": "4.9 Maintain — Monitor and improve",
-    "text": "4.9 Maintain — Monitor and improve\nThe Maintain stage determines whether the released workflow continues to perform as intended. Changes in artifacts, business rules, data, tools, models, or user behavior can invalidate earlier evidence even when the software still runs.\nThe Biometrics workflow owner reviews usefulness, overrides, missed issues, unresolved exceptions, and changes in the underlying work. The AI engineer monitors availability, errors, latency, cost, version drift, and technical signals. Both roles investigate material changes and decide whether the workflow should continue, be restricted, or enter a new development cycle.\n\n4.9.1 Canonical artifact: Monitoring report\nThe monitoring report records:\n\nrun volume, completion, and failure trends;\nquality measures compared with benchmark expectations;\nfalse positives, missed findings, overrides, and escalations;\ncoverage gaps and changes in inputs or dependencies;\nincidents, root causes, corrective actions, and unresolved risks;\nuser feedback and proposed rule, instruction, test, or workflow changes; and\nthe accountable decision to continue, change, restrict, or retire the workflow.\n\nAn agent may collect signals, identify patterns, and propose improvements. A human accepts any change to business rules, decision rights, benchmarks, or operating scope. An accepted improvement or a breached control band creates a new workflow brief and returns the lifecycle to Plan.",
-    "crumbs": [
-      "Introduction",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>The AI-first SDLC</span>"
-    ]
-  },
-  {
-    "objectID": "05-ai-first-sdlc.html#how-the-examples-use-the-lifecycle",
-    "href": "05-ai-first-sdlc.html#how-the-examples-use-the-lifecycle",
-    "title": "4  The AI-first SDLC",
-    "section": "4.10 How the examples use the lifecycle",
-    "text": "4.10 How the examples use the lifecycle\nChapter 5 runs no stage: the chapter shows why a workflow needs written rules. Each chapter under “More examples” begins with a clinical problem and then follows the same six stages. The canonical artifacts make examples comparable even when their technical implementations differ.\nThe artifact’s level of completion depends on the example’s declared maturity:\n\n\n\n\n\n\n\nMaturity\nExpected artifact evidence\n\n\n\n\nDesign pattern\nWorkflow brief and task contract are concrete; later artifacts describe the proposed implementation and known gaps\n\n\nReproducible prototype\nCode, data, tests, expected results, and benchmark report can be rerun\n\n\nComparative survey\nA shared task contract and benchmark compare time-stamped product behavior\n\n\nReference implementation\nRelease and monitoring evidence come from a maintained implementation\n\n\n\nAn example may revisit an earlier stage when evidence changes the design. A failed benchmark can return to Build, an inaccessible artifact can return to Design, and a monitoring signal can return to Plan. The headings provide a shared reasoning structure, not a claim that development proceeds in a straight line.",
-    "crumbs": [
-      "Introduction",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>The AI-first SDLC</span>"
-    ]
-  },
-  {
-    "objectID": "05-ai-first-sdlc.html#reusable-forms-and-workshop-materials",
-    "href": "05-ai-first-sdlc.html#reusable-forms-and-workshop-materials",
-    "title": "4  The AI-first SDLC",
-    "section": "4.11 Reusable forms and workshop materials",
-    "text": "4.11 Reusable forms and workshop materials\nThe repository distributes editable forms for all six artifacts under templates/: the workflow brief, task contract, prototype manifest, benchmark report, release record, and monitoring report. Participant worksheets and completed facilitator examples for the study-design, rounding, and SAP scenarios live under workshop/, scored with the shared assessment rubric. Use the forms rather than copying their contents into chapters.",
-    "crumbs": [
-      "Introduction",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>The AI-first SDLC</span>"
-    ]
-  },
-  {
-    "objectID": "05-ai-first-sdlc.html#summary",
-    "href": "05-ai-first-sdlc.html#summary",
-    "title": "4  The AI-first SDLC",
-    "section": "4.12 Summary",
-    "text": "4.12 Summary\nThe AI-first SDLC organizes development around six questions and six committed artifacts: the Plan stage produces the workflow brief, Design the task contract, Build the prototype, Test the benchmark report, Deploy the release record, and Maintain the monitoring report.\nThe artifacts allow Biometrics workflow owners and AI engineers to define the same work, inspect the same evidence, and concentrate human judgment at explicit gates. Their sequence creates continuity; the monitoring report closes the loop by providing evidence for the next workflow brief.",
+    "section": "4.7 What the examples show",
+    "text": "4.7 What the examples show\nA maturity label says how much evidence an example has:\n\n\n\n\n\n\n\nLabel\nWhat exists\n\n\n\n\nDesign pattern\nA workflow brief and a task contract\n\n\nReproducible prototype\nCode, data, and a benchmark that others can rerun\n\n\nComparative survey\nSeveral products compared on one contract and one benchmark, with dates\n\n\nReference implementation\nA maintained release with monitoring\n\n\n\nThe next part, “One workflow, start to finish,” returns to the first workflow and opens one step before Plan. Chapter 5 shows what happens when a rule is not written down.",
     "crumbs": [
       "Introduction",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>The AI-first SDLC</span>"

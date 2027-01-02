@@ -51,6 +51,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-891fa05aee36b8fd589cff3aed116240.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -78,9 +81,6 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
-<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
-<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 <meta property="og:title" content="4&nbsp; The AI-first SDLC – AI-First Workflows for Clinical Study Reporting and Submission">
@@ -262,37 +262,21 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#why-an-ai-first-workflow-needs-a-lifecycle" id="toc-why-an-ai-first-workflow-needs-a-lifecycle" class="nav-link active" data-scroll-target="#why-an-ai-first-workflow-needs-a-lifecycle"><span class="header-section-number">4.1</span> Why an AI-first workflow needs a lifecycle</a></li>
-  <li><a href="#distinguish-the-development-loop-from-the-agent-loop" id="toc-distinguish-the-development-loop-from-the-agent-loop" class="nav-link" data-scroll-target="#distinguish-the-development-loop-from-the-agent-loop"><span class="header-section-number">4.2</span> Distinguish the development loop from the agent loop</a></li>
-  <li><a href="#artifacts-connect-the-six-stages" id="toc-artifacts-connect-the-six-stages" class="nav-link" data-scroll-target="#artifacts-connect-the-six-stages"><span class="header-section-number">4.3</span> Artifacts connect the six stages</a></li>
-  <li><a href="#plan-frame-the-workflow" id="toc-plan-frame-the-workflow" class="nav-link" data-scroll-target="#plan-frame-the-workflow"><span class="header-section-number">4.4</span> Plan — Frame the workflow</a>
+  <li><a href="#one-good-finding-is-not-enough" id="toc-one-good-finding-is-not-enough" class="nav-link active" data-scroll-target="#one-good-finding-is-not-enough"><span class="header-section-number">4.1</span> One good finding is not enough</a></li>
+  <li><a href="#a-document-connects-every-two-stages" id="toc-a-document-connects-every-two-stages" class="nav-link" data-scroll-target="#a-document-connects-every-two-stages"><span class="header-section-number">4.2</span> A document connects every two stages</a></li>
+  <li><a href="#one-dataset-six-stages" id="toc-one-dataset-six-stages" class="nav-link" data-scroll-target="#one-dataset-six-stages"><span class="header-section-number">4.3</span> One dataset, six stages</a>
   <ul class="collapse">
-  <li><a href="#canonical-artifact-workflow-brief" id="toc-canonical-artifact-workflow-brief" class="nav-link" data-scroll-target="#canonical-artifact-workflow-brief"><span class="header-section-number">4.4.1</span> Canonical artifact: Workflow brief</a></li>
+  <li><a href="#plan-workflow-brief" id="toc-plan-workflow-brief" class="nav-link" data-scroll-target="#plan-workflow-brief"><span class="header-section-number">4.3.1</span> Plan: workflow brief</a></li>
+  <li><a href="#design-task-contract" id="toc-design-task-contract" class="nav-link" data-scroll-target="#design-task-contract"><span class="header-section-number">4.3.2</span> Design: task contract</a></li>
+  <li><a href="#build-prototype" id="toc-build-prototype" class="nav-link" data-scroll-target="#build-prototype"><span class="header-section-number">4.3.3</span> Build: prototype</a></li>
+  <li><a href="#test-benchmark-report" id="toc-test-benchmark-report" class="nav-link" data-scroll-target="#test-benchmark-report"><span class="header-section-number">4.3.4</span> Test: benchmark report</a></li>
+  <li><a href="#deploy-release-record" id="toc-deploy-release-record" class="nav-link" data-scroll-target="#deploy-release-record"><span class="header-section-number">4.3.5</span> Deploy: release record</a></li>
+  <li><a href="#maintain-monitoring-report" id="toc-maintain-monitoring-report" class="nav-link" data-scroll-target="#maintain-monitoring-report"><span class="header-section-number">4.3.6</span> Maintain: monitoring report</a></li>
   </ul></li>
-  <li><a href="#design-specify-the-workflow" id="toc-design-specify-the-workflow" class="nav-link" data-scroll-target="#design-specify-the-workflow"><span class="header-section-number">4.5</span> Design — Specify the workflow</a>
-  <ul class="collapse">
-  <li><a href="#canonical-artifact-task-contract" id="toc-canonical-artifact-task-contract" class="nav-link" data-scroll-target="#canonical-artifact-task-contract"><span class="header-section-number">4.5.1</span> Canonical artifact: Task contract</a></li>
-  </ul></li>
-  <li><a href="#build-prototype-the-workflow" id="toc-build-prototype-the-workflow" class="nav-link" data-scroll-target="#build-prototype-the-workflow"><span class="header-section-number">4.6</span> Build — Prototype the workflow</a>
-  <ul class="collapse">
-  <li><a href="#canonical-artifact-prototype" id="toc-canonical-artifact-prototype" class="nav-link" data-scroll-target="#canonical-artifact-prototype"><span class="header-section-number">4.6.1</span> Canonical artifact: Prototype</a></li>
-  </ul></li>
-  <li><a href="#test-benchmark-and-evaluate" id="toc-test-benchmark-and-evaluate" class="nav-link" data-scroll-target="#test-benchmark-and-evaluate"><span class="header-section-number">4.7</span> Test — Benchmark and evaluate</a>
-  <ul class="collapse">
-  <li><a href="#canonical-artifact-benchmark-report" id="toc-canonical-artifact-benchmark-report" class="nav-link" data-scroll-target="#canonical-artifact-benchmark-report"><span class="header-section-number">4.7.1</span> Canonical artifact: Benchmark report</a></li>
-  </ul></li>
-  <li><a href="#deploy-operationalize-the-workflow" id="toc-deploy-operationalize-the-workflow" class="nav-link" data-scroll-target="#deploy-operationalize-the-workflow"><span class="header-section-number">4.8</span> Deploy — Operationalize the workflow</a>
-  <ul class="collapse">
-  <li><a href="#canonical-artifact-release-record" id="toc-canonical-artifact-release-record" class="nav-link" data-scroll-target="#canonical-artifact-release-record"><span class="header-section-number">4.8.1</span> Canonical artifact: Release record</a></li>
-  <li><a href="#where-the-data-may-go" id="toc-where-the-data-may-go" class="nav-link" data-scroll-target="#where-the-data-may-go"><span class="header-section-number">4.8.2</span> Where the data may go</a></li>
-  </ul></li>
-  <li><a href="#maintain-monitor-and-improve" id="toc-maintain-monitor-and-improve" class="nav-link" data-scroll-target="#maintain-monitor-and-improve"><span class="header-section-number">4.9</span> Maintain — Monitor and improve</a>
-  <ul class="collapse">
-  <li><a href="#canonical-artifact-monitoring-report" id="toc-canonical-artifact-monitoring-report" class="nav-link" data-scroll-target="#canonical-artifact-monitoring-report"><span class="header-section-number">4.9.1</span> Canonical artifact: Monitoring report</a></li>
-  </ul></li>
-  <li><a href="#how-the-examples-use-the-lifecycle" id="toc-how-the-examples-use-the-lifecycle" class="nav-link" data-scroll-target="#how-the-examples-use-the-lifecycle"><span class="header-section-number">4.10</span> How the examples use the lifecycle</a></li>
-  <li><a href="#reusable-forms-and-workshop-materials" id="toc-reusable-forms-and-workshop-materials" class="nav-link" data-scroll-target="#reusable-forms-and-workshop-materials"><span class="header-section-number">4.11</span> Reusable forms and workshop materials</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">4.12</span> Summary</a></li>
+  <li><a href="#two-rules-for-the-loop" id="toc-two-rules-for-the-loop" class="nav-link" data-scroll-target="#two-rules-for-the-loop"><span class="header-section-number">4.4</span> Two rules for the loop</a></li>
+  <li><a href="#where-the-data-may-go" id="toc-where-the-data-may-go" class="nav-link" data-scroll-target="#where-the-data-may-go"><span class="header-section-number">4.5</span> Where the data may go</a></li>
+  <li><a href="#how-to-start" id="toc-how-to-start" class="nav-link" data-scroll-target="#how-to-start"><span class="header-section-number">4.6</span> How to start</a></li>
+  <li><a href="#what-the-examples-show" id="toc-what-the-examples-show" class="nav-link" data-scroll-target="#what-the-examples-show"><span class="header-section-number">4.7</span> What the examples show</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/elong0527/ai4csr/edit/main/05-ai-first-sdlc.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/elong0527/ai4csr/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/elong0527/ai4csr/blob/main/05-ai-first-sdlc.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -328,332 +312,120 @@ Tip
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The AI-first SDLC turns a promising agent interaction into a workflow that can be specified, tested, released, observed, and improved. Each stage produces a versioned artifact that people and agents can inspect.</p>
+<p>One good result becomes a workflow that a team can rely on when each of six stages leaves one document that a person accepts. The next stage starts from the accepted document.</p>
 </div>
 </div>
-<section id="why-an-ai-first-workflow-needs-a-lifecycle" class="level2" data-number="4.1">
-<h2 data-number="4.1" class="anchored" data-anchor-id="why-an-ai-first-workflow-needs-a-lifecycle"><span class="header-section-number">4.1</span> Why an AI-first workflow needs a lifecycle</h2>
-<p>Imagine that a statistical programmer asks an agent to review a table program. The agent finds a rounding problem and explains it clearly. The result is useful, but it leaves several questions unanswered.</p>
-<ul>
-<li>Will the same check run after the next code change?</li>
-<li>Which rules govern the review? What counts as a successful finding?</li>
-<li>Who decides whether the code must change?</li>
-<li>What happens when the agent misses a known problem?</li>
-</ul>
-<p>These questions cannot be answered by improving the prompt alone. They concern the process used to develop and operate the workflow. That process is the <strong>AI-first software development lifecycle</strong>, abbreviated <strong>AI-first SDLC</strong>.</p>
-<p>The word <em>software</em> includes more than application code. An AI-first workflow may contain R functions, agent instructions, business rules, retrieval logic, tool interfaces, test cases, evaluation data, release configuration, and monitoring rules. It also depends on human roles and decisions. The lifecycle develops this complete working system.</p>
-<p>The six stages in this chapter are adapted from the conventional SDLC and from <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/introduction">Anthropic’s AI-Native SDLC Playbook</a>, which connects stages through committed artifacts and human gates. Anthropic’s <a href="https://claude.com/blog/how-anthropic-secures-its-ai-native-software-development-lifecycle">security perspective on its lifecycle</a> also emphasizes bounded access, deterministic and agentic review, monitoring, and human accountability. The sources use the term <em>AI-native</em>; this book uses <strong>AI-first SDLC</strong> to keep the focus on developing a bounded AI-first workflow.</p>
+<section id="one-good-finding-is-not-enough" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="one-good-finding-is-not-enough"><span class="header-section-number">4.1</span> One good finding is not enough</h2>
+<p>With the principles in <a href="03-principle.html" class="quarto-xref"><span>Chapter 3</span></a>, a reviewer can check one finding. One good finding does not prove that the next finding will be right. The next run may use new data, a changed rule, or a newer AI model.</p>
+<p>A team can rely on a workflow when the team knows what the workflow should do, how often the workflow is wrong, and when to stop. Software teams use a <strong>software development lifecycle (SDLC)</strong>: a series of stages that takes an idea into daily use and keeps the result working. The <strong>AI-first SDLC</strong> does the same for an AI-first workflow: the rules, the agent’s instructions, and the test cases, not only the code.</p>
 </section>
-<section id="distinguish-the-development-loop-from-the-agent-loop" class="level2" data-number="4.2">
-<h2 data-number="4.2" class="anchored" data-anchor-id="distinguish-the-development-loop-from-the-agent-loop"><span class="header-section-number">4.2</span> Distinguish the development loop from the agent loop</h2>
-<p><a href="51-intro-agent.html" class="quarto-xref"><span>Appendix A</span></a> describes the execution loop inside an agent interaction: the model selects a step, uses a tool, observes the result, and continues. The AI-first SDLC is a different loop. It governs how the workflow itself changes over days, releases, and repeated use.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th></th>
-<th>Agent execution loop</th>
-<th>AI-first SDLC</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Unit of work</strong></td>
-<td>One assigned task</td>
-<td>The workflow as a maintained system</td>
-</tr>
-<tr class="even">
-<td><strong>Time scale</strong></td>
-<td>One interaction or run</td>
-<td>Multiple development and operating cycles</td>
-</tr>
-<tr class="odd">
-<td><strong>State</strong></td>
-<td>Messages, plans, and tool results</td>
-<td>Versioned requirements, code, evaluations, releases, and monitoring decisions</td>
-</tr>
-<tr class="even">
-<td><strong>Success</strong></td>
-<td>Completion of the assigned task</td>
-<td>Sustained performance against the workflow’s intended outcome</td>
-</tr>
-<tr class="odd">
-<td><strong>Human role</strong></td>
-<td>Review exceptions and make the task decision</td>
-<td>Approve intent, design, benchmark, release, and improvement</td>
-</tr>
-</tbody>
-</table>
-<p>An agent may assist in every SDLC stage, but it should not approve its own requirements, evaluation, release, or proposed policy change.</p>
-</section>
-<section id="artifacts-connect-the-six-stages" class="level2" data-number="4.3">
-<h2 data-number="4.3" class="anchored" data-anchor-id="artifacts-connect-the-six-stages"><span class="header-section-number">4.3</span> Artifacts connect the six stages</h2>
-<p>The lifecycle uses six stages:</p>
-<ol type="1">
-<li><strong>Plan — Frame the workflow</strong></li>
-<li><strong>Design — Specify the workflow</strong></li>
-<li><strong>Build — Prototype the workflow</strong></li>
-<li><strong>Test — Benchmark and evaluate</strong></li>
-<li><strong>Deploy — Operationalize the workflow</strong></li>
-<li><strong>Maintain — Monitor and improve</strong></li>
-</ol>
-<div class="cell" data-layout-align="default">
-<div class="cell-output-display">
-<div id="fig-ai-first-sdlc" class="quarto-float quarto-figure quarto-figure-center anchored">
+<section id="a-document-connects-every-two-stages" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="a-document-connects-every-two-stages"><span class="header-section-number">4.2</span> A document connects every two stages</h2>
+<p>In <a href="#fig-ai-first-sdlc" class="quarto-xref">Figure&nbsp;<span>4.1</span></a>, each stage ends with one document, and the last document can start the loop again.</p>
+<div id="fig-ai-first-sdlc" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" alt="A closed loop of six stages, with one document between every two stages. Clockwise from the top left: Plan leaves the workflow brief, which leads to Design. Design leaves the task contract, which leads to Build. Build leaves the prototype, which leads to Test. Test leaves the benchmark report, which leads to Deploy. Deploy leaves the release record, which leads to Maintain. Maintain leaves the monitoring report, which leads back to Plan. The documents are green, the color for shared artifacts. The arrow from each document to the next stage is blue, the color for people. A key in the middle explains the blue arrow: a person accepts.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-ai-first-sdlc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div>
-
-<pre class="mermaid mermaid-js" data-label="fig-ai-first-sdlc">flowchart TB
-  P["Plan&lt;br/&gt;Workflow brief"] --&gt; D["Design&lt;br/&gt;Task contract"]
-  D --&gt; B["Build&lt;br/&gt;Prototype"]
-  B --&gt; T["Test&lt;br/&gt;Benchmark report"]
-  T --&gt; O["Deploy&lt;br/&gt;Release record"]
-  O --&gt; M["Maintain&lt;br/&gt;Monitoring report"]
-  M --&gt;|new need or accepted improvement| P
-</pre>
-</div>
+<a href="assets/diagrams/sdlc-loop.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;4.1: Each stage leaves one document. The next stage starts when a person accepts the document."><img src="assets/diagrams/sdlc-loop.svg" class="img-fluid figure-img" alt="A closed loop of six stages, with one document between every two stages. Clockwise from the top left: Plan leaves the workflow brief, which leads to Design. Design leaves the task contract, which leads to Build. Build leaves the prototype, which leads to Test. Test leaves the benchmark report, which leads to Deploy. Deploy leaves the release record, which leads to Maintain. Maintain leaves the monitoring report, which leads back to Plan. The documents are green, the color for shared artifacts. The arrow from each document to the next stage is blue, the color for people. A key in the middle explains the blue arrow: a person accepts."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ai-first-sdlc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.1: The AI-first SDLC is a loop connected by six accepted artifacts.
+Figure&nbsp;4.1: Each stage leaves one document. The next stage starts when a person accepts the document.
 </figcaption>
 </figure>
 </div>
-</div>
-</div>
-<p>Each stage ends with a canonical artifact:</p>
+<p>A document can be a file, a report, or an approved ticket. The prototype is working code with a short description. Every document has a version and names the person who accepted the version. The book has <a href="https://github.com/elong0527/ai4csr/tree/main/templates">a form for each document</a>. The forms and other chapters call the document a <em>canonical artifact</em> and the acceptance a <em>human gate</em>.</p>
+<p>The six stages are standard in software engineering. The link between the stages is adapted from the <em>committed artifacts</em> in Anthropic’s <a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook">AI-native SDLC playbook</a>. The six documents are this book’s version for Biometrics.</p>
+<p>Each stage needs two kinds of knowledge. People from Biometrics bring the clinical problem, the rules, and the expected answers. AI engineers bring the tools, the access limits, and the monitoring. In a small team, one person may bring both.</p>
+<p>The loop inside an agent finishes one task (<a href="51-intro-agent.html" class="quarto-xref"><span>Appendix A</span></a>), but the lifecycle builds and changes the workflow that the agent follows.</p>
+</section>
+<section id="one-dataset-six-stages" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="one-dataset-six-stages"><span class="header-section-number">4.3</span> One dataset, six stages</h2>
+<p>The first workflow in <a href="02-ai-first.html" class="quarto-xref"><span>Chapter 1</span></a> was small: standardize one dataset from a completed study. As an illustration, here is how the workflow could go through the loop.</p>
+<section id="plan-workflow-brief" class="level3" data-number="4.3.1">
+<h3 data-number="4.3.1" class="anchored" data-anchor-id="plan-workflow-brief"><span class="header-section-number">4.3.1</span> Plan: workflow brief</h3>
+<p><strong>Is the problem worth solving?</strong> The brief covers one dataset, leaves the pivotal trial out, and says when to stop: if the workflow misses errors that the team should catch, or if checking the evidence takes longer than doing the work. A person accepts the problem, the boundary, and the measures of success.</p>
+</section>
+<section id="design-task-contract" class="level3" data-number="4.3.2">
+<h3 data-number="4.3.2" class="anchored" data-anchor-id="design-task-contract"><span class="header-section-number">4.3.2</span> Design: task contract</h3>
+<p><strong>What exactly should the workflow do?</strong> The task contract from <a href="04-ai-agent.html" class="quarto-xref"><span>Chapter 2</span></a> names the source data, the rules for the dataset, and the cases where the agent must stop and ask. The team also agrees on the test cases and the pass mark before anyone sees a result. A person accepts the rules and the list of decisions that stay with people.</p>
+</section>
+<section id="build-prototype" class="level3" data-number="4.3.3">
+<h3 data-number="4.3.3" class="anchored" data-anchor-id="build-prototype"><span class="header-section-number">4.3.3</span> Build: prototype</h3>
+<p><strong>Does the workflow run from start to end?</strong> The team builds the smallest version that reads source data, creates the dataset, and shows the evidence. The prototype comes with a list of known gaps. A person accepts the prototype as ready to test, not to use.</p>
+</section>
+<section id="test-benchmark-report" class="level3" data-number="4.3.4">
+<h3 data-number="4.3.4" class="anchored" data-anchor-id="test-benchmark-report"><span class="header-section-number">4.3.4</span> Test: benchmark report</h3>
+<p><strong>How often is the workflow wrong, and how does the workflow fail?</strong> The completed study already has a final dataset, so the team can compare every value. The agent never sees the final dataset. The team repeats the test, because an agent can give a different answer on another run. The report lists what was right, what was wrong, and what was not tested. A person accepts the workflow for release, sends the work back, or stops.</p>
+</section>
+<section id="deploy-release-record" class="level3" data-number="4.3.5">
+<h3 data-number="4.3.5" class="anchored" data-anchor-id="deploy-release-record"><span class="header-section-number">4.3.5</span> Deploy: release record</h3>
+<p><strong>How does the workflow enter real work?</strong> The first release is a pilot on one new study, in advisory mode: the workflow drafts the dataset, and people decide what to use. The release record names the version, the users, the limits, the person who keeps the workflow running, and the way to switch the workflow off. A named person authorizes the release.</p>
+</section>
+<section id="maintain-monitoring-report" class="level3" data-number="4.3.6">
+<h3 data-number="4.3.6" class="anchored" data-anchor-id="maintain-monitoring-report"><span class="header-section-number">4.3.6</span> Maintain: monitoring report</h3>
+<p><strong>Is the workflow still good enough?</strong> A new data standard or a newer AI model can make an old test result out of date, even when the workflow still runs. The report tracks missed errors, corrections by reviewers, and review time. A person decides to continue, change, restrict, or retire the workflow.</p>
+</section>
+</section>
+<section id="two-rules-for-the-loop" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="two-rules-for-the-loop"><span class="header-section-number">4.4</span> Two rules for the loop</h2>
+<p><strong>Go back when the evidence says so.</strong> A failed test sends the work back to Build, or to Design when a rule is missing. A warning sign in the monitoring report sends the work back to Plan.</p>
+<p><strong>An agent does not approve its own work.</strong> An agent can help in every stage, such as by drafting the brief or running the tests, but a person accepts each document. Anthropic’s security team <a href="https://claude.com/resources/articles/how-anthropic-secures-its-ai-native-software-development-lifecycle">draws a similar line</a>: the agent that finds the cause of a production problem cannot deploy the fix.</p>
+</section>
+<section id="where-the-data-may-go" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="where-the-data-may-go"><span class="header-section-number">4.5</span> Where the data may go</h2>
+<p>Decide where study data may go before an agent reads real data, and record the decision in the task contract and the release record. There are three options:</p>
+<ul>
+<li><strong>Inside.</strong> The agent and the model run on systems that your company controls, such as a private cloud. Start here when files hold patient-level records.</li>
+<li><strong>Outside.</strong> A vendor hosts the agent or the model, so file contents leave the company, even when the agent runs on a company computer. Send only synthetic or de-identified data, under an agreement that your security team has reviewed.</li>
+<li><strong>Mixed.</strong> Planning and review happen outside, and work on study data happens inside. The release record lists what crosses the boundary in each direction.</li>
+</ul>
+<p>A study dataset with coded participant numbers is not automatically de-identified. Dates, sites, and clinical details can still identify a patient.</p>
+<p>Two rules apply when data may leave the company. First, patient-level data leave only after a named person has confirmed the de-identification and recorded what was removed. Second, some material never leaves: passwords and other credentials, and anything that a company procedure or an agreement excludes. A new vendor or a new data flow sends the workflow back to Plan.</p>
+<p>Your privacy, legal, and security teams decide what counts as de-identified and which option applies. The options are not legal advice.</p>
+</section>
+<section id="how-to-start" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="how-to-start"><span class="header-section-number">4.6</span> How to start</h2>
+<p>Anthropic’s article on <a href="https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start">where and how to start</a> gives software teams three steps, adapted here to Biometrics:</p>
+<ol type="1">
+<li><strong>Agree on one measure of speed and one of quality.</strong> The quality measure shows whether more speed harms the result. For the first dataset, the two reasons to stop give both measures: review time and missed errors.</li>
+<li><strong>Find where work waits longest.</strong> Faster drafting does not help when the drafts then wait for review.</li>
+<li><strong>Run a pilot with one team, next to the current process.</strong> Compare the agent’s results with the team’s decisions. Add a second team when speed improves and quality holds.</li>
+</ol>
+</section>
+<section id="what-the-examples-show" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="what-the-examples-show"><span class="header-section-number">4.7</span> What the examples show</h2>
+<p>A <strong>maturity label</strong> says how much evidence an example has:</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
+<col style="width: 30%">
+<col style="width: 70%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Stage</th>
-<th>Primary question</th>
-<th>Canonical artifact</th>
-<th>Human gate</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Plan</strong></td>
-<td>Is there a valuable, bounded workflow to develop?</td>
-<td>Workflow brief</td>
-<td>Accept the problem, boundary, and success measures</td>
-</tr>
-<tr class="even">
-<td><strong>Design</strong></td>
-<td>What exactly should the workflow do?</td>
-<td>Task contract</td>
-<td>Accept the specification and decision rights</td>
-</tr>
-<tr class="odd">
-<td><strong>Build</strong></td>
-<td>Can the specified path work end to end?</td>
-<td>Prototype</td>
-<td>Accept the implementation for formal evaluation</td>
-</tr>
-<tr class="even">
-<td><strong>Test</strong></td>
-<td>Does it meet the benchmark, and how does it fail?</td>
-<td>Benchmark report</td>
-<td>Accept, revise, or reject the candidate</td>
-</tr>
-<tr class="odd">
-<td><strong>Deploy</strong></td>
-<td>How will the accepted candidate enter real work?</td>
-<td>Release record</td>
-<td>Authorize the release or advisory pilot</td>
-</tr>
-<tr class="even">
-<td><strong>Maintain</strong></td>
-<td>Is the released workflow still useful and reliable?</td>
-<td>Monitoring report</td>
-<td>Continue, change, restrict, or retire the workflow</td>
-</tr>
-</tbody>
-</table>
-<p>A <strong>committed artifact</strong> is durable, versioned, reviewable, and accepted into the team’s system of record. It does not have to be a long document or a Git commit. Depending on the environment, it may be a Markdown file, YAML specification, R package, test report, approved ticket, release entry, or dashboard snapshot.</p>
-<p>The artifact becomes the shared interface between Biometrics and engineering. It records the decision in terms both groups can inspect, and its acceptance provides the event that begins the next stage.</p>
-</section>
-<section id="plan-frame-the-workflow" class="level2" data-number="4.4">
-<h2 data-number="4.4" class="anchored" data-anchor-id="plan-frame-the-workflow"><span class="header-section-number">4.4</span> Plan — Frame the workflow</h2>
-<p>The Plan stage asks whether a problem is worth solving and whether it can be bounded as an AI-first workflow. A broad ambition such as “use AI for study design” is not yet a workable unit. A bounded candidate identifies a repeatable beginning, a reviewable end, and a decision that remains with a named human role.</p>
-<p>The Biometrics workflow owner contributes the clinical problem, current process, expected value, known failure costs, source artifacts, non-goals, and success measures. The AI engineer contributes an early feasibility assessment: which artifacts can be accessed, which steps can be deterministic, where model reasoning may help, and which constraints could make the proposed boundary unworkable.</p>
-<section id="canonical-artifact-workflow-brief" class="level3" data-number="4.4.1">
-<h3 data-number="4.4.1" class="anchored" data-anchor-id="canonical-artifact-workflow-brief"><span class="header-section-number">4.4.1</span> Canonical artifact: Workflow brief</h3>
-<p>The workflow brief records:</p>
-<ul>
-<li>the problem and the people affected;</li>
-<li>the current process and the event that starts the work;</li>
-<li>the minimum valuable workflow and explicit non-goals;</li>
-<li>expected inputs, output, and accountable decision owner;</li>
-<li>candidate success measures and baseline performance;</li>
-<li>material assumptions, risks, and dependencies; and</li>
-<li>the reason AI is useful within the proposed boundary.</li>
-</ul>
-<p>Planning ends when the workflow owner accepts the brief as a valuable and testable development target. That accepted brief initiates Design. If the problem cannot be bounded or measured, the correct decision is to revise or stop rather than proceed to implementation.</p>
-</section>
-</section>
-<section id="design-specify-the-workflow" class="level2" data-number="4.5">
-<h2 data-number="4.5" class="anchored" data-anchor-id="design-specify-the-workflow"><span class="header-section-number">4.5</span> Design — Specify the workflow</h2>
-<p>The Design stage converts intent into an executable specification. It defines what happens from the triggering event through the recorded human decision, including the parts performed by deterministic software, the agent, and people.</p>
-<p>The Biometrics workflow owner defines the business rules, required evidence, acceptable outputs, examples, exceptions, escalation paths, and decision rights. The AI engineer defines artifact retrieval, tool interfaces, state, permissions, model context, failure handling, and observability. Both roles agree on the cases that will later demonstrate success or failure.</p>
-<section id="canonical-artifact-task-contract" class="level3" data-number="4.5.1">
-<h3 data-number="4.5.1" class="anchored" data-anchor-id="canonical-artifact-task-contract"><span class="header-section-number">4.5.1</span> Canonical artifact: Task contract</h3>
-<p>The task contract introduced in <a href="04-ai-agent.html" class="quarto-xref"><span>Chapter 2</span></a> becomes the central Design artifact. It records:</p>
-<ul>
-<li>objective, inputs, scope, output, boundaries, and escalation conditions;</li>
-<li>trigger events and stopping conditions;</li>
-<li>deterministic rules and model-assisted tasks;</li>
-<li>tool access and prohibited actions;</li>
-<li>evidence, coverage, and uncertainty requirements;</li>
-<li>human review and approval points;</li>
-<li>durable state and decision records; and</li>
-<li>benchmark cases and acceptance thresholds.</li>
-</ul>
-<p>Design ends when the responsible roles can read the contract and agree on what will be built, how it will be evaluated, and which decisions the agent cannot make. The accepted task contract initiates Build.</p>
-</section>
-</section>
-<section id="build-prototype-the-workflow" class="level2" data-number="4.6">
-<h2 data-number="4.6" class="anchored" data-anchor-id="build-prototype-the-workflow"><span class="header-section-number">4.6</span> Build — Prototype the workflow</h2>
-<p>The Build stage creates the smallest end-to-end implementation that can test the design. The objective is not to reproduce the full operating environment. It is to make the important assumptions executable and observable.</p>
-<p>The Biometrics workflow owner supplies representative examples, expected behavior, business-rule interpretations, and rapid feedback. The AI engineer implements the instructions, R code or other deterministic functions, tool connections, structured outputs, logging, and test fixtures. Where practical, the first prototype uses synthetic or public data.</p>
-<section id="canonical-artifact-prototype" class="level3" data-number="4.6.1">
-<h3 data-number="4.6.1" class="anchored" data-anchor-id="canonical-artifact-prototype"><span class="header-section-number">4.6.1</span> Canonical artifact: Prototype</h3>
-<p>The prototype is a versioned package of working materials, which may include:</p>
-<ul>
-<li>executable R code and deterministic checks;</li>
-<li>model instructions and task-specific context;</li>
-<li>tool definitions and access boundaries;</li>
-<li>synthetic inputs, seeded violations, and expected outputs;</li>
-<li>structured finding and decision formats;</li>
-<li>automated tests and a reproducible run command; and</li>
-<li>known gaps between the prototype and the intended workflow.</li>
-</ul>
-<p>Build ends when the prototype completes the specified path, exposes its tool activity and evidence, and is reproducible enough for independent evaluation. The accepted prototype initiates Test. A successful demonstration is not yet a release decision.</p>
-</section>
-</section>
-<section id="test-benchmark-and-evaluate" class="level2" data-number="4.7">
-<h2 data-number="4.7" class="anchored" data-anchor-id="test-benchmark-and-evaluate"><span class="header-section-number">4.7</span> Test — Benchmark and evaluate</h2>
-<p>The Test stage asks whether the prototype meets the success criteria defined before results were observed. It also asks how the workflow fails, not only whether it succeeds on an ordinary case.</p>
-<p>The Biometrics workflow owner confirms that the evaluation cases represent the intended work and judges the usefulness of findings, false positives, missed issues, and escalations. The AI engineer runs controlled evaluations, preserves the component versions and settings, measures repeatability and coverage, and investigates technical failure modes.</p>
-<section id="canonical-artifact-benchmark-report" class="level3" data-number="4.7.1">
-<h3 data-number="4.7.1" class="anchored" data-anchor-id="canonical-artifact-benchmark-report"><span class="header-section-number">4.7.1</span> Canonical artifact: Benchmark report</h3>
-<p>The benchmark report records:</p>
-<ul>
-<li>the benchmark dataset, cases, and independently stated expected results;</li>
-<li>the workflow, model, instruction, tool, and dependency versions;</li>
-<li>predefined metrics and acceptance thresholds;</li>
-<li>results for ordinary, boundary, negative, and missing-context cases;</li>
-<li>false positives, missed findings, unsupported claims, and escalation quality;</li>
-<li>coverage, reproducibility, latency, and cost when relevant; and</li>
-<li>limitations, residual uncertainty, and recommended disposition.</li>
-</ul>
-<p>Testing ends with a human decision: return to Plan, Design, or Build; reject the candidate; or accept it for a controlled release. An agent may prepare the evidence and diagnose failures, but it does not approve its own benchmark.</p>
-</section>
-</section>
-<section id="deploy-operationalize-the-workflow" class="level2" data-number="4.8">
-<h2 data-number="4.8" class="anchored" data-anchor-id="deploy-operationalize-the-workflow"><span class="header-section-number">4.8</span> Deploy — Operationalize the workflow</h2>
-<p>The Deploy stage connects an accepted candidate to real work. Deployment does not require immediate autonomous execution. An advisory pilot, in which the agent produces findings and a person decides every action, is often the first operating mode.</p>
-<p>The Biometrics workflow owner confirms the operating roles, handoffs, communication, exception handling, and intended scope. The AI engineer packages the accepted components, configures the trigger and environment, applies the approved access boundary, connects logging and monitoring, and prepares a way to suspend or reverse the release.</p>
-<section id="canonical-artifact-release-record" class="level3" data-number="4.8.1">
-<h3 data-number="4.8.1" class="anchored" data-anchor-id="canonical-artifact-release-record"><span class="header-section-number">4.8.1</span> Canonical artifact: Release record</h3>
-<p>The release record identifies:</p>
-<ul>
-<li>the approved workflow and component versions;</li>
-<li>the target environment, users, inputs, and operating scope;</li>
-<li>the trigger, schedule, and expected outputs;</li>
-<li>access permissions and human approval gates;</li>
-<li>installation, configuration, and verification results;</li>
-<li>monitoring measures and control bands;</li>
-<li>support ownership, escalation contacts, and recovery procedure;</li>
-<li>the person authorizing the release and the release decision; and</li>
-<li>the deployment context and the data boundary: which artifacts may leave the company boundary, under which agreement, and what never leaves.</li>
-</ul>
-</section>
-<section id="where-the-data-may-go" class="level3" data-number="4.8.2">
-<h3 data-number="4.8.2" class="anchored" data-anchor-id="where-the-data-may-go"><span class="header-section-number">4.8.2</span> Where the data may go</h3>
-<p>Clinical artifacts can carry patient-level data, so the first deployment question is not which model to use but where data is allowed to travel. Three options cover most Biometrics settings:</p>
-<ul>
-<li>On-premises or virtual-private-cloud execution: data stays inside the company boundary. This is the default when artifacts contain patient-level records.</li>
-<li>Software-as-a-service agents: artifact content leaves the building. Use this option only for de-identified or synthetic inputs, under an agreement the security team has reviewed.</li>
-<li>Mixed routing: planning and review happen outside while execution on data happens inside. The release record states exactly which artifacts cross the boundary in each direction.</li>
-</ul>
-<p>Two rules hold regardless of option. First, de-identification happens before an artifact leaves the building, not after it arrives; the workflow owner confirms what was removed and the evidence is recorded. Second, some material never leaves: patient-level datasets, credentials, and anything the governing SOP or agreement excludes. When the deployment context changes – a new vendor, a new data flow, a moved boundary – the release returns to Plan rather than silently continuing.</p>
-<p>Deploy ends when the authorized release is available to its intended users and monitoring is active. That release event initiates Maintain.</p>
-</section>
-</section>
-<section id="maintain-monitor-and-improve" class="level2" data-number="4.9">
-<h2 data-number="4.9" class="anchored" data-anchor-id="maintain-monitor-and-improve"><span class="header-section-number">4.9</span> Maintain — Monitor and improve</h2>
-<p>The Maintain stage determines whether the released workflow continues to perform as intended. Changes in artifacts, business rules, data, tools, models, or user behavior can invalidate earlier evidence even when the software still runs.</p>
-<p>The Biometrics workflow owner reviews usefulness, overrides, missed issues, unresolved exceptions, and changes in the underlying work. The AI engineer monitors availability, errors, latency, cost, version drift, and technical signals. Both roles investigate material changes and decide whether the workflow should continue, be restricted, or enter a new development cycle.</p>
-<section id="canonical-artifact-monitoring-report" class="level3" data-number="4.9.1">
-<h3 data-number="4.9.1" class="anchored" data-anchor-id="canonical-artifact-monitoring-report"><span class="header-section-number">4.9.1</span> Canonical artifact: Monitoring report</h3>
-<p>The monitoring report records:</p>
-<ul>
-<li>run volume, completion, and failure trends;</li>
-<li>quality measures compared with benchmark expectations;</li>
-<li>false positives, missed findings, overrides, and escalations;</li>
-<li>coverage gaps and changes in inputs or dependencies;</li>
-<li>incidents, root causes, corrective actions, and unresolved risks;</li>
-<li>user feedback and proposed rule, instruction, test, or workflow changes; and</li>
-<li>the accountable decision to continue, change, restrict, or retire the workflow.</li>
-</ul>
-<p>An agent may collect signals, identify patterns, and propose improvements. A human accepts any change to business rules, decision rights, benchmarks, or operating scope. An accepted improvement or a breached control band creates a new workflow brief and returns the lifecycle to Plan.</p>
-</section>
-</section>
-<section id="how-the-examples-use-the-lifecycle" class="level2" data-number="4.10">
-<h2 data-number="4.10" class="anchored" data-anchor-id="how-the-examples-use-the-lifecycle"><span class="header-section-number">4.10</span> How the examples use the lifecycle</h2>
-<p><a href="12-workflow-rounding.html" class="quarto-xref"><span>Chapter 5</span></a> runs no stage: the chapter shows why a workflow needs written rules. Each chapter under “More examples” begins with a clinical problem and then follows the same six stages. The canonical artifacts make examples comparable even when their technical implementations differ.</p>
-<p>The artifact’s level of completion depends on the example’s declared maturity:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Maturity</th>
-<th>Expected artifact evidence</th>
+<th>Label</th>
+<th>What exists</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>Design pattern</strong></td>
-<td>Workflow brief and task contract are concrete; later artifacts describe the proposed implementation and known gaps</td>
+<td>A workflow brief and a task contract</td>
 </tr>
 <tr class="even">
 <td><strong>Reproducible prototype</strong></td>
-<td>Code, data, tests, expected results, and benchmark report can be rerun</td>
+<td>Code, data, and a benchmark that others can rerun</td>
 </tr>
 <tr class="odd">
 <td><strong>Comparative survey</strong></td>
-<td>A shared task contract and benchmark compare time-stamped product behavior</td>
+<td>Several products compared on one contract and one benchmark, with dates</td>
 </tr>
 <tr class="even">
 <td><strong>Reference implementation</strong></td>
-<td>Release and monitoring evidence come from a maintained implementation</td>
+<td>A maintained release with monitoring</td>
 </tr>
 </tbody>
 </table>
-<p>An example may revisit an earlier stage when evidence changes the design. A failed benchmark can return to Build, an inaccessible artifact can return to Design, and a monitoring signal can return to Plan. The headings provide a shared reasoning structure, not a claim that development proceeds in a straight line.</p>
-</section>
-<section id="reusable-forms-and-workshop-materials" class="level2" data-number="4.11">
-<h2 data-number="4.11" class="anchored" data-anchor-id="reusable-forms-and-workshop-materials"><span class="header-section-number">4.11</span> Reusable forms and workshop materials</h2>
-<p>The repository distributes editable forms for all six artifacts under <a href="https://github.com/elong0527/ai4csr/tree/main/templates"><code>templates/</code></a>: the workflow brief, task contract, prototype manifest, benchmark report, release record, and monitoring report. Participant worksheets and completed facilitator examples for the study-design, rounding, and SAP scenarios live under <a href="https://github.com/elong0527/ai4csr/tree/main/workshop"><code>workshop/</code></a>, scored with the shared assessment rubric. Use the forms rather than copying their contents into chapters.</p>
-</section>
-<section id="summary" class="level2" data-number="4.12">
-<h2 data-number="4.12" class="anchored" data-anchor-id="summary"><span class="header-section-number">4.12</span> Summary</h2>
-<p>The AI-first SDLC organizes development around six questions and six committed artifacts: the Plan stage produces the workflow brief, Design the task contract, Build the prototype, Test the benchmark report, Deploy the release record, and Maintain the monitoring report.</p>
-<p>The artifacts allow Biometrics workflow owners and AI engineers to define the same work, inspect the same evidence, and concentrate human judgment at explicit gates. Their sequence creates continuity; the monitoring report closes the loop by providing evidence for the next workflow brief.</p>
+<p>The next part, “One workflow, start to finish,” returns to the first workflow and opens one step before Plan. <a href="12-workflow-rounding.html" class="quarto-xref"><span>Chapter 5</span></a> shows what happens when a rule is not written down.</p>
 
 
 </section>
@@ -1148,8 +920,40 @@ Figure&nbsp;4.1: The AI-first SDLC is a loop connected by six accepted artifacts
   </div>
 </nav>
 </div> <!-- /content -->
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/elong0527/ai4csr/edit/main/05-ai-first-sdlc.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/elong0527/ai4csr/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/elong0527/ai4csr/blob/main/05-ai-first-sdlc.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/elong0527/ai4csr/edit/main/05-ai-first-sdlc.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/elong0527/ai4csr/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/elong0527/ai4csr/blob/main/05-ai-first-sdlc.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div></div></footer></body></html>
+</body></html>
