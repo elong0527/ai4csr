@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="730" height="288" viewBox="-24 -24 730 288">
+<rect x="-24" y="-24" width="730" height="288" fill="#ffffff"/>
+<rect x="0" y="48" width="116" height="72" rx="18" ry="18" fill="#e7f5ff" stroke="#1971c2" stroke-width="2" opacity="1"/>
+<rect x="0" y="160" width="116" height="72" rx="18" ry="18" fill="#f3f0ff" stroke="#6741d9" stroke-width="2" opacity="1"/>
+<path d="M 123 84 L 189 84" fill="none" stroke="#454b53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="189" y1="84" x2="177.784" y2="92.3786" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<line x1="189" y1="84" x2="177.784" y2="75.6214" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<line x1="123" y1="84" x2="134.216" y2="75.6214" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<line x1="123" y1="84" x2="134.216" y2="92.3786" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<path d="M 123 196 L 189 196" fill="none" stroke="#454b53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="189" y1="196" x2="177.784" y2="204.379" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<line x1="189" y1="196" x2="177.784" y2="187.621" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<line x1="123" y1="196" x2="134.216" y2="187.621" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<line x1="123" y1="196" x2="134.216" y2="204.379" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<rect x="196" y="40" width="160" height="200" rx="32" ry="32" fill="#ebfbee" stroke="#2b8a3e" stroke-width="3" opacity="1"/>
+<path d="M 363 140 L 407 140" fill="none" stroke="#454b53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="407" y1="140" x2="395.784" y2="148.379" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<line x1="407" y1="140" x2="395.784" y2="131.621" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<rect x="414" y="104" width="106" height="72" rx="18" ry="18" fill="#f1f3f5" stroke="#495057" stroke-width="2" opacity="1"/>
+<path d="M 527 140 L 569 140" fill="none" stroke="#454b53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="569" y1="140" x2="557.784" y2="148.379" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<line x1="569" y1="140" x2="557.784" y2="131.621" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<rect x="576" y="104" width="106" height="72" rx="18" ry="18" fill="#ffffff" stroke="#343a40" stroke-width="2" opacity="1"/>
+<text x="86" y="17.1" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">Choices are made</text>
+<text x="548" y="17.1" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">No choice is left</text>
+<text x="58" y="90.5" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#1971c2" text-anchor="middle" opacity="1" style="white-space:pre">Person</text>
+<text x="58" y="202.5" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#6741d9" text-anchor="middle" opacity="1" style="white-space:pre">Agent</text>
+<text x="276" y="146.5" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#2b8a3e" text-anchor="middle" opacity="1" style="white-space:pre">Specification</text>
+<text x="467" y="146.5" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">Engine</text>
+<text x="629" y="146.5" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">Dataset</text>
+</svg>
