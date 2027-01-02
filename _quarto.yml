@@ -42,12 +42,12 @@ book:
         - 04-ai-agent.qmd
         - 03-principle.qmd
         - 05-ai-first-sdlc.qmd
-    - part: "Applied examples"
+    - part: "One workflow, start to finish"
+      chapters:
+        - 12-workflow-rounding.qmd
+    - part: "More examples"
       chapters:
         - 11-workflow-study-design.qmd
-        - 12-workflow-rounding.qmd
-        - 13-workflow-rounding-skill.qmd
-        - 14-workflow-rounding-lab.qmd
         - 15-workflow-sap-change.qmd
   appendices:
     - 51-intro-agent.qmd

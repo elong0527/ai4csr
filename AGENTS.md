@@ -11,10 +11,17 @@ risks, human oversight, and prototypes, and to work with AI engineers.
 
 - The **Introduction** defines shared concepts once: AI-first workflow, AI
   agent, task contract, trustworthy assistance, and the AI-first SDLC.
-- **Applied examples** are ordered by increasing workflow maturity. Give each
+- **One workflow, start to finish** follows one workflow with yamaa. The order
+  is: why agents disagree (`12-workflow-rounding.qmd`), the specification is the
+  contract, a benchmark is a trial, and from one dataset to a whole study. Only
+  the first chapter exists so far.
+- **More examples** are ordered by increasing workflow maturity. Give each
   chapter one teaching purpose; do not add an example that repeats another.
-- Chapter file prefixes follow the parts: `0*` for the introduction, `1*` for
-  applied examples (`1*-workflow-<topic>.qmd`), and `5*` for appendices.
+- Each chapter has one minimalist diagram that guides the reader through the key
+  concept.
+- Chapter file prefixes: `0*` for the introduction, `1*` for the two parts after
+  the introduction (`1*-workflow-<topic>.qmd`), and `5*` for appendices. The
+  order of the chapters is set in `_quarto.yml`, not by the prefix.
 - Keep `_quarto.yml` in sync with the chapters.
 - Propose a content map for approval before broad restructuring.
 
@@ -23,7 +30,9 @@ risks, human oversight, and prototypes, and to work with AI engineers.
 - Run the six-stage lifecycle loop: Plan, Design, Build, Test, Deploy,
   Maintain. Each stage produces one artifact (workflow brief, task contract,
   prototype, benchmark report, release record, monitoring report) that shows the
-  Biometrics decision, evidence, and human gate.
+  Biometrics decision, evidence, and human gate. Under **More examples**, every
+  chapter runs the whole loop. In **One workflow, start to finish**, the chapters
+  run the loop once, together.
 - Open with the problem, boundary, non-goals, and a maturity label: design
   pattern, reproducible prototype, comparative survey, or reference
   implementation. Never claim more maturity than the evidence supports.

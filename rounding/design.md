@@ -1,32 +1,30 @@
----
-aliases:
-  - 07-workflow-rounding-skill.html
----
+# From one-file skill to maintainable rounding workflow
 
-# From one-file skill to maintainable rounding workflow {#sec-workflow-rounding-skill}
+> This page was a chapter of the [book](https://ai4csr.org/) until January 2027,
+> so "this chapter" means this page. The skill is only [`SKILL.md`](SKILL.md).
+> The other files in this folder are notes, so install `SKILL.md` alone.
 
-::: callout-tip
-A useful skill can begin as one visible `SKILL.md`. Production readiness is a
-later operating state, not a larger folder. Add references, scripts, evaluation
-fixtures, templates, and release controls only when each one addresses a named
-weakness and has an owner.
-:::
+> [!TIP]
+> A useful skill can begin as one visible `SKILL.md`. Production readiness is a
+> later operating state, not a larger folder. Add references, scripts, evaluation
+> fixtures, templates, and release controls only when each one addresses a named
+> weakness and has an owner.
 
 During clinical development, the R scripts used for analysis and reporting may
 change over time.
-The developer must repeat the rounding review from @sec-workflow-rounding-prompt.
+The developer must repeat the rounding review from [`exploratory-review.md`](exploratory-review.md).
 The saved response preserves candidate locations, example outputs, explanations, and a
 proposed solution, but not a repeatable method: which functions must be
 searched, which ties must be tested, how coverage is recorded, or when to stop
 before posting an issue. The draft survived the handoff. The ability to
 reproduce and evaluate it did not.
 
-@sec-workflow-rounding-prompt established three business rules, defined the scope of
+[`exploratory-review.md`](exploratory-review.md) established three business rules, defined the scope of
 BR-001, and showed how to read an exploratory response as a draft rather than an
 answer key. It also named four things a prompt cannot provide: coverage,
 repeatability, separation of fixed checks from judgment, and a named human
 gate. This chapter turns those gaps into requirements and specifies each stage
-of the AI-first SDLC from @sec-ai-first-sdlc.
+of the AI-first SDLC from [the AI-first SDLC chapter](https://ai4csr.org/05-ai-first-sdlc.html).
 
 The [AI-Native SDLC Playbook lesson on skills as institutional
 knowledge](https://academy.claude.com/courses/ai-native-sdlc-playbook/skills-as-institutional-knowledge)
@@ -41,22 +39,23 @@ same contract can be separated into maintained instructions, references,
 scripts, report assets, and evaluation evidence. Both remain advisory. A person
 still approves the rule and classifies each finding.
 
-::: {.callout-note title="Maturity: Design pattern"}
-The book distributes an instruction-only skill and a small guided exercise.
-The skill has not been evaluated across repeated agent runs, multiple products,
-or representative R packages. The results quoted at the pinned `metalite.ae`
-commit were verified separately and remain answer-key material, not output from
-the skill. This is a design pattern, not a reproducible or production-qualified
-workflow.
-
-The R Consortium repository now contains a broader three-rule implementation
-with scripts, references, report assets, and benchmark fixtures. It is a useful
-case study in maintainable packaging, but its repository disclaimer describes
-the outputs as drafting aids that require independent verification
-([source](https://github.com/RConsortium/pharma-skills/blob/544aa0818208a973e6e22901118c8f97b758c146/README.md)).
-Its presence does not raise this chapter's maturity level or establish
-production or GxP readiness for a particular organization.
-:::
+> [!NOTE]
+> **Maturity: Design pattern**
+>
+> The book distributes an instruction-only skill and a small guided exercise.
+> The skill has not been evaluated across repeated agent runs, multiple products,
+> or representative R packages. The results quoted at the pinned `metalite.ae`
+> commit were verified separately and remain answer-key material, not output from
+> the skill. This is a design pattern, not a reproducible or production-qualified
+> workflow.
+>
+> The R Consortium repository now contains a broader three-rule implementation
+> with scripts, references, report assets, and benchmark fixtures. It is a useful
+> case study in maintainable packaging, but its repository disclaimer describes
+> the outputs as drafting aids that require independent verification
+> ([source](https://github.com/RConsortium/pharma-skills/blob/544aa0818208a973e6e22901118c8f97b758c146/README.md)).
+> Its presence does not raise this chapter's maturity level or establish
+> production or GxP readiness for a particular organization.
 
 The chapter has one main finding: **start with one inspectable instruction,
 then promote it through evidence, ownership, and operating controls rather than
@@ -101,7 +100,7 @@ requirements.
 
 ### Turn the prompt's limits into requirements
 
-The four gaps in @sec-workflow-rounding-prompt are not additional `metalite.ae`
+The four gaps in [`exploratory-review.md`](exploratory-review.md) are not additional `metalite.ae`
 defects. They are limitations of the one-off review, and each one becomes a
 workflow requirement:
 
@@ -167,7 +166,7 @@ building. The accepted workflow brief initiates Design.
 
 ### Carry the rule and its scope clause forward unchanged
 
-BR-001, BR-002, and BR-003, stated in @sec-workflow-rounding-prompt, are separate
+BR-001, BR-002, and BR-003, stated in [`exploratory-review.md`](exploratory-review.md), are separate
 business rules. BR-001 requires exact decimal ties to round half away from zero
 and prohibits a displayed negative zero. BR-002 requires calculations to use
 unrounded values and to round once for display. BR-003 requires display
@@ -317,7 +316,7 @@ initiates Build.
 ### Level 1: Build the one-file prototype
 
 The book prototype is the one-file skill at
-[`rounding/SKILL.md`](rounding/SKILL.md).
+[`rounding/SKILL.md`](SKILL.md).
 The complete package contains no supporting files:
 
 ```text
@@ -418,7 +417,7 @@ workflow, and a relevant check. Files that cannot meet those conditions should
 not be added merely to make the package look mature.
 
 Acceptance makes the skill ready for the small evaluation in
-@sec-workflow-rounding-lab and initiates Test.
+[`lab.md`](lab.md) and initiates Test.
 
 ## Test --- Benchmark and evaluate
 
@@ -429,7 +428,7 @@ interpreted the evidence correctly, or produced a useful handoff.
 
 ### Grow evaluation with the skill
 
-The one-file lab in @sec-workflow-rounding-lab uses one synthetic snippet and a
+The one-file lab in [`lab.md`](lab.md) uses one synthetic snippet and a
 small answer key. That is enough to reveal whether the instruction finds the
 two seeded BR-001 problems, records coverage, and stops at the human decision.
 
@@ -564,7 +563,7 @@ package, or that an agent reproduces the review.
 ### Canonical artifact: Benchmark report
 
 No formal benchmark report exists for the book's one-file prototype.
-@sec-workflow-rounding-lab provides a guided observation, while the community
+[`lab.md`](lab.md) provides a guided observation, while the community
 package provides a broader corpus. The presence of fixtures and an answer key is
 not itself an accepted result for a particular model, host, or organization.
 
@@ -703,7 +702,7 @@ scope, or dependency change is the event that starts the next cycle.
 
 ## Summary
 
-@sec-workflow-rounding-prompt showed that a written rule and one open prompt can
+[`exploratory-review.md`](exploratory-review.md) showed that a written rule and one open prompt can
 produce useful candidates, examples, explanations, and a proposed solution. It
 did not treat that response as an answer key. The separate source review in
 this chapter identifies one `round()` call used in a report-filtering decision
@@ -719,7 +718,7 @@ low-risk review, but one file does not guarantee reliable behavior. A future
 benchmark must evaluate selection, findings, false findings, coverage, output
 completeness, and repeated-run agreement.
 
-@sec-workflow-rounding-lab keeps the first evaluation equally small: one
+[`lab.md`](lab.md) keeps the first evaluation equally small: one
 synthetic source, one invocation, one answer key, and one human review. An
 accepted benchmark report, release, and operating evidence remain future work.
 

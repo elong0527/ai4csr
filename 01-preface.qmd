@@ -24,25 +24,28 @@ prior experience building AI agents. The optional technical route uses R.
 
 ## How the book is organized {.unnumbered}
 
-The book has two parts:
+The book has three parts:
 
 - **Introduction** defines the shared concepts once: what an AI-first workflow
   is, what an AI agent is, the principles of trustworthy assistance, the task
   contract, and the AI-first SDLC that the examples share.
-- **Applied examples** develops bounded workflows through that lifecycle. Each
-  example states its teaching purpose, maturity, and prerequisites up front,
-  and the examples are ordered by increasing maturity. The rounding example
-  (@sec-workflow-rounding-prompt and @sec-workflow-rounding-skill) is the most
-  complete; later examples follow the same lifecycle at the maturity their
-  evidence supports.
+- **One workflow, start to finish** is about clinical data standardization with
+  yamaa, an open-source language and engine that an author of this book created.
+  The part opens with @sec-workflow-rounding-prompt, which shows why a rule must
+  be written down.
+- **More examples** develops other bounded workflows through the AI-first SDLC:
+  study design (@sec-workflow-study-design) and a change to the statistical
+  analysis plan (@sec-workflow-sap-change). Each example states its teaching
+  purpose, maturity, and prerequisites up front, and the examples are ordered by
+  increasing maturity.
 
 An appendix, @sec-agent-overview, is a short refresher on how LLMs and AI agents
 work.
 
 ## How to use this book {.unnumbered}
 
-The main route is reading: begin with the Introduction, then follow the applied
-examples in order.
+The main route is reading: begin with the Introduction, then read the later
+parts in order.
 
 - **Main route (no setup required).** Read the chapters in order and work the
   exercises through a browser-based AI agent. You will specify requirements
@@ -53,12 +56,13 @@ examples in order.
   is required on this route.
 - **Technical route (optional).** To work in a repository rather than a
   browser, open the book repository locally or in Codespaces. The hands-on
-  exercise is @sec-workflow-rounding-lab, which reviews a synthetic R example
-  against one business rule and compares the response with a published answer
-  key. That chapter supplies the instruction file the exercise uses and states
-  what the result does and does not establish. An available R installation
-  lets the agent run the small numeric probe the lab describes. Contributor
-  setup is documented in the repository README.
+  exercise is the
+  [rounding lab](https://github.com/elong0527/ai4csr/blob/main/rounding/lab.md),
+  which reviews a synthetic R example against one business rule and compares the
+  response with a published answer key. The lab links to the instruction file
+  the exercise uses and states what the result does and does not establish. An
+  available R installation lets the agent run the small numeric probe the lab
+  describes. Contributor setup is documented in the repository README.
 - **Facilitator route.** Participant worksheets, worked facilitator examples,
   and the assessment rubric are in
   [`workshop/`](https://github.com/elong0527/ai4csr/tree/main/workshop) and are
