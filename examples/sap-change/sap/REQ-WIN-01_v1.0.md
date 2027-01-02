@@ -16,8 +16,8 @@ assessment closest to the target day is selected. If two assessments are
 equidistant from the target day, the assessment prior to the target day is
 selected. Retrieval visits are included for selecting the Week 24 window.
 
-Week 24 window for ADAS-Cog (11), CIBIC+, and NPI-X: assessments after
-Day 140, target Day 168. There is no upper bound.
+Week 24 window for ADAS-Cog (11) and CIBIC+: assessments after Day 140,
+target Day 168. There is no upper bound. NPI-X has its own windows.
 
 ## Machine-readable parameters
 

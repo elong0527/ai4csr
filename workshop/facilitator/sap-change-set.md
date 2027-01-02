@@ -7,12 +7,20 @@
 > traceability and review boundaries; it does not support a conclusion
 > about an actual study.
 
+> The answers follow the four steps of the 45-minute activity in
+> [the participant worksheet](../participant/sap-change-set.md). Pairs need no
+> code. Judgments vary between pairs; discuss the differences.
+
 ## 1. Change and potential impact
 
 The constructed v1.1 requirement caps the previously unbounded Week 24
 upper window (v1.0 `WindowUpper: none`) at Day 182. The potential effect is selection of ADADAS records
 for the Week 24 analysis and therefore Table 14-3.01 rows; it does not
 change the ADSL disposition extract.
+
+A strong pair also notices that Section 8.2 uses the same Week 24 window for
+CIBIC+, so a real review would check the CIBIC+ tables too. The prototype does
+not cover CIBIC+.
 
 ## 2. Evidence-chain answer
 
@@ -45,3 +53,17 @@ summary values against the benchmark, and records the reason. Otherwise the
 reviewer should select `rejected` or `escalated`, identify the missing or
 conflicting evidence, and state the remaining coverage needed. The exercise
 does not prescribe a clinical acceptability decision.
+
+Two points for the discussion:
+
+- 14 of the 22 excluded records come from the low-dose group. Does the new limit
+  make clinical sense?
+- The chain misses a link. Section 8.1 of the SAP carries the last earlier value
+  forward when a Week 24 value is missing. The Week 24 extract already holds such
+  values for 79 participants. All 22 excluded participants have an earlier value
+  in the full public data (Week 16 for 13, Week 8 for 9), but the prototype reads
+  only the Week 24 extract and leaves the 22 out. Should the team leave the 22
+  out, or carry an earlier value forward?
+
+The worksheet holds the reason. The script `benchmark/record-disposition.R`
+stores only the decision and the name.
