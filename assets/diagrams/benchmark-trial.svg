@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="730" height="306" viewBox="-24 -24 730 306">
+<rect x="-24" y="-24" width="730" height="306" fill="#ffffff"/>
+<rect x="0" y="42" width="124" height="216" rx="31" ry="31" fill="#ffffff" stroke="#343a40" stroke-width="2" opacity="1"/>
+<path d="M 131 70 L 177 70" fill="none" stroke="#454b53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="177" y1="70" x2="165.784" y2="78.3786" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<line x1="177" y1="70" x2="165.784" y2="61.6214" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<path d="M 131 150 L 177 150" fill="none" stroke="#454b53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="177" y1="150" x2="165.784" y2="158.379" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<line x1="177" y1="150" x2="165.784" y2="141.621" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<path d="M 131 230 L 177 230" fill="none" stroke="#454b53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="177" y1="230" x2="165.784" y2="238.379" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<line x1="177" y1="230" x2="165.784" y2="221.621" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<rect x="184" y="42" width="234" height="56" rx="14" ry="14" fill="#f3f0ff" stroke="#6741d9" stroke-width="2" opacity="1"/>
+<rect x="184" y="122" width="234" height="56" rx="14" ry="14" fill="#f3f0ff" stroke="#6741d9" stroke-width="2" opacity="1"/>
+<rect x="184" y="202" width="234" height="56" rx="14" ry="14" fill="#f3f0ff" stroke="#6741d9" stroke-width="2" opacity="1"/>
+<path d="M 425 70 L 471 70" fill="none" stroke="#454b53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="471" y1="70" x2="459.784" y2="78.3786" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<line x1="471" y1="70" x2="459.784" y2="61.6214" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<path d="M 425 150 L 471 150" fill="none" stroke="#454b53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="471" y1="150" x2="459.784" y2="158.379" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<line x1="471" y1="150" x2="459.784" y2="141.621" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<path d="M 425 230 L 471 230" fill="none" stroke="#454b53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="471" y1="230" x2="459.784" y2="238.379" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<line x1="471" y1="230" x2="459.784" y2="221.621" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<rect x="478" y="42" width="204" height="216" rx="32" ry="32" fill="#f1f3f5" stroke="#495057" stroke-width="2" opacity="1"/>
+<text x="62" y="17.1" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">Sample</text>
+<text x="301" y="17.1" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">Arms</text>
+<text x="580" y="17.1" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">Endpoint</text>
+<text x="62" y="144" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">205</text>
+<text x="62" y="169" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">tasks</text>
+<text x="301" y="76.5" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#6741d9" text-anchor="middle" opacity="1" style="white-space:pre">Prompt: all rules</text>
+<text x="301" y="156.5" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#6741d9" text-anchor="middle" opacity="1" style="white-space:pre">Prompt: some rules</text>
+<text x="301" y="236.5" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#6741d9" text-anchor="middle" opacity="1" style="white-space:pre">Prompt: no rules</text>
+<text x="580" y="131.5" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">Matches the</text>
+<text x="580" y="156.5" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">expected</text>
+<text x="580" y="181.5" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">answer?</text>
+</svg>

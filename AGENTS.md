@@ -13,8 +13,9 @@ risks, human oversight, and prototypes, and to work with AI engineers.
   agent, task contract, trustworthy assistance, and the AI-first SDLC.
 - **One workflow, start to finish** follows one workflow with yamaa. The order
   is: why agents disagree (`12-workflow-rounding.qmd`), the specification is the
-  contract (`13-workflow-specification.qmd`), a benchmark is a trial, and from
-  one dataset to a whole study. Only the first two chapters exist so far.
+  contract (`13-workflow-specification.qmd`), a benchmark is a trial
+  (`14-workflow-benchmark.qmd`), and from one dataset to a whole study. Only the
+  first three chapters exist so far.
 - **More examples** are ordered by increasing workflow maturity. Give each
   chapter one teaching purpose; do not add an example that repeats another.
 - Each chapter has minimalist diagrams that guide the reader through the key
