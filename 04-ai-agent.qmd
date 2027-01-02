@@ -25,28 +25,38 @@ Before reading on, write down what you would tell the colleague.
 
 Now read your list again and replace "colleague" with "agent." An **AI agent**
 is software that lets a large language model use tools, such as R, to work
-toward a goal (@sec-agent-overview). The agent needs everything on your list.
-The agent also needs everything you left off the list because you expected the
-colleague to learn the rest from the team.
+toward a goal (@sec-agent-overview). The agent needs everything on your list,
+and everything you left off because the colleague would learn the rest from the
+team.
 
 ## What a colleague picks up, an agent must be given
 
-A new colleague and an agent need answers to the same five questions.
-@fig-onboarding shows where each answer comes from.
+Even an agent that does well on a benchmark needs onboarding into your
+organization's environment before real work
+([talk slide](https://ai4csr.org/slides/cmac-2027-01-07/#/from-quick-prototype-to-production)).
+@fig-onboarding shows what changes when the newcomer is an agent.
 
-![A new colleague and an AI agent need the same five answers. People nearby give the answers to the colleague. The team must write the answers down for the agent.](assets/diagrams/onboarding.svg){#fig-onboarding .lightbox fig-alt="Five questions on day one, answered in two ways. A new colleague learns from people nearby. An AI agent needs every answer in writing. An arrow leads from each of the colleague's answers, drawn as five separate dashed boxes, to the matching written answer for the agent, all kept on one green sheet. How do we work here? Orientation and training become written instructions. When should I ask? An invitation to ask becomes explicit conditions for stopping. How is my work checked? Shadowing and review become a record of sources, actions, and outputs. What may I use? Access to the study environment becomes a limited set of files, tools, and destinations. Who signs off? A manager's sign-off becomes a named person, accountable for the result. The named person is drawn in blue, the color for people, because a person stays accountable."}
+![A new colleague learns from people nearby. An AI agent needs the same answers in writing.](assets/diagrams/onboarding.svg){#fig-onboarding .lightbox fig-alt="One arrow leads from a new colleague, who learns from people nearby, to an AI agent, which needs every answer in writing. The colleague's side is a loose list of five words. The agent's side is one green sheet with five written answers. Training: orientation and training become written instructions. Questions: an invitation to ask becomes explicit conditions for when to stop and ask. Review: shadowing and review become a record of sources, actions, and outputs. Access: access to the study environment becomes a limited set of allowed files, tools, and destinations. Sign-off: a manager's sign-off becomes a named person who is accountable for the result. The named person is in blue, the color for people."}
 
-The last two questions are easy to confuse, so keep two ideas apart.
+Written answers can be short files. In a
+[medical monitoring workflow](https://ai4csr.org/slides/deming-2026-12-07/#/topic-1-a-workflow-for-medical-monitoring)
+by Pingye (Eric) Zhang, an author of this book, each study has one folder. The
+agent reads the standing instructions in the folder at the start of every
+session. After a code change, the agent must log the reason before the session
+can end. The next session, or a colleague, can then read what happened and why.
 
 **Limit what the agent can reach.** The **accessible environment** is the set
 of files, tools, network destinations, and credentials that the agent can use.
-An agent may fail to follow a written instruction such as "do not edit the
-data." With read-only access, the agent cannot edit the data at all. Put the
-most important limits in the environment, not only in the instructions.
+An agent may fail to follow a written instruction, so put the most important
+limits in the environment. In a
+[conceptual design](https://ai4csr.org/slides/deming-2026-12-07/#/one-folder-per-study-on-a-shared-aws-platform)
+from the same slides, the agent can write to the development folder but can
+only read the production folder.
 
-**Access is not authority.** An agent may be able to save a file in the final
-folder. The agent still has no right to approve the file. A named person
-decides whether the result is acceptable.
+**Access is not authority.** In the same design, work moves to production only
+after a quality control review. An agent that can write a file still has no
+right to approve the file. A named person decides whether the result is
+acceptable.
 
 ## Write the task contract
 
@@ -99,8 +109,7 @@ A good response gets three things right:
   population and flags the record for a person to review.
 
 The three findings are independently computed expected results, not a captured
-agent response. Even a good response is one result from one run, not evidence
-that the next run will be as good.
+agent response.
 
 ## What one prompt still lacks
 
@@ -119,9 +128,7 @@ capabilities are missing:
 | Predetermined benchmark | The person decides what counts as good only after seeing the result |
 
 The prompt was still worth sending. One result shows which inputs, rules,
-exceptions, and human decisions a workflow must cover. A longer prompt does not
-add the missing capabilities.
+exceptions, and human decisions a workflow must cover.
 
-The principles in @sec-principle-overview come next and address the first four.
-@sec-ai-first-sdlc then covers the last two, repeatable execution and the
-benchmark.
+The principles in @sec-principle-overview come next and address the first four
+gaps. @sec-ai-first-sdlc then covers the last two.
