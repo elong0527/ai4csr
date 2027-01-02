@@ -140,8 +140,9 @@ Three parts are planned, not built:
   agent explains a change.
 - **A place for the reason.** A script records the decision and the name of the
   person, but not the reason.
-- **A memory between runs.** The next run does not read the recorded decision,
-  so a person would have to recognize the same finding again.
+- **State between runs**, as @sec-principle-overview describes. The next run does
+  not read the recorded decision, so a person would have to recognize the same
+  finding again.
 
 To practice, use the [45-minute
 worksheet](https://github.com/elong0527/ai4csr/blob/main/workshop/participant/sap-change-set.md),
