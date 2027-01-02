@@ -45,7 +45,8 @@ judgment.>
 
 ## Tool access and prohibited actions
 
-<Allowed tools, files, and destinations; what is forbidden.>
+<Allowed tools, files, and destinations; where the agent and the model run
+(inside the company boundary, outside, or mixed); what is forbidden.>
 
 ## Evidence, coverage, and uncertainty requirements
 

@@ -8,42 +8,42 @@ the accepted document.
 
 ## One good finding is not enough
 
-At the end of @sec-principle-overview, a reviewer could check one finding. The
-check does not prove that the next finding will be right. The next run may use
-new data, a changed rule, or a newer AI model.
+With the principles in @sec-principle-overview, a reviewer can check one
+finding. One good finding does not prove that the next finding will be right.
+The next run may use new data, a changed rule, or a newer AI model.
 
 A team can rely on a workflow when the team knows what the workflow should do,
 how often the workflow is wrong, and when to stop. Software teams use a
 **software development lifecycle (SDLC)**: a series of stages that takes an idea
 into daily use and keeps the result working. The **AI-first SDLC** does the same
-for an AI-first workflow. The lifecycle covers the rules, the agent's
-instructions, and the test cases, not only the code.
+for an AI-first workflow: the rules, the agent's instructions, and the test
+cases, not only the code.
 
 ## A document connects every two stages
 
-@fig-ai-first-sdlc shows the six stages as a loop. Each stage ends with one
-document, and the last document can start the loop again.
+In @fig-ai-first-sdlc, each stage ends with one document, and the last document
+can start the loop again.
 
 ![Each stage leaves one document. The next stage starts when a person accepts the document.](assets/diagrams/sdlc-loop.svg){#fig-ai-first-sdlc .lightbox fig-alt="A closed loop of six stages, with one document between every two stages. Clockwise from the top left: Plan leaves the workflow brief, which leads to Design. Design leaves the task contract, which leads to Build. Build leaves the prototype, which leads to Test. Test leaves the benchmark report, which leads to Deploy. Deploy leaves the release record, which leads to Maintain. Maintain leaves the monitoring report, which leads back to Plan. The documents are green, the color for shared artifacts. The arrow from each document to the next stage is blue, the color for people. A key in the middle explains the blue arrow: a person accepts."}
 
 A document can be a file, a report, or an approved ticket. The prototype is
 working code with a short description. Every document has a version and names
 the person who accepted the version. The book has [a form for each
-document](https://github.com/elong0527/ai4csr/tree/main/templates). Later
-chapters also call the document an *artifact* and the acceptance a *human gate*.
+document](https://github.com/elong0527/ai4csr/tree/main/templates). The forms
+and other chapters call the document a *canonical artifact* and the acceptance a
+*human gate*.
 
-The stages, and the idea that a document connects every two stages, come from
-Anthropic's [AI-native SDLC
-playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) for
-software teams. The six documents are this book's version for Biometrics.
+The six stages are standard in software engineering. The link between the stages
+is adapted from the *committed artifacts* in Anthropic's [AI-native SDLC
+playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook). The
+six documents are this book's version for Biometrics.
 
 Each stage needs two kinds of knowledge. People from Biometrics bring the
 clinical problem, the rules, and the expected answers. AI engineers bring the
 tools, the access limits, and the monitoring. In a small team, one person may
 bring both.
 
-An agent also works in a loop, but a smaller one: pick a step, use a tool, read
-the result, and continue until one task is done (@sec-agent-overview). The
+The loop inside an agent finishes one task (@sec-agent-overview), but the
 lifecycle builds and changes the workflow that the agent follows.
 
 ## One dataset, six stages
@@ -70,10 +70,9 @@ the list of decisions that stay with people.
 ### Build: prototype
 
 **Does the workflow run from start to end?** The team builds the smallest
-version that reads source data, creates the dataset, and shows the evidence. A
-few invented records are enough at first. The prototype comes with a list of
-known gaps. A person accepts the prototype as ready to test, not as ready to
-use.
+version that reads source data, creates the dataset, and shows the evidence. The
+prototype comes with a list of known gaps. A person accepts the prototype as
+ready to test, not to use.
 
 ### Test: benchmark report
 
@@ -87,18 +86,17 @@ workflow for release, sends the work back, or stops.
 ### Deploy: release record
 
 **How does the workflow enter real work?** The first release is a pilot on one
-new study, in advisory mode: the workflow reports, and people act. The release
-record names the version, the users, the limits, the person who keeps the
-workflow running, and the way to switch the workflow off. A named person
-authorizes the release.
+new study, in advisory mode: the workflow drafts the dataset, and people decide
+what to use. The release record names the version, the users, the limits, the
+person who keeps the workflow running, and the way to switch the workflow off. A
+named person authorizes the release.
 
 ### Maintain: monitoring report
 
 **Is the workflow still good enough?** A new data standard or a newer AI model
 can make an old test result out of date, even when the workflow still runs. The
-report tracks missed errors, overruled findings, and review time. A person
-decides to continue, change, restrict, or retire the workflow. A change starts
-with a new brief.
+report tracks missed errors, corrections by reviewers, and review time. A person
+decides to continue, change, restrict, or retire the workflow.
 
 ## Two rules for the loop
 
@@ -114,26 +112,29 @@ the agent that finds the cause of a production problem cannot deploy the fix.
 
 ## Where the data may go
 
-Study data can describe individual patients. Decide where the data may go before
-an agent reads real study data, and record the decision in the task contract and
-the release record. There are three options:
+Decide where study data may go before an agent reads real data, and record the
+decision in the task contract and the release record. There are three options:
 
 - **Inside.** The agent and the model run on systems that your company controls,
   such as a private cloud. Start here when files hold patient-level records.
-- **Outside.** A vendor runs the agent, and file contents leave the company.
-  Send only synthetic or de-identified data, under an agreement that your
-  security team has reviewed.
+- **Outside.** A vendor hosts the agent or the model, so file contents leave the
+  company, even when the agent runs on a company computer. Send only synthetic
+  or de-identified data, under an agreement that your security team has
+  reviewed.
 - **Mixed.** Planning and review happen outside, and work on study data happens
   inside. The release record lists what crosses the boundary in each direction.
 
-Two rules apply to every option. First, de-identify patient data before the data
-leave, not after, and record who confirmed what was removed. Second, some
-material never leaves: patient-level data that are not de-identified, passwords
-and other credentials, and anything that a company procedure or an agreement
-excludes. A new vendor or a new data flow sends the workflow back to Plan.
+A study dataset with coded participant numbers is not automatically
+de-identified. Dates, sites, and clinical details can still identify a patient.
 
-Your privacy, legal, and security teams decide. The options are not legal
-advice.
+Two rules apply when data may leave the company. First, patient-level data leave
+only after a named person has confirmed the de-identification and recorded what
+was removed. Second, some material never leaves: passwords and other
+credentials, and anything that a company procedure or an agreement excludes. A
+new vendor or a new data flow sends the workflow back to Plan.
+
+Your privacy, legal, and security teams decide what counts as de-identified and
+which option applies. The options are not legal advice.
 
 ## How to start
 
@@ -147,7 +148,7 @@ gives software teams three steps, adapted here to Biometrics:
 2. **Find where work waits longest.** Faster drafting does not help when the
    drafts then wait for review.
 3. **Run a pilot with one team, next to the current process.** Compare the
-   agent's results with the team's own decisions. Add a second team when speed
+   agent's results with the team's decisions. Add a second team when speed
    improves and quality holds.
 
 ## What the examples show
