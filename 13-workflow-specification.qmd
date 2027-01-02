@@ -1,0 +1,129 @@
+# The specification is the contract {#sec-workflow-specification}
+
+::: callout-tip
+Agree on one written specification before anyone builds the data. The
+specification then decides the result, so people review rules, not code.
+:::
+
+## Where are your rules?
+
+@sec-workflow-rounding-prompt writes down the rules for rounding. A dataset
+needs many more rules: which records to keep, how to calculate each value, and
+what to do when a value is missing.
+
+Think of one laboratory dataset from a recent study. Where would your team look
+today to find every rule behind the dataset? List the places before reading on.
+
+Your list may include the statistical analysis plan (SAP), a spreadsheet, the
+program, and a colleague's memory. An agent cannot read a colleague's memory.
+And when two places disagree, which one decides the result?
+
+This chapter puts every rule for one small dataset in one place. The chapter
+covers two stages of @sec-ai-first-sdlc: Design, where the team agrees on the
+specification, and Build, where software runs the specification.
+
+::: {.callout-note title="Maturity: design pattern"}
+An agent drafts, people accept, and an engine builds. This chapter describes the
+pattern and does not test the pattern. Anyone can rerun the example, which uses
+synthetic data; the [yamaa website](https://elong0527.github.io/yamaa/) covers
+setup.
+:::
+
+## One dataset, every rule in one place
+
+The laboratory dataset in @sec-workflow-rounding-prompt reports each result and
+the ratio of the result to the lower limit of normal. One plain-text file,
+[`spec.yaml`](https://github.com/elong0527/yamaa/blob/e2ffc81278e8f61f4fb1af42d68232a57915f24b/benchmarks/adam-adlb-reported-precision/spec.yaml),
+states every rule. Two parts of the file, shortened here, matter most:
+
+```yaml
+output:
+  path: adlb.csv
+  # Every float column is written with exactly four decimals, rounded once
+  # as the file is written, an exact half going away from zero.
+  decimals: 4
+
+columns:
+  # NULLIF turns a zero lower limit into missing, so the ratio is empty
+  # instead of dividing by zero; a missing result or limit also leaves it
+  # empty.
+  - name: R2ANRLO
+    type: float
+    label: Ratio to Lower Limit of Normal
+    derivation: "AVAL / NULLIF(ANRLO, 0)"
+```
+
+`AVAL` is the result, `ANRLO` is the lower limit, and `R2ANRLO` is the ratio.
+Lines that start with `#` are comments for people. Every rule now has an
+address:
+
+| Rule | Where the file states the rule |
+|---|---|
+| **BR-001:** an exact half goes away from zero | The first comment. In yamaa 1.0.0, `decimals` always rounds a half away from zero. |
+| **BR-002:** round once, at the end | The formula has no rounding. `decimals` applies only as the file is written. |
+| **BR-003:** a fixed number of decimals | `decimals: 4` |
+| **A lower limit of zero:** no ratio | `NULLIF(ANRLO, 0)` |
+| **A missing result or limit:** no ratio | The second comment. In yamaa, a calculation with a missing value [gives a missing value](https://github.com/elong0527/yamaa/blob/e2ffc81278e8f61f4fb1af42d68232a57915f24b/rules/formulas.md). |
+
+Two of the eight synthetic records show the rules at work. Participant 101 keeps
+the trailing zero. Participant 106 has a lower limit of zero, so the ratio is
+blank.
+
+| Participant | Result (input) | Lower limit (input) | Ratio (output) |
+|---|---:|---:|---:|
+| 101 | 44 | 32 | 1.3750 |
+| 106 | 58 | 0 | blank |
+
+## Agree first, then build
+
+With one specification, the discussion moves to the start. An agent drafts the
+specification from the protocol, the SAP, and a template. The draft comes with
+questions, such as: "The SAP does not say what to report when the lower limit is
+zero. Should the ratio be blank?" People answer, and people and the agent revise
+the file until the team accepts every rule. The team's acceptance ends Design.
+In Build, an engine, here yamaa, builds the dataset. @fig-agree-then-build shows
+where the choices end.
+
+![People and the agent make every choice in the specification. The engine then builds one dataset, with no choice left.](assets/diagrams/agree-then-build.svg){#fig-agree-then-build .lightbox fig-alt="A tall green box, the specification, stands between two sides. On the left, under the heading Choices are made, a person in blue and an agent in purple each work on the specification, shown by arrows in both directions. On the right, under the heading No choice is left, one arrow leads from the specification to the engine, in gray, and one arrow leads from the engine to the dataset."}
+
+An agent can write a different draft on every run. The engine cannot vary: the
+same specification and the same inputs
+[give the same dataset](https://github.com/elong0527/yamaa/blob/e2ffc81278e8f61f4fb1af42d68232a57915f24b/docs/articles/principles.md).
+So people review the specification once, and again only when a rule changes. If
+an agent wrote new code for every run instead, people would have to review the
+new code every time.
+
+## Who decides what
+
+- **The agent may propose.** The agent drafts each rule, names the source in the
+  protocol or the SAP, and asks when the sources are silent.
+- **A person must accept.** A blank ratio for a limit of zero is a decision
+  about the data. The agent can suggest the blank, but a person accepts each
+  rule and the final specification.
+- **The engine refuses to guess.** We replaced the formula with `AVAL / ANRLO`.
+  Participant 106 has a limit of zero, so the run stopped with an error and
+  wrote no dataset. We then replaced the formula with the words "ratio to the
+  lower limit", and the run stopped again.
+
+The accepted specification is a contract: the team agreed to each rule, the
+engine follows each rule, and a question about the data leads to one line in one
+file. The task contract in @sec-intro-ai-agent does a different job: telling the
+agent what to draft and when to ask. Both contracts follow the first principle
+in @sec-principle-overview, inspectable artifacts: people and the agent can read
+the same text.
+
+## What the specification does not settle
+
+Now turn the ratio upside down: `ANRLO / NULLIF(AVAL, 0)`. The rule is clear,
+and the rule is wrong. We ran the change, and yamaa built the dataset without a
+warning. Participant 101 has a ratio of 0.7273 instead of 1.3750.
+
+The engine cannot know that the rule is wrong, and a busy reviewer can miss the
+error. An accepted specification shows what the team agreed, not that every rule
+is right.
+
+So the team also needs a test. A person who has not seen the specification works
+out the right answers for some records, using only the protocol and the SAP. The
+team then compares the answers with the engine's dataset. A difference can mean
+a wrong rule, a wrong answer, or a fault in the engine, and a person finds the
+cause. Which records belong in the test, and how many are enough?
