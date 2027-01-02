@@ -85,7 +85,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-891fa05aee36b8fd589cff3aed116240.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-df9f41857f9029548890ff99372e2978.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -251,6 +251,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The specification is the contract</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-workflow-benchmark.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">A benchmark is a trial</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -262,13 +268,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./11-workflow-study-design.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Bounding study design before building it</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Bounding study design before building it</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./15-workflow-sap-change.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Review one SAP change across code and results</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Review one SAP change across code and results</span></span></a>
   </div>
 </li>
       </ul>
@@ -414,7 +420,7 @@ Figure&nbsp;5.1: Without a written rule, the answer depends on the tool or agent
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The author of yamaa, introduced below, ran the experiment on December 29, 2026: one agent (OpenCode), one model (<code>muse-ember-1.1</code>), and five attempts per prompt in each of Python, R, and <code>opensas</code>, an open-source SAS interpreter. Claude models in Claude Code showed the same pattern on the laboratory task: 0 of 13 without the rule (Haiku 5.5, Sonnet 5.6, and Opus 5.6) and 15 of 15 with the rule (the same models and Fable 5.2). The saved attempt comes from an earlier run with the same prompt. The run logs are not public.</p>
+<p>The author of yamaa, introduced below, ran the experiment from December 25 to 28, 2026: one agent (OpenCode), one model (<code>muse-ember-1.1</code>), and five attempts per prompt in each of Python, R, and <code>opensas</code>, an open-source SAS interpreter. On December 29, a corrected grading program graded every saved answer again; no grade on the laboratory task changed. Claude models in Claude Code showed the same pattern on the laboratory task: 0 of 13 without the rule (Haiku 5.5, Sonnet 5.6, and Opus 5.6) and 15 of 15 with the rule (the same models and Fable 5.2). The saved attempt comes from an earlier run with the same prompt. The run logs are not public.</p>
 </div>
 </div>
 </section>
@@ -434,7 +440,7 @@ Figure&nbsp;5.1: Without a written rule, the answer depends on the tool or agent
 </section>
 <section id="two-ways-to-use-a-written-rule" class="level2" data-number="5.5">
 <h2 data-number="5.5" class="anchored" data-anchor-id="two-ways-to-use-a-written-rule"><span class="header-section-number">5.5</span> Two ways to use a written rule</h2>
-<p><strong>Check existing code against the rule.</strong> A <strong>skill</strong> is a file of instructions for an agent. The book’s <a href="https://github.com/elong0527/ai4csr/tree/main/rounding">rounding skill</a> checks R code against BR-001 and comes with its design and a hands-on lab. The R Consortium’s <a href="https://github.com/RConsortium/pharma-skills/tree/544aa0818208a973e6e22901118c8f97b758c146/rounding">rounding skill</a> covers all three rules. The agent reports evidence, and a person decides.</p>
+<p><strong>Check existing code against the rule.</strong> A <strong>skill</strong> is a folder of instructions that an agent loads for one kind of task. The book’s <a href="https://github.com/elong0527/ai4csr/tree/main/rounding">rounding skill</a> is one file, <code>SKILL.md</code>, which checks R code against BR-001 and comes with its design and a hands-on lab. The R Consortium’s <a href="https://github.com/RConsortium/pharma-skills/tree/544aa0818208a973e6e22901118c8f97b758c146/rounding">rounding skill</a> covers all three rules. The agent reports evidence, and a person decides.</p>
 <p><strong>Put the rule in a specification that an engine runs.</strong> <a href="https://elong0527.github.io/yamaa/">yamaa</a> is an open-source language and engine for clinical data standardization. yamaa builds datasets, not tables, so the example now moves from the table to the data behind a table. An author of this book created yamaa, which is one way to apply the idea; teams can use other tools.</p>
 <p>A yamaa specification names the rule. This excerpt rounds <code>VAL0</code> to a whole number:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> RND0</span></span>

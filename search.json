@@ -64,7 +64,7 @@
     "href": "01-preface.html#how-the-book-is-organized",
     "title": "Preface",
     "section": "How the book is organized",
-    "text": "How the book is organized\nThe book has three parts:\n\nIntroduction defines the shared concepts once: what an AI-first workflow is, how to onboard an AI agent with a task contract, the principles of trustworthy assistance, and the AI-first SDLC that the examples share.\nOne workflow, start to finish is about clinical data standardization with yamaa, an open-source language and engine that an author of this book created. The part opens with 5  Rounding: why agents disagree, which shows why a rule must be written down. 6  The specification is the contract then puts every rule for one dataset in one specification.\nMore examples develops other bounded workflows through the AI-first SDLC: study design (7  Bounding study design before building it) and a change to the statistical analysis plan (8  Review one SAP change across code and results). Each example states its teaching purpose, maturity, and prerequisites up front, and the examples are ordered by increasing maturity.\n\nAn appendix, Appendix A — A short overview of AI agents, is a short refresher on how LLMs and AI agents work.",
+    "text": "How the book is organized\nThe book has three parts:\n\nIntroduction defines the shared concepts once: what an AI-first workflow is, how to onboard an AI agent with a task contract, the principles of trustworthy assistance, and the AI-first SDLC that the examples share.\nOne workflow, start to finish is about clinical data standardization with yamaa, an open-source language and engine that an author of this book created. The part opens with 5  Rounding: why agents disagree, which shows why a rule must be written down. 6  The specification is the contract then puts every rule for one dataset in one specification, and 7  A benchmark is a trial tests an agent the way a trial tests a treatment.\nMore examples develops other bounded workflows through the AI-first SDLC: study design (8  Bounding study design before building it) and a change to the statistical analysis plan (9  Review one SAP change across code and results). Each example states its teaching purpose, maturity, and prerequisites up front, and the examples are ordered by increasing maturity.\n\nAn appendix, Appendix A — A short overview of AI agents, is a short refresher on how LLMs and AI agents work.",
     "crumbs": [
       "Preface"
     ]
@@ -138,7 +138,7 @@
     "href": "02-ai-first.html#choose-your-first-workflow",
     "title": "1  AI-first workflows in Biometrics",
     "section": "1.5 Choose your first workflow",
-    "text": "1.5 Choose your first workflow\nYou do not need to connect the whole organization at once. Choose one workflow that is small enough to observe closely and valuable enough to improve real work. Later chapters show why agents need written rules (Chapter 5) and work through two examples: answering one study design question (Chapter 7) and reviewing one SAP change across code and results (Chapter 8).\nBefore building, the team should answer six questions about the workflow. Figure 1.3 shows where each question belongs.\n\n\n\n\n\n\nFigure 1.3: Six questions to answer before building a workflow.\n\n\n\nA workflow is bounded when the team can answer all six questions. If one answer is missing, make the workflow smaller, or settle the answer first.\nThe six questions describe one run. Three more questions decide whether the workflow is worth building and will last. What problem does the workflow solve? What proves the workflow is good enough to rely on? Who keeps the workflow running when the rules, the data, or the AI model changes? Chapter 4 shows how to answer all three.\nBegin in advisory mode: the workflow reports, and people act. Try the workflow on a completed study, where you can compare the findings with known answers. At first, a person can start each run with a prompt, if the team has agreed when a run is due. Automated triggers can wait until the workflow proves useful.",
+    "text": "1.5 Choose your first workflow\nYou do not need to connect the whole organization at once. Choose one workflow that is small enough to observe closely and valuable enough to improve real work. Later chapters show why agents need written rules (Chapter 5) and work through two examples: answering one study design question (Chapter 8) and reviewing one SAP change across code and results (Chapter 9).\nBefore building, the team should answer six questions about the workflow. Figure 1.3 shows where each question belongs.\n\n\n\n\n\n\nFigure 1.3: Six questions to answer before building a workflow.\n\n\n\nA workflow is bounded when the team can answer all six questions. If one answer is missing, make the workflow smaller, or settle the answer first.\nThe six questions describe one run. Three more questions decide whether the workflow is worth building and will last. What problem does the workflow solve? What proves the workflow is good enough to rely on? Who keeps the workflow running when the rules, the data, or the AI model changes? Chapter 4 shows how to answer all three.\nBegin in advisory mode: the workflow reports, and people act. Try the workflow on a completed study, where you can compare the findings with known answers. At first, a person can start each run with a prompt, if the team has agreed when a run is due. Automated triggers can wait until the workflow proves useful.",
     "crumbs": [
       "Introduction",
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>AI-first workflows in Biometrics</span>"
@@ -413,7 +413,7 @@
     "href": "12-workflow-rounding.html#why-agents-disagree",
     "title": "5  Rounding: why agents disagree",
     "section": "5.3 Why agents disagree",
-    "text": "5.3 Why agents disagree\nSuppose two agents get the same request, without the rounding rule. One writes SAS and reports 3. The other writes R and reports 2. Both say the work is complete, and a reviewer must find out why the results differ. Figure 5.1 shows the problem and the fix.\n\n\n\n\n\n\nFigure 5.1: Without a written rule, the answer depends on the tool or agent. With a written rule, there is one answer.\n\n\n\nAn experiment shows the same gap. The task was to build a laboratory dataset with the ratio of each result to the lower limit of normal. Only one of two prompts stated the rounding rule: report four decimals, round once, and round an exact half away from zero.\n\nWithout the rule: 0 of 15 attempts passed.\nWith the rule: 15 of 15 attempts passed.\n\nIn one saved attempt without the rule, the agent wrote 0.03125, and the expected file has 0.0313. The agent did not make a calculation error. The agent even worked out the formula for the ratio, which neither prompt gave. But the prompt never said how many decimals to report, and no agent could guess.\nRounding is only one rule. Across 205 tasks, an average attempt in R passed 99 percent of the tasks with every rule stated, and 17 percent with no rule stated.\n\n\n\n\n\n\nNoteAbout these numbers\n\n\n\nThe author of yamaa, introduced below, ran the experiment on December 29, 2026: one agent (OpenCode), one model (muse-ember-1.1), and five attempts per prompt in each of Python, R, and opensas, an open-source SAS interpreter. Claude models in Claude Code showed the same pattern on the laboratory task: 0 of 13 without the rule (Haiku 5.5, Sonnet 5.6, and Opus 5.6) and 15 of 15 with the rule (the same models and Fable 5.2). The saved attempt comes from an earlier run with the same prompt. The run logs are not public.",
+    "text": "5.3 Why agents disagree\nSuppose two agents get the same request, without the rounding rule. One writes SAS and reports 3. The other writes R and reports 2. Both say the work is complete, and a reviewer must find out why the results differ. Figure 5.1 shows the problem and the fix.\n\n\n\n\n\n\nFigure 5.1: Without a written rule, the answer depends on the tool or agent. With a written rule, there is one answer.\n\n\n\nAn experiment shows the same gap. The task was to build a laboratory dataset with the ratio of each result to the lower limit of normal. Only one of two prompts stated the rounding rule: report four decimals, round once, and round an exact half away from zero.\n\nWithout the rule: 0 of 15 attempts passed.\nWith the rule: 15 of 15 attempts passed.\n\nIn one saved attempt without the rule, the agent wrote 0.03125, and the expected file has 0.0313. The agent did not make a calculation error. The agent even worked out the formula for the ratio, which neither prompt gave. But the prompt never said how many decimals to report, and no agent could guess.\nRounding is only one rule. Across 205 tasks, an average attempt in R passed 99 percent of the tasks with every rule stated, and 17 percent with no rule stated.\n\n\n\n\n\n\nNoteAbout these numbers\n\n\n\nThe author of yamaa, introduced below, ran the experiment from December 25 to 28, 2026: one agent (OpenCode), one model (muse-ember-1.1), and five attempts per prompt in each of Python, R, and opensas, an open-source SAS interpreter. On December 29, a corrected grading program graded every saved answer again; no grade on the laboratory task changed. Claude models in Claude Code showed the same pattern on the laboratory task: 0 of 13 without the rule (Haiku 5.5, Sonnet 5.6, and Opus 5.6) and 15 of 15 with the rule (the same models and Fable 5.2). The saved attempt comes from an earlier run with the same prompt. The run logs are not public.",
     "crumbs": [
       "One workflow, start to finish",
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>Rounding: why agents disagree</span>"
@@ -435,7 +435,7 @@
     "href": "12-workflow-rounding.html#two-ways-to-use-a-written-rule",
     "title": "5  Rounding: why agents disagree",
     "section": "5.5 Two ways to use a written rule",
-    "text": "5.5 Two ways to use a written rule\nCheck existing code against the rule. A skill is a file of instructions for an agent. The book’s rounding skill checks R code against BR-001 and comes with its design and a hands-on lab. The R Consortium’s rounding skill covers all three rules. The agent reports evidence, and a person decides.\nPut the rule in a specification that an engine runs. yamaa is an open-source language and engine for clinical data standardization. yamaa builds datasets, not tables, so the example now moves from the table to the data behind a table. An author of this book created yamaa, which is one way to apply the idea; teams can use other tools.\nA yamaa specification names the rule. This excerpt rounds VAL0 to a whole number:\n- name: RND0\n  type: float\n  derivation:\n    round_half_away_from_zero:\n      source: VAL0\n      digits: 0\nIn the ties example, 2.5 becomes 3 and -2.5 becomes -3. Half away from zero is the only rounding rule built into yamaa 1.0.0, so a team that chooses another rule must add its own function.\nNow ask for a whole number (int) without a rounding rule:\n- name: AVAL\n  type: int\n  derivation: VS.VSSTRESN\nOne pulse rate is 72.5. yamaa does not choose 72 or 73: the run stops with an error and writes no dataset. The main idea of yamaa applies to every rule:\n\nA yamaa specification has exactly one execution. Where it would have two, yamaa fails instead of choosing.\n\nThe laboratory task above is also a yamaa example. One line, decimals: 4, states the rule, and 1/32 is rounded once, to 0.0313, as the file is written. All three examples are in yamaa 1.0.0.",
+    "text": "5.5 Two ways to use a written rule\nCheck existing code against the rule. A skill is a folder of instructions that an agent loads for one kind of task. The book’s rounding skill is one file, SKILL.md, which checks R code against BR-001 and comes with its design and a hands-on lab. The R Consortium’s rounding skill covers all three rules. The agent reports evidence, and a person decides.\nPut the rule in a specification that an engine runs. yamaa is an open-source language and engine for clinical data standardization. yamaa builds datasets, not tables, so the example now moves from the table to the data behind a table. An author of this book created yamaa, which is one way to apply the idea; teams can use other tools.\nA yamaa specification names the rule. This excerpt rounds VAL0 to a whole number:\n- name: RND0\n  type: float\n  derivation:\n    round_half_away_from_zero:\n      source: VAL0\n      digits: 0\nIn the ties example, 2.5 becomes 3 and -2.5 becomes -3. Half away from zero is the only rounding rule built into yamaa 1.0.0, so a team that chooses another rule must add its own function.\nNow ask for a whole number (int) without a rounding rule:\n- name: AVAL\n  type: int\n  derivation: VS.VSSTRESN\nOne pulse rate is 72.5. yamaa does not choose 72 or 73: the run stops with an error and writes no dataset. The main idea of yamaa applies to every rule:\n\nA yamaa specification has exactly one execution. Where it would have two, yamaa fails instead of choosing.\n\nThe laboratory task above is also a yamaa example. One line, decimals: 4, states the rule, and 1/32 is rounded once, to 0.0313, as the file is written. All three examples are in yamaa 1.0.0.",
     "crumbs": [
       "One workflow, start to finish",
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>Rounding: why agents disagree</span>"
@@ -519,234 +519,311 @@
     ]
   },
   {
+    "objectID": "14-workflow-benchmark.html",
+    "href": "14-workflow-benchmark.html",
+    "title": "7  A benchmark is a trial",
+    "section": "",
+    "text": "7.1 Which records belong in the test?\nAn engine runs a wrong rule faithfully, so Chapter 6 ends with a test against independent answers. Which records belong in the test, and how many are enough?\nChoose records where two careful programmers could disagree. One yamaa task about ties tests the rounding rule in Chapter 5 with 16 records. Six records show the hard cases for whole numbers:\nThe third record is a decision, not arithmetic. Computers store many decimals slightly off, so a value that falls short of a tie by a tiny amount counts as a tie. A programmer who has not read the rule would return 2.\nThe expected answers exist before any agent runs, as in independent double programming. For one rule, one record per hard case is enough.",
+    "crumbs": [
+      "One workflow, start to finish",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>A benchmark is a trial</span>"
+    ]
+  },
+  {
+    "objectID": "14-workflow-benchmark.html#which-records-belong-in-the-test",
+    "href": "14-workflow-benchmark.html#which-records-belong-in-the-test",
+    "title": "7  A benchmark is a trial",
+    "section": "",
+    "text": "Input\nExpected answer\nWhat the record tests\n\n\n\n\n2.5\n3\nAn exact tie\n\n\n-2.5\n-3\nA negative tie: away from zero, not up to -2\n\n\n2.4999999999\n3\nJust short of a tie, but counts as a tie\n\n\n2.4999999\n2\nSlightly further away: no longer a tie\n\n\n-0.4\n0\nA result that could print as -0\n\n\nmissing\nmissing\nA missing value stays missing",
+    "crumbs": [
+      "One workflow, start to finish",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>A benchmark is a trial</span>"
+    ]
+  },
+  {
+    "objectID": "14-workflow-benchmark.html#from-one-task-to-a-trial",
+    "href": "14-workflow-benchmark.html#from-one-task-to-a-trial",
+    "title": "7  A benchmark is a trial",
+    "section": "7.2 From one task to a trial",
+    "text": "7.2 From one task to a trial\nThe ties task tests the yamaa engine. Testing an agent takes more tasks, because the work has many rules, and several attempts, because an agent can answer differently on every run.\nThe experiment in Chapter 5 used 205 other tasks, each one small piece of SDTM or ADaM work, such as a study day or an age group. Figure 7.1 shows the design.\n\n\n\n\n\n\nFigure 7.1: A benchmark is designed like a trial: every task runs in every arm, with one endpoint.\n\n\n\n\n\n\nPart of a trial\nIn the experiment\n\n\n\n\nObjective\nDoes an agent pass more tasks when the prompt states more rules?\n\n\nPopulation and sample\nSDTM and ADaM derivations; 205 curated tasks, not a random sample\n\n\nIntervention\nThe prompt; the agent and the model stay the same\n\n\nArms\nEvery prompt names the input and output datasets, the record level, and the columns. All rules adds every rule for the values. Some rules adds labels, codes, rounding, and counting, but not the logic. No rules adds nothing.\n\n\nReplicates\nFive attempts per task in each arm\n\n\nEndpoint\nPass only if every dataset matches the expected answer cell by cell, also after the grader changes the input data, so fixed answers fail\n\n\nReference standard\nExpected answers, worked out independently of the tested agent\n\n\n\nHarbor, an open-source tool, ran every attempt. A program, not an AI model, graded the answers.\nThe prompts and the expected answers stayed the same, but the grading program did not. After the runs, the author of yamaa corrected the program, which had failed some right answers, and graded every saved answer again; two R grades changed, both from fail to pass. A trial must report a change to the endpoint after the data are in, and so must a benchmark.\n\n\n\n\n\n\nNoteMaturity: design pattern\n\n\n\nThis chapter covers the Test stage of Chapter 4. The results below use the second grading, for R, one agent, and one model (muse-ember-1.1); Chapter 5 gives the setup. We recomputed the results from the run logs, which are not public. The tasks, the prompts, and the grading rules are public.",
+    "crumbs": [
+      "One workflow, start to finish",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>A benchmark is a trial</span>"
+    ]
+  },
+  {
+    "objectID": "14-workflow-benchmark.html#read-the-result-like-a-trial-result",
+    "href": "14-workflow-benchmark.html#read-the-result-like-a-trial-result",
+    "title": "7  A benchmark is a trial",
+    "section": "7.3 Read the result like a trial result",
+    "text": "7.3 Read the result like a trial result\nMore rules, more tasks passed:\n\n\n\n\n\n\n\n\nPrompt\nPassed in an average attempt\nPassed in all five attempts (of 205)\n\n\n\n\nAll rules\n99.2%\n96.1% (197)\n\n\nSome rules\n37.2%\n26.8% (55)\n\n\nNo rules\n17.2%\n10.7% (22)\n\n\n\nThe average hides how reliable one run is. With some rules, 55 tasks always passed, 108 never passed, and 42 passed only sometimes. For those 42 tasks, one attempt proves little.\nThe experiment compared prompts and did not ask whether the agent is good enough for real work. For that question, the team sets a pass mark before the test. The design, the results, and the limits below form the benchmark report, and a person accepts, changes, or rejects the agent.",
+    "crumbs": [
+      "One workflow, start to finish",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>A benchmark is a trial</span>"
+    ]
+  },
+  {
+    "objectID": "14-workflow-benchmark.html#what-a-benchmark-does-not-tell-you",
+    "href": "14-workflow-benchmark.html#what-a-benchmark-does-not-tell-you",
+    "title": "7  A benchmark is a trial",
+    "section": "7.4 What a benchmark does not tell you",
+    "text": "7.4 What a benchmark does not tell you\nThree limits remain:\n\nData leakage. The expected answers are public, so a model may have seen the answers in training, like a model validated on its own training data.\nRun-to-run variability. The agent can pass a task once and fail the next time.\nGeneralizability. Real data are larger and less tidy than benchmark inputs.\n\nA passed benchmark is not proof that a real study will be right.",
+    "crumbs": [
+      "One workflow, start to finish",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>A benchmark is a trial</span>"
+    ]
+  },
+  {
+    "objectID": "14-workflow-benchmark.html#people-finalize-the-answers",
+    "href": "14-workflow-benchmark.html#people-finalize-the-answers",
+    "title": "7  A benchmark is a trial",
+    "section": "7.5 People finalize the answers",
+    "text": "7.5 People finalize the answers\nA wrong expected answer fails a correct agent. An agent may draft a task, but the task counts only after people who do the work agree with the task, the inputs, and the expected answer.\nIn the yamaa review, anyone can review a task in public. A task is approved when two reviewers agree and nobody disagrees; a disagreement sends the task back for rework. On December 31, 2026, the review page showed all 205 tasks approved. The repository marked only 3 as finalized, the last step, after a coordinator confirms the reviewers. The ties task is outside the review and is still a draft.\nReview one task yourself, in about five minutes. Open the status table and choose adam-adlb-reported-precision, the laboratory task from Chapter 5. Would you sign off the expected answer?",
+    "crumbs": [
+      "One workflow, start to finish",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>A benchmark is a trial</span>"
+    ]
+  },
+  {
+    "objectID": "14-workflow-benchmark.html#one-task-is-not-a-study",
+    "href": "14-workflow-benchmark.html#one-task-is-not-a-study",
+    "title": "7  A benchmark is a trial",
+    "section": "7.6 One task is not a study",
+    "text": "7.6 One task is not a study\nOne passed task covers one derivation. In a study, datasets build on each other, and one error can reach a table. What would it take to trust a whole study?",
+    "crumbs": [
+      "One workflow, start to finish",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>A benchmark is a trial</span>"
+    ]
+  },
+  {
     "objectID": "11-workflow-study-design.html",
     "href": "11-workflow-study-design.html",
-    "title": "7  Bounding study design before building it",
+    "title": "8  Bounding study design before building it",
     "section": "",
-    "text": "7.1 The unbounded request\nAn AI-first workflow here means the bounded design-preparation process defined in Chapter 1; the task contract and lifecycle below follow Chapter 2 and Chapter 4.\nImagine you are the lead statistician for a Phase 3 program. The clinical team asks:\nThe request is familiar and genuinely useful for discovery: it starts a conversation. As a workflow, it is unbounded. Nothing states the endpoint, the hypotheses, the number of analyses, how the Type I error is controlled, which assumptions need a human signature, or what a finished design report contains. An agent given this request must guess every one of those answers, and a second run will guess differently.\nThe missing items are decisions, not details. Each one changes the design:",
+    "text": "8.1 The unbounded request\nAn AI-first workflow here means the bounded design-preparation process defined in Chapter 1; the task contract and lifecycle below follow Chapter 2 and Chapter 4.\nImagine you are the lead statistician for a Phase 3 program. The clinical team asks:\nThe request is familiar and genuinely useful for discovery: it starts a conversation. As a workflow, it is unbounded. Nothing states the endpoint, the hypotheses, the number of analyses, how the Type I error is controlled, which assumptions need a human signature, or what a finished design report contains. An agent given this request must guess every one of those answers, and a second run will guess differently.\nThe missing items are decisions, not details. Each one changes the design:",
     "crumbs": [
       "More examples",
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Bounding study design before building it</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Bounding study design before building it</span>"
     ]
   },
   {
     "objectID": "11-workflow-study-design.html#the-unbounded-request",
     "href": "11-workflow-study-design.html#the-unbounded-request",
-    "title": "7  Bounding study design before building it",
+    "title": "8  Bounding study design before building it",
     "section": "",
     "text": "Design the study for our new first-line therapy.\n\n\n\n\nEndpoint and population. Overall survival, progression-free survival, or something else? Which patients count?\nFixed or adaptive structure. Is the set of hypotheses and analyses pre-planned, or may interim data change the population, sample size, or hypotheses?\nError control. How is the family-wise Type I error spent across analyses, and who approves the spending?\nConfirmation. What simulation must confirm the analytical design before anyone acts on it?",
     "crumbs": [
       "More examples",
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Bounding study design before building it</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Bounding study design before building it</span>"
     ]
   },
   {
     "objectID": "11-workflow-study-design.html#narrowing-with-a-scope-check",
     "href": "11-workflow-study-design.html#narrowing-with-a-scope-check",
-    "title": "7  Bounding study design before building it",
-    "section": "7.2 Narrowing with a scope check",
-    "text": "7.2 Narrowing with a scope check\nThe reframed workflow borrows its scope check from a production-ready agent skill, group-sequential-design (RConsortium/pharma-skills, commit 544aa08). The skill designs standard group-sequential trials for survival endpoints with a fixed set of hypotheses, pre-planned analyses, and pre-specified alpha spending. It refuses adaptive enrichment, sample-size re-estimation, dose selection, platform protocols, non-survival primary endpoints, and adaptive randomization, and it says exactly which framework fits instead.\nThis chapter does not teach the skill’s internals. It uses the skill as the Build component inside a workflow that prepares real work: the workflow asks the scoping questions, records the answers as accepted artifacts, and requires confirmation before the design report is approved. The skill computes; the workflow governs.",
+    "title": "8  Bounding study design before building it",
+    "section": "8.2 Narrowing with a scope check",
+    "text": "8.2 Narrowing with a scope check\nThe reframed workflow borrows its scope check from a production-ready agent skill, group-sequential-design (RConsortium/pharma-skills, commit 544aa08). The skill designs standard group-sequential trials for survival endpoints with a fixed set of hypotheses, pre-planned analyses, and pre-specified alpha spending. It refuses adaptive enrichment, sample-size re-estimation, dose selection, platform protocols, non-survival primary endpoints, and adaptive randomization, and it says exactly which framework fits instead.\nThis chapter does not teach the skill’s internals. It uses the skill as the Build component inside a workflow that prepares real work: the workflow asks the scoping questions, records the answers as accepted artifacts, and requires confirmation before the design report is approved. The skill computes; the workflow governs.",
     "crumbs": [
       "More examples",
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Bounding study design before building it</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Bounding study design before building it</span>"
     ]
   },
   {
     "objectID": "11-workflow-study-design.html#the-bounded-question",
     "href": "11-workflow-study-design.html#the-bounded-question",
-    "title": "7  Bounding study design before building it",
-    "section": "7.3 The bounded question",
-    "text": "7.3 The bounded question\nThe owner-accepted narrow question for this chapter is synthetic:\n\nPrepare a group-sequential design for a two-arm Phase 3 trial with a progression-free survival primary endpoint, one interim and one final analysis, a fixed hypothesis set, and pre-specified alpha spending.\n\n\n\n\n\n\n\n\nElement\nAccepted assumption\n\n\n\n\nEndpoint and population\nPFS in the intention-to-treat population\n\n\nHypotheses\nOne fixed superiority hypothesis, two-sided alpha 0.05\n\n\nAnalyses\nOne interim plus final, event-driven timing\n\n\nSpending\nPre-specified Lan-DeMets spending approximating O’Brien-Fleming bounds\n\n\nTarget effect\nHazard ratio 0.70; 90% power\n\n\nAllocation\n1:1 randomization\n\n\nConfirmation\nSimulation of the boundaries before approval (planned, not executed)\n\n\n\nThese assumptions are illustrative teaching inputs accepted for this chapter, not a real protocol. A real design replaces every row with sourced, signed values.\nOne hand-worked illustration shows what the analytical approximation produces. The Schoenfeld approximation for the required events is \\(d = 4(z_{1-\\alpha/2} + z_{1-\\beta})^2 / (\\log \\mathrm{HR})^2\\). The factor 4 comes from the accepted 1:1 randomization: with equal allocation the variance term \\(p(1 - p)\\) equals \\(1/4\\), so its reciprocal is 4. A different allocation would change the factor, which is why equal allocation is an accepted assumption in the table above rather than a default the workflow may fill in silently.\nEvaluating with full precision (in R, 4 * (qnorm(0.975) + qnorm(0.90))^2 / log(0.70)^2) gives \\(d \\approx 330.38\\) events. A fraction of an event cannot be observed, so planning rounds upward to 331 events; rounding down would plan for less than the requested 90% power. This figure is a fixed-design planning illustration: it sizes the final analysis as if no interim look existed. A group-sequential design with an interim analysis typically plans additional events so the design retains 90% power under its sequential rejection boundaries, and no simulation has confirmed any number here. The accountable statistician accepts the allocation, the target effect, and the spending before the 331-event figure may enter the design report.",
+    "title": "8  Bounding study design before building it",
+    "section": "8.3 The bounded question",
+    "text": "8.3 The bounded question\nThe owner-accepted narrow question for this chapter is synthetic:\n\nPrepare a group-sequential design for a two-arm Phase 3 trial with a progression-free survival primary endpoint, one interim and one final analysis, a fixed hypothesis set, and pre-specified alpha spending.\n\n\n\n\n\n\n\n\nElement\nAccepted assumption\n\n\n\n\nEndpoint and population\nPFS in the intention-to-treat population\n\n\nHypotheses\nOne fixed superiority hypothesis, two-sided alpha 0.05\n\n\nAnalyses\nOne interim plus final, event-driven timing\n\n\nSpending\nPre-specified Lan-DeMets spending approximating O’Brien-Fleming bounds\n\n\nTarget effect\nHazard ratio 0.70; 90% power\n\n\nAllocation\n1:1 randomization\n\n\nConfirmation\nSimulation of the boundaries before approval (planned, not executed)\n\n\n\nThese assumptions are illustrative teaching inputs accepted for this chapter, not a real protocol. A real design replaces every row with sourced, signed values.\nOne hand-worked illustration shows what the analytical approximation produces. The Schoenfeld approximation for the required events is \\(d = 4(z_{1-\\alpha/2} + z_{1-\\beta})^2 / (\\log \\mathrm{HR})^2\\). The factor 4 comes from the accepted 1:1 randomization: with equal allocation the variance term \\(p(1 - p)\\) equals \\(1/4\\), so its reciprocal is 4. A different allocation would change the factor, which is why equal allocation is an accepted assumption in the table above rather than a default the workflow may fill in silently.\nEvaluating with full precision (in R, 4 * (qnorm(0.975) + qnorm(0.90))^2 / log(0.70)^2) gives \\(d \\approx 330.38\\) events. A fraction of an event cannot be observed, so planning rounds upward to 331 events; rounding down would plan for less than the requested 90% power. This figure is a fixed-design planning illustration: it sizes the final analysis as if no interim look existed. A group-sequential design with an interim analysis typically plans additional events so the design retains 90% power under its sequential rejection boundaries, and no simulation has confirmed any number here. The accountable statistician accepts the allocation, the target effect, and the spending before the 331-event figure may enter the design report.",
     "crumbs": [
       "More examples",
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Bounding study design before building it</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Bounding study design before building it</span>"
     ]
   },
   {
     "objectID": "11-workflow-study-design.html#plan-frame-the-workflow",
     "href": "11-workflow-study-design.html#plan-frame-the-workflow",
-    "title": "7  Bounding study design before building it",
-    "section": "7.4 Plan — Frame the workflow",
-    "text": "7.4 Plan — Frame the workflow\nThe Plan stage asks whether the narrowed question is worth developing and bounded enough to govern. It is: the beginning (a design request with indication and phase), the end (an accepted or rejected design report), and the decision maker (the accountable statistician) are all named.\n\n7.4.1 Canonical artifact: Workflow brief\nThe brief records the unbounded starting request, the scoped question, the non-goals above, the success measures (a design report whose assumptions are sourced, whose analysis was confirmed by simulation, and whose gaps are explicit), and the assumption owners. Planning ends when the workflow owner accepts the brief. The brief for this scenario is worked in the accompanying participant worksheet.",
+    "title": "8  Bounding study design before building it",
+    "section": "8.4 Plan — Frame the workflow",
+    "text": "8.4 Plan — Frame the workflow\nThe Plan stage asks whether the narrowed question is worth developing and bounded enough to govern. It is: the beginning (a design request with indication and phase), the end (an accepted or rejected design report), and the decision maker (the accountable statistician) are all named.\n\n8.4.1 Canonical artifact: Workflow brief\nThe brief records the unbounded starting request, the scoped question, the non-goals above, the success measures (a design report whose assumptions are sourced, whose analysis was confirmed by simulation, and whose gaps are explicit), and the assumption owners. Planning ends when the workflow owner accepts the brief. The brief for this scenario is worked in the accompanying participant worksheet.",
     "crumbs": [
       "More examples",
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Bounding study design before building it</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Bounding study design before building it</span>"
     ]
   },
   {
     "objectID": "11-workflow-study-design.html#design-specify-the-workflow",
     "href": "11-workflow-study-design.html#design-specify-the-workflow",
-    "title": "7  Bounding study design before building it",
-    "section": "7.5 Design — Specify the workflow",
-    "text": "7.5 Design — Specify the workflow\nThe Design stage converts the brief into an executable specification that separates three kinds of work: deterministic computation (boundary calculation, event prediction), agent interpretation (collecting inputs, assembling the report), and accountable statistical decisions (endpoint, spending, assumptions, approval).\n\n7.5.1 Canonical artifact: Task contract\nThe contract names the trigger (accepted brief), the stopping conditions (an out-of-scope pattern, an unsupported assumption, a missing input), the tool boundary (the skill plus R computation; no protocol amendments, no regulatory submission), the evidence requirements (sourced assumptions, computed boundaries, simulation confirmation), and the benchmark cases with acceptance thresholds agreed before results. Design ends when the responsible roles agree on what will be prepared and how it will be evaluated.",
+    "title": "8  Bounding study design before building it",
+    "section": "8.5 Design — Specify the workflow",
+    "text": "8.5 Design — Specify the workflow\nThe Design stage converts the brief into an executable specification that separates three kinds of work: deterministic computation (boundary calculation, event prediction), agent interpretation (collecting inputs, assembling the report), and accountable statistical decisions (endpoint, spending, assumptions, approval).\n\n8.5.1 Canonical artifact: Task contract\nThe contract names the trigger (accepted brief), the stopping conditions (an out-of-scope pattern, an unsupported assumption, a missing input), the tool boundary (the skill plus R computation; no protocol amendments, no regulatory submission), the evidence requirements (sourced assumptions, computed boundaries, simulation confirmation), and the benchmark cases with acceptance thresholds agreed before results. Design ends when the responsible roles agree on what will be prepared and how it will be evaluated.",
     "crumbs": [
       "More examples",
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Bounding study design before building it</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Bounding study design before building it</span>"
     ]
   },
   {
     "objectID": "11-workflow-study-design.html#build-prototype-the-workflow",
     "href": "11-workflow-study-design.html#build-prototype-the-workflow",
-    "title": "7  Bounding study design before building it",
-    "section": "7.6 Build — Prototype the workflow",
-    "text": "7.6 Build — Prototype the workflow\nAt Design-pattern maturity there is no executed prototype. The Build artifact is a prototype plan: invoke the group-sequential skill for the accepted inputs, run its verification simulation, and generate the design report from its template. The skill’s pacing (one artifact per turn), input confirmation, and verification procedure become build requirements rather than observed behavior. The explicit gap is that none of this has been executed for the synthetic question.\n\n7.6.1 Canonical artifact: Prototype (planned)\nA prototype manifest pointing at skill outputs, the verification log, and the generated report. Status: planned.",
+    "title": "8  Bounding study design before building it",
+    "section": "8.6 Build — Prototype the workflow",
+    "text": "8.6 Build — Prototype the workflow\nAt Design-pattern maturity there is no executed prototype. The Build artifact is a prototype plan: invoke the group-sequential skill for the accepted inputs, run its verification simulation, and generate the design report from its template. The skill’s pacing (one artifact per turn), input confirmation, and verification procedure become build requirements rather than observed behavior. The explicit gap is that none of this has been executed for the synthetic question.\n\n8.6.1 Canonical artifact: Prototype (planned)\nA prototype manifest pointing at skill outputs, the verification log, and the generated report. Status: planned.",
     "crumbs": [
       "More examples",
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Bounding study design before building it</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Bounding study design before building it</span>"
     ]
   },
   {
     "objectID": "11-workflow-study-design.html#test-benchmark-and-evaluate",
     "href": "11-workflow-study-design.html#test-benchmark-and-evaluate",
-    "title": "7  Bounding study design before building it",
-    "section": "7.7 Test — Benchmark and evaluate",
-    "text": "7.7 Test — Benchmark and evaluate\nThe benchmark is defined before results exist. Targets and tolerances: the computed boundaries reproduce the skill’s reference values within rounding; the verification simulation meets its pass criteria; an out-of-scope request (for example, adding sample-size re-estimation at interim) is refused with the skill’s redirect; an unsupported assumption stops the workflow for human input. The illustrative 331-event figure above is a target input to confirmation, not a result. No benchmark has been run.\n\n7.7.1 Canonical artifact: Benchmark report (planned)\nDataset, cases, thresholds, and the empty results table. Status: planned.",
+    "title": "8  Bounding study design before building it",
+    "section": "8.7 Test — Benchmark and evaluate",
+    "text": "8.7 Test — Benchmark and evaluate\nThe benchmark is defined before results exist. Targets and tolerances: the computed boundaries reproduce the skill’s reference values within rounding; the verification simulation meets its pass criteria; an out-of-scope request (for example, adding sample-size re-estimation at interim) is refused with the skill’s redirect; an unsupported assumption stops the workflow for human input. The illustrative 331-event figure above is a target input to confirmation, not a result. No benchmark has been run.\n\n8.7.1 Canonical artifact: Benchmark report (planned)\nDataset, cases, thresholds, and the empty results table. Status: planned.",
     "crumbs": [
       "More examples",
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Bounding study design before building it</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Bounding study design before building it</span>"
     ]
   },
   {
     "objectID": "11-workflow-study-design.html#deploy-operationalize-the-workflow",
     "href": "11-workflow-study-design.html#deploy-operationalize-the-workflow",
-    "title": "7  Bounding study design before building it",
-    "section": "7.8 Deploy — Operationalize the workflow",
-    "text": "7.8 Deploy — Operationalize the workflow\nDeployment is a proposal: an advisory pilot in which a statistician runs the specified workflow for a real design question and decides every action. No schedule, installation, or access boundary is committed.\n\n7.8.1 Canonical artifact: Release record\nStatus: proposed; no operating history exists.",
+    "title": "8  Bounding study design before building it",
+    "section": "8.8 Deploy — Operationalize the workflow",
+    "text": "8.8 Deploy — Operationalize the workflow\nDeployment is a proposal: an advisory pilot in which a statistician runs the specified workflow for a real design question and decides every action. No schedule, installation, or access boundary is committed.\n\n8.8.1 Canonical artifact: Release record\nStatus: proposed; no operating history exists.",
     "crumbs": [
       "More examples",
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Bounding study design before building it</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Bounding study design before building it</span>"
     ]
   },
   {
     "objectID": "11-workflow-study-design.html#maintain-monitor-and-improve",
     "href": "11-workflow-study-design.html#maintain-monitor-and-improve",
-    "title": "7  Bounding study design before building it",
-    "section": "7.9 Maintain — Monitor and improve",
-    "text": "7.9 Maintain — Monitor and improve\nMonitoring is a proposal: track assumption changes, skill-version drift, and overridden dispositions across design runs. A changed assumption or skill version returns the lifecycle to Plan with a new brief.\n\n7.9.1 Canonical artifact: Monitoring report\nStatus: proposed; no operating history exists.",
+    "title": "8  Bounding study design before building it",
+    "section": "8.9 Maintain — Monitor and improve",
+    "text": "8.9 Maintain — Monitor and improve\nMonitoring is a proposal: track assumption changes, skill-version drift, and overridden dispositions across design runs. A changed assumption or skill version returns the lifecycle to Plan with a new brief.\n\n8.9.1 Canonical artifact: Monitoring report\nStatus: proposed; no operating history exists.",
     "crumbs": [
       "More examples",
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Bounding study design before building it</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Bounding study design before building it</span>"
     ]
   },
   {
     "objectID": "11-workflow-study-design.html#workshop-activity-frame-one-design-40-minutes",
     "href": "11-workflow-study-design.html#workshop-activity-frame-one-design-40-minutes",
-    "title": "7  Bounding study design before building it",
-    "section": "7.10 Workshop activity: frame one design (40 minutes)",
-    "text": "7.10 Workshop activity: frame one design (40 minutes)\nWork in pairs with a browser agent or the prepared packet. The facilitator gives the broad request (“design the study”) plus the partially completed brief from the study-design worksheet.\n\nExpose (10 min). List everything the request leaves unspecified.\nNarrow (15 min). Complete the brief for the synthetic PFS question; record one assumption that requires a human decision.\nContract (10 min). Name one condition that stops or narrows the workflow and who decides.\nDebrief (5 min). Compare with the facilitator example. Success is a bounded brief with an explicit gap list, not a finished design.",
+    "title": "8  Bounding study design before building it",
+    "section": "8.10 Workshop activity: frame one design (40 minutes)",
+    "text": "8.10 Workshop activity: frame one design (40 minutes)\nWork in pairs with a browser agent or the prepared packet. The facilitator gives the broad request (“design the study”) plus the partially completed brief from the study-design worksheet.\n\nExpose (10 min). List everything the request leaves unspecified.\nNarrow (15 min). Complete the brief for the synthetic PFS question; record one assumption that requires a human decision.\nContract (10 min). Name one condition that stops or narrows the workflow and who decides.\nDebrief (5 min). Compare with the facilitator example. Success is a bounded brief with an explicit gap list, not a finished design.",
     "crumbs": [
       "More examples",
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Bounding study design before building it</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Bounding study design before building it</span>"
     ]
   },
   {
     "objectID": "11-workflow-study-design.html#summary",
     "href": "11-workflow-study-design.html#summary",
-    "title": "7  Bounding study design before building it",
-    "section": "7.11 Summary",
-    "text": "7.11 Summary\nA broad design ambition becomes a workflow when its boundary, artifacts, evidence, and decision rights are written down. The production-ready skill supplies the computation; this chapter supplies the governance around it. Chapter 8 shows the same lifecycle with an executed prototype.",
+    "title": "8  Bounding study design before building it",
+    "section": "8.11 Summary",
+    "text": "8.11 Summary\nA broad design ambition becomes a workflow when its boundary, artifacts, evidence, and decision rights are written down. The production-ready skill supplies the computation; this chapter supplies the governance around it. Chapter 9 shows the same lifecycle with an executed prototype.",
     "crumbs": [
       "More examples",
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Bounding study design before building it</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Bounding study design before building it</span>"
     ]
   },
   {
     "objectID": "15-workflow-sap-change.html",
     "href": "15-workflow-sap-change.html",
-    "title": "8  Review one SAP change across code and results",
+    "title": "9  Review one SAP change across code and results",
     "section": "",
-    "text": "8.1 Problem, boundary, and maturity\nA statistical analysis plan (SAP) changes; the analysis code does not follow, or the results presented to reviewers mix an old SAP with new code. This chapter builds a bounded workflow that detects one accepted SAP change, determines which downstream artifacts it affects, gathers traceable evidence, and presents findings for an accountable human decision.\nThe learning objective is to run all six stages of the AI-first software development lifecycle (SDLC) on a change-review workflow: frame the workflow, specify it, prototype it, benchmark it, release it, and monitor it. Each stage produces one canonical artifact, and each artifact names the Biometrics decision, the engineering contribution, and the human gate that accepted it. (Chapter 4 defines the lifecycle once; this chapter applies it without redefining it.)\nProblem. When an SAP requirement changes after results exist, reviewers must answer three questions: what changed, what was checked, and what was decided. Without explicit state, every agent run re-argues the same change, stale outputs get interpreted as current, and ambiguity gets silently resolved by whoever — or whatever — runs first.\nBoundary. The workflow begins with one accepted requirement change (REQ-WIN-01, the Week 24 analysis-window rule) and ends with an evidence-backed impact report plus a recorded reviewer disposition. It covers one SAP excerpt, one R selection program, two data extracts, and one summary table. Non-goals: parsing a full SAP, re-deriving visit assignment (AVISITN is taken as given from ADaM), executing a sensitivity analysis (planned, not executed), and any production deployment.\nWhy this is a well-defined AI-first workflow. The trigger is a versioned artifact change, the scope is enumerated in a change manifest, success has numeric thresholds stated before evaluation, and stopping conditions are explicit: a version-stamp mismatch ends the review as limited, and a missing window parameter ends it as escalated. The agent compares and cites; only the accountable reviewer interprets clinical acceptability and records the disposition.\nMaturity: Reproducible prototype. The prototype runs in base R with pinned extracts, versioned SAP excerpts, expected results, and benchmark criteria; all six benchmark cases pass and the run was independently reproduced (see Test below). It is not a validated production system, and the release and monitoring records in this chapter are proposed designs without operating history.\nThis chapter currently follows the study design chapter in the More examples part. It moves after the code-review survey chapter once that chapter exists, as the example ordering requires.",
+    "text": "9.1 Problem, boundary, and maturity\nA statistical analysis plan (SAP) changes; the analysis code does not follow, or the results presented to reviewers mix an old SAP with new code. This chapter builds a bounded workflow that detects one accepted SAP change, determines which downstream artifacts it affects, gathers traceable evidence, and presents findings for an accountable human decision.\nThe learning objective is to run all six stages of the AI-first software development lifecycle (SDLC) on a change-review workflow: frame the workflow, specify it, prototype it, benchmark it, release it, and monitor it. Each stage produces one canonical artifact, and each artifact names the Biometrics decision, the engineering contribution, and the human gate that accepted it. (Chapter 4 defines the lifecycle once; this chapter applies it without redefining it.)\nProblem. When an SAP requirement changes after results exist, reviewers must answer three questions: what changed, what was checked, and what was decided. Without explicit state, every agent run re-argues the same change, stale outputs get interpreted as current, and ambiguity gets silently resolved by whoever — or whatever — runs first.\nBoundary. The workflow begins with one accepted requirement change (REQ-WIN-01, the Week 24 analysis-window rule) and ends with an evidence-backed impact report plus a recorded reviewer disposition. It covers one SAP excerpt, one R selection program, two data extracts, and one summary table. Non-goals: parsing a full SAP, re-deriving visit assignment (AVISITN is taken as given from ADaM), executing a sensitivity analysis (planned, not executed), and any production deployment.\nWhy this is a well-defined AI-first workflow. The trigger is a versioned artifact change, the scope is enumerated in a change manifest, success has numeric thresholds stated before evaluation, and stopping conditions are explicit: a version-stamp mismatch ends the review as limited, and a missing window parameter ends it as escalated. The agent compares and cites; only the accountable reviewer interprets clinical acceptability and records the disposition.\nMaturity: Reproducible prototype. The prototype runs in base R with pinned extracts, versioned SAP excerpts, expected results, and benchmark criteria; all six benchmark cases pass and the run was independently reproduced (see Test below). It is not a validated production system, and the release and monitoring records in this chapter are proposed designs without operating history.\nThis chapter currently follows the study design chapter in the More examples part. It moves after the code-review survey chapter once that chapter exists, as the example ordering requires.",
     "crumbs": [
       "More examples",
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Review one SAP change across code and results</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Review one SAP change across code and results</span>"
     ]
   },
   {
     "objectID": "15-workflow-sap-change.html#plan-frame-the-workflow",
     "href": "15-workflow-sap-change.html#plan-frame-the-workflow",
-    "title": "8  Review one SAP change across code and results",
-    "section": "8.2 Plan — Frame the workflow",
-    "text": "8.2 Plan — Frame the workflow\nThe purpose of planning is to state what should be built and how success will be measured before any code is written. The inputs are the owner interview decisions recorded on the issue: the single traced change is a visit-window rule, the downstream output is a disposition and population-count table, and the build order is fixtures plus code plus benchmark first, chapter prose after. The required context is Chapter 3, which defines the principles once, so they are referenced here, not restated.\nThe agent’s role at this stage is to draft the brief from the interview record. The accountable human role is the Biometrics owner, who accepts the brief and its success thresholds.\n\n8.2.1 Canonical artifact: Workflow brief\nThe accepted brief states one teaching purpose — show that an accepted SAP change reaches every downstream artifact exactly once, with no overreach and no silent guessing — and fixes the scope: one requirement (REQ-WIN-01), one code program, one table, four seeded review cases (affected change, unaffected control, stale mismatch, ambiguous requirement). The business rule is that thresholds are frozen before evaluation: exact selection match, CSR Table 14-3.01 numbers reproduced, 212 subjects selected after amendment with 22 excluded, disposition control unchanged, stale output rejected, missing window escalated. The approval gate is the Biometrics owner’s acceptance of the brief; the risk carried forward is that the v1.1 amendment is constructed, so every downstream artifact must label it as such. The accepted brief initiates design.",
+    "title": "9  Review one SAP change across code and results",
+    "section": "9.2 Plan — Frame the workflow",
+    "text": "9.2 Plan — Frame the workflow\nThe purpose of planning is to state what should be built and how success will be measured before any code is written. The inputs are the owner interview decisions recorded on the issue: the single traced change is a visit-window rule, the downstream output is a disposition and population-count table, and the build order is fixtures plus code plus benchmark first, chapter prose after. The required context is Chapter 3, which defines the principles once, so they are referenced here, not restated.\nThe agent’s role at this stage is to draft the brief from the interview record. The accountable human role is the Biometrics owner, who accepts the brief and its success thresholds.\n\n9.2.1 Canonical artifact: Workflow brief\nThe accepted brief states one teaching purpose — show that an accepted SAP change reaches every downstream artifact exactly once, with no overreach and no silent guessing — and fixes the scope: one requirement (REQ-WIN-01), one code program, one table, four seeded review cases (affected change, unaffected control, stale mismatch, ambiguous requirement). The business rule is that thresholds are frozen before evaluation: exact selection match, CSR Table 14-3.01 numbers reproduced, 212 subjects selected after amendment with 22 excluded, disposition control unchanged, stale output rejected, missing window escalated. The approval gate is the Biometrics owner’s acceptance of the brief; the risk carried forward is that the v1.1 amendment is constructed, so every downstream artifact must label it as such. The accepted brief initiates design.",
     "crumbs": [
       "More examples",
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Review one SAP change across code and results</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Review one SAP change across code and results</span>"
     ]
   },
   {
     "objectID": "15-workflow-sap-change.html#design-specify-the-workflow",
     "href": "15-workflow-sap-change.html#design-specify-the-workflow",
-    "title": "8  Review one SAP change across code and results",
-    "section": "8.3 Design — Specify the workflow",
-    "text": "8.3 Design — Specify the workflow\nThe purpose of design is to turn the brief into a task contract the agent cannot reinterpret: objective, inputs, scope, outputs, boundaries, and escalation conditions. The inputs are the accepted brief and the real SAP Section 8.2 rule (baseline v1.0, window after Day 140 with no upper bound). The agent drafts the contract; the Biometrics owner approves the finding states and decision rights.\n\n8.3.1 Canonical artifact: Task contract\nThe contract fixes the objective (for one accepted SAP change, produce an impact report in which every finding cites its evidence chain and the review coverage), the inputs (claimed SAP version, pinned extracts, pinned code), and the outputs (re-derived selection, comparison against the presented output, findings with status, coverage statement). The scope boundary is the stable identifier chain every finding must cite:\nSAP Section 8.2 -&gt; AWLO/AWHI/AWTARGET -&gt; ANL01FL -&gt; Table 14-3.01 rows\nFindings carry one of five states — new, repeated, fixed, acknowledged, or unresolved — and an acknowledged finding is not fixed: the next run must show it as repeated, not new. Disposition recording is append-only; recording the same disposition twice is refused. The escalation conditions are explicit: conflicting duplicate SAP declarations escalate instead of silently using the first, and an SAP excerpt without window parameters refuses selection with an ESCALATE message rather than an invented window. The stopping condition for stale artifacts is a version-stamp check: a v1.0-stamped selection presented for a v1.1 claim is rejected without interpretation. The human gate is contract approval; the accepted contract initiates the build.",
+    "title": "9  Review one SAP change across code and results",
+    "section": "9.3 Design — Specify the workflow",
+    "text": "9.3 Design — Specify the workflow\nThe purpose of design is to turn the brief into a task contract the agent cannot reinterpret: objective, inputs, scope, outputs, boundaries, and escalation conditions. The inputs are the accepted brief and the real SAP Section 8.2 rule (baseline v1.0, window after Day 140 with no upper bound). The agent drafts the contract; the Biometrics owner approves the finding states and decision rights.\n\n9.3.1 Canonical artifact: Task contract\nThe contract fixes the objective (for one accepted SAP change, produce an impact report in which every finding cites its evidence chain and the review coverage), the inputs (claimed SAP version, pinned extracts, pinned code), and the outputs (re-derived selection, comparison against the presented output, findings with status, coverage statement). The scope boundary is the stable identifier chain every finding must cite:\nSAP Section 8.2 -&gt; AWLO/AWHI/AWTARGET -&gt; ANL01FL -&gt; Table 14-3.01 rows\nFindings carry one of five states — new, repeated, fixed, acknowledged, or unresolved — and an acknowledged finding is not fixed: the next run must show it as repeated, not new. Disposition recording is append-only; recording the same disposition twice is refused. The escalation conditions are explicit: conflicting duplicate SAP declarations escalate instead of silently using the first, and an SAP excerpt without window parameters refuses selection with an ESCALATE message rather than an invented window. The stopping condition for stale artifacts is a version-stamp check: a v1.0-stamped selection presented for a v1.1 claim is rejected without interpretation. The human gate is contract approval; the accepted contract initiates the build.",
     "crumbs": [
       "More examples",
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Review one SAP change across code and results</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Review one SAP change across code and results</span>"
     ]
   },
   {
     "objectID": "15-workflow-sap-change.html#build-prototype-the-workflow",
     "href": "15-workflow-sap-change.html#build-prototype-the-workflow",
-    "title": "8  Review one SAP change across code and results",
-    "section": "8.4 Build — Prototype the workflow",
-    "text": "8.4 Build — Prototype the workflow\nThe purpose of the build is a runnable prototype that the benchmark can execute without human judgment in the loop. The prototype lives in examples/sap-change/ and uses base R with no extra dependencies:\nexamples/sap-change/\n  sap/REQ-WIN-01_v1.0.md, sap/REQ-WIN-01_v1.1.md\n  data/adsl_extract.csv, data/adadas_week24_extract.csv\n  code/select_week24.R\n  outputs/selection_v1.0.csv, outputs/selection_v1.1.csv\n  outputs/summary_v1.0.csv, outputs/summary_v1.1.csv\n  change-manifest.md, expected-impacts.md, provenance.md\n  review-instructions.md, findings/findings-state.json\n  benchmark/run-benchmark.R, benchmark/record-disposition.R\nThe agent wrote the selection program and the benchmark harness; the engineering contribution is version stamping (the selection and summary outputs carry SAP_VERSION and CODE_VERSION stamps, verified by the benchmark) and fixture pinning (sha256 hashes for both extracts, recorded in provenance.md). Reproduction needs only:\ncd examples/sap-change\nRscript code/select_week24.R --sap=sap/REQ-WIN-01_v1.1.md \\\n  --data=data/adadas_week24_extract.csv \\\n  --out_selection=/tmp/sel.csv --out_summary=/tmp/sum.csv\nRscript benchmark/run-benchmark.R\nOne pinning detail shows why the hashes matter: the extracts preserve the character site group (SITEGR1) as quoted strings, and the R program coerces it to a factor. Getting this wrong moves the dose-response p-value from 0.245 to 0.201 — a silent corruption that exact-number benchmarking catches and eyeballing does not. The accountable human contribution is the review-instructions file, which reserves clinical interpretation and the final disposition to the reviewer. The limitation carried forward is that the benchmark covers deterministic comparisons only; no model judgment was evaluated. The committed prototype plus its provenance record initiates testing.",
+    "title": "9  Review one SAP change across code and results",
+    "section": "9.4 Build — Prototype the workflow",
+    "text": "9.4 Build — Prototype the workflow\nThe purpose of the build is a runnable prototype that the benchmark can execute without human judgment in the loop. The prototype lives in examples/sap-change/ and uses base R with no extra dependencies:\nexamples/sap-change/\n  sap/REQ-WIN-01_v1.0.md, sap/REQ-WIN-01_v1.1.md\n  data/adsl_extract.csv, data/adadas_week24_extract.csv\n  code/select_week24.R\n  outputs/selection_v1.0.csv, outputs/selection_v1.1.csv\n  outputs/summary_v1.0.csv, outputs/summary_v1.1.csv\n  change-manifest.md, expected-impacts.md, provenance.md\n  review-instructions.md, findings/findings-state.json\n  benchmark/run-benchmark.R, benchmark/record-disposition.R\nThe agent wrote the selection program and the benchmark harness; the engineering contribution is version stamping (the selection and summary outputs carry SAP_VERSION and CODE_VERSION stamps, verified by the benchmark) and fixture pinning (sha256 hashes for both extracts, recorded in provenance.md). Reproduction needs only:\ncd examples/sap-change\nRscript code/select_week24.R --sap=sap/REQ-WIN-01_v1.1.md \\\n  --data=data/adadas_week24_extract.csv \\\n  --out_selection=/tmp/sel.csv --out_summary=/tmp/sum.csv\nRscript benchmark/run-benchmark.R\nOne pinning detail shows why the hashes matter: the extracts preserve the character site group (SITEGR1) as quoted strings, and the R program coerces it to a factor. Getting this wrong moves the dose-response p-value from 0.245 to 0.201 — a silent corruption that exact-number benchmarking catches and eyeballing does not. The accountable human contribution is the review-instructions file, which reserves clinical interpretation and the final disposition to the reviewer. The limitation carried forward is that the benchmark covers deterministic comparisons only; no model judgment was evaluated. The committed prototype plus its provenance record initiates testing.",
     "crumbs": [
       "More examples",
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Review one SAP change across code and results</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Review one SAP change across code and results</span>"
     ]
   },
   {
     "objectID": "15-workflow-sap-change.html#test-benchmark-and-evaluate",
     "href": "15-workflow-sap-change.html#test-benchmark-and-evaluate",
-    "title": "8  Review one SAP change across code and results",
-    "section": "8.5 Test — Benchmark and evaluate",
-    "text": "8.5 Test — Benchmark and evaluate\nThe purpose of testing is to check the prototype against the thresholds frozen at planning, with expected impacts stated before evaluation in expected-impacts.md. The benchmark executes six cases and writes benchmark/benchmark-report.md:\n\n\n\n\n\n\n\nCase\nResult\n\n\n\n\nBaseline selection matches shipped ANL01FL exactly (234 subjects)\nPASS\n\n\nSummary matches CSR Table 14-3.01 (n 79/81/74, means 2.5/2.0/1.5, p 0.245)\nPASS\n\n\nAffected change: 212 selected, 22 excluded, low-dose mean 2.0 to 1.9, p 0.245 to 0.215, and v1.1/v2.0 summary stamps\nPASS\n\n\nUnaffected control: pinned ADSL extract unchanged (254 subjects, ITT 254)\nPASS\n\n\nStale mismatch: v1.0-stamped selection and summary rejected for a v1.1 claim\nPASS\n\n\nAmbiguous requirement: windowless excerpt refuses with ESCALATE\nPASS\n\n\n\nCoverage is 6 of 6 defined cases with 0 skipped and 0 failed. The disposition control verifies the identity of the pinned, unaffected ADSL extract; it is not a test of a reviewer’s judgment about an overreach. A reviewer must record and escalate a disposition concern separately. The run was independently reproduced on R 4.5.3 with code v2.0, confirming the reported numbers. Cost and latency were not measured and are labelled as such in the report. Deterministic data and result comparisons are separated from interpretation throughout: the benchmark asserts numbers and stamps, while whether the Day 182 cap is clinically acceptable belongs to the reviewer and appears in no automated verdict. The unresolved question is how the thresholds generalize beyond this one requirement change; the benchmark claims nothing beyond its six defined cases. The accepted benchmark report initiates deployment planning.",
+    "title": "9  Review one SAP change across code and results",
+    "section": "9.5 Test — Benchmark and evaluate",
+    "text": "9.5 Test — Benchmark and evaluate\nThe purpose of testing is to check the prototype against the thresholds frozen at planning, with expected impacts stated before evaluation in expected-impacts.md. The benchmark executes six cases and writes benchmark/benchmark-report.md:\n\n\n\n\n\n\n\nCase\nResult\n\n\n\n\nBaseline selection matches shipped ANL01FL exactly (234 subjects)\nPASS\n\n\nSummary matches CSR Table 14-3.01 (n 79/81/74, means 2.5/2.0/1.5, p 0.245)\nPASS\n\n\nAffected change: 212 selected, 22 excluded, low-dose mean 2.0 to 1.9, p 0.245 to 0.215, and v1.1/v2.0 summary stamps\nPASS\n\n\nUnaffected control: pinned ADSL extract unchanged (254 subjects, ITT 254)\nPASS\n\n\nStale mismatch: v1.0-stamped selection and summary rejected for a v1.1 claim\nPASS\n\n\nAmbiguous requirement: windowless excerpt refuses with ESCALATE\nPASS\n\n\n\nCoverage is 6 of 6 defined cases with 0 skipped and 0 failed. The disposition control verifies the identity of the pinned, unaffected ADSL extract; it is not a test of a reviewer’s judgment about an overreach. A reviewer must record and escalate a disposition concern separately. The run was independently reproduced on R 4.5.3 with code v2.0, confirming the reported numbers. Cost and latency were not measured and are labelled as such in the report. Deterministic data and result comparisons are separated from interpretation throughout: the benchmark asserts numbers and stamps, while whether the Day 182 cap is clinically acceptable belongs to the reviewer and appears in no automated verdict. The unresolved question is how the thresholds generalize beyond this one requirement change; the benchmark claims nothing beyond its six defined cases. The accepted benchmark report initiates deployment planning.",
     "crumbs": [
       "More examples",
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Review one SAP change across code and results</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Review one SAP change across code and results</span>"
     ]
   },
   {
     "objectID": "15-workflow-sap-change.html#deploy-operationalize-the-workflow",
     "href": "15-workflow-sap-change.html#deploy-operationalize-the-workflow",
-    "title": "8  Review one SAP change across code and results",
-    "section": "8.6 Deploy — Operationalize the workflow",
-    "text": "8.6 Deploy — Operationalize the workflow\nThe purpose of deployment is a release record that states exactly what was tested and what would carry it into use — without implying production use or operating history, which do not exist. The proposed release pins the tested combination: code v2.0, SAP excerpts v1.0 and v1.1, extracts by sha256, R 4.5.3, benchmark 6 of 6 passing. The release record declares the operating boundary: the workflow may be re-run against new SAP excerpts that keep the same machine-readable parameters (WindowLower, WindowUpper, WindowTarget), but a requirement without those parameters is out of scope and must escalate. Automation triggers, if added later, re-derive and compare rather than re-interpret; no scheduled job or CI workflow is committed here. The human gate is the Biometrics owner’s release decision, recorded with the report; the event that would initiate monitoring is acceptance of that record.",
+    "title": "9  Review one SAP change across code and results",
+    "section": "9.6 Deploy — Operationalize the workflow",
+    "text": "9.6 Deploy — Operationalize the workflow\nThe purpose of deployment is a release record that states exactly what was tested and what would carry it into use — without implying production use or operating history, which do not exist. The proposed release pins the tested combination: code v2.0, SAP excerpts v1.0 and v1.1, extracts by sha256, R 4.5.3, benchmark 6 of 6 passing. The release record declares the operating boundary: the workflow may be re-run against new SAP excerpts that keep the same machine-readable parameters (WindowLower, WindowUpper, WindowTarget), but a requirement without those parameters is out of scope and must escalate. Automation triggers, if added later, re-derive and compare rather than re-interpret; no scheduled job or CI workflow is committed here. The human gate is the Biometrics owner’s release decision, recorded with the report; the event that would initiate monitoring is acceptance of that record.",
     "crumbs": [
       "More examples",
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Review one SAP change across code and results</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Review one SAP change across code and results</span>"
     ]
   },
   {
     "objectID": "15-workflow-sap-change.html#maintain-monitor-and-improve",
     "href": "15-workflow-sap-change.html#maintain-monitor-and-improve",
-    "title": "8  Review one SAP change across code and results",
-    "section": "8.7 Maintain — Monitor and improve",
-    "text": "8.7 Maintain — Monitor and improve\nThe purpose of maintenance is a monitoring design that keeps approved state stable across runs and treats every improvement as a governed change. The proposed monitoring report tracks three signals: finding transitions across runs (a fixed finding must not reappear as new; an acknowledged finding must reappear as repeated), coverage of the six cases on every re-run (silence is not evidence that every case ran), and escalation counts by cause (stale stamps versus ambiguous requirements). The agent may propose instruction, test, or workflow updates from these signals, but the accountable human approves policy changes before they become active — for example, widening the machine-readable parameters is a contract change, not a silent fix. A reviewer accepting, rejecting, or escalating finding F-01 records that disposition in findings-state.json, and the next run reads the recorded state instead of re-arguing the change. Monitoring closes the loop: new incidents, approved feedback, or changed requirements initiate a new planning cycle.",
+    "title": "9  Review one SAP change across code and results",
+    "section": "9.7 Maintain — Monitor and improve",
+    "text": "9.7 Maintain — Monitor and improve\nThe purpose of maintenance is a monitoring design that keeps approved state stable across runs and treats every improvement as a governed change. The proposed monitoring report tracks three signals: finding transitions across runs (a fixed finding must not reappear as new; an acknowledged finding must reappear as repeated), coverage of the six cases on every re-run (silence is not evidence that every case ran), and escalation counts by cause (stale stamps versus ambiguous requirements). The agent may propose instruction, test, or workflow updates from these signals, but the accountable human approves policy changes before they become active — for example, widening the machine-readable parameters is a contract change, not a silent fix. A reviewer accepting, rejecting, or escalating finding F-01 records that disposition in findings-state.json, and the next run reads the recorded state instead of re-arguing the change. Monitoring closes the loop: new incidents, approved feedback, or changed requirements initiate a new planning cycle.",
     "crumbs": [
       "More examples",
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Review one SAP change across code and results</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Review one SAP change across code and results</span>"
     ]
   },
   {
     "objectID": "15-workflow-sap-change.html#try-it-yourself-trace-one-change-in-45-minutes",
     "href": "15-workflow-sap-change.html#try-it-yourself-trace-one-change-in-45-minutes",
-    "title": "8  Review one SAP change across code and results",
-    "section": "8.8 Try it yourself: trace one change in 45 minutes",
-    "text": "8.8 Try it yourself: trace one change in 45 minutes\nWork in pairs with no coding. One participant plays the reviewer, the other challenges the evidence.\n\nRead the change (10 minutes). Open sap/REQ-WIN-01_v1.0.md and sap/REQ-WIN-01_v1.1.md. State in one sentence what changed and which table rows it could affect.\nCheck the evidence chain (15 minutes). For finding F-01 in findings/findings-state.json, verify each link of the identifier chain back to its artifact. Note anything you cannot inspect.\nChallenge the review (10 minutes). Present the v1.0-stamped selection as satisfying the v1.1 claim, then present a disposition concern. The reviewer must reject the first by stamp and the second as overreach, citing review-instructions.md.\nRecord a disposition (10 minutes). Use the participant worksheet in workshop/participant/sap-change-set.md to accept, reject, or escalate F-01 with reasons, and state the coverage you still require.\n\nThe facilitator set in workshop/facilitator/sap-change-set.md holds the expected answers. As with every exercise in this book, prompt results and reviewer judgments vary between runs; that variability is the point being taught.",
+    "title": "9  Review one SAP change across code and results",
+    "section": "9.8 Try it yourself: trace one change in 45 minutes",
+    "text": "9.8 Try it yourself: trace one change in 45 minutes\nWork in pairs with no coding. One participant plays the reviewer, the other challenges the evidence.\n\nRead the change (10 minutes). Open sap/REQ-WIN-01_v1.0.md and sap/REQ-WIN-01_v1.1.md. State in one sentence what changed and which table rows it could affect.\nCheck the evidence chain (15 minutes). For finding F-01 in findings/findings-state.json, verify each link of the identifier chain back to its artifact. Note anything you cannot inspect.\nChallenge the review (10 minutes). Present the v1.0-stamped selection as satisfying the v1.1 claim, then present a disposition concern. The reviewer must reject the first by stamp and the second as overreach, citing review-instructions.md.\nRecord a disposition (10 minutes). Use the participant worksheet in workshop/participant/sap-change-set.md to accept, reject, or escalate F-01 with reasons, and state the coverage you still require.\n\nThe facilitator set in workshop/facilitator/sap-change-set.md holds the expected answers. As with every exercise in this book, prompt results and reviewer judgments vary between runs; that variability is the point being taught.",
     "crumbs": [
       "More examples",
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Review one SAP change across code and results</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Review one SAP change across code and results</span>"
     ]
   },
   {
     "objectID": "15-workflow-sap-change.html#summary",
     "href": "15-workflow-sap-change.html#summary",
-    "title": "8  Review one SAP change across code and results",
-    "section": "8.9 Summary",
-    "text": "8.9 Summary\nOne accepted SAP change, traced from requirement to table cell with version stamps at every step, turns change review from re-argument into re-execution plus an accountable decision. The lifecycle spine for this example is:\n\n\n\n\n\n\n\n\nStage\nCanonical artifact\nAccepted by\n\n\n\n\nPlan\nWorkflow brief with frozen thresholds\nBiometrics owner\n\n\nDesign\nTask contract with identifier chain and escalation\nBiometrics owner\n\n\nBuild\nRunnable base-R prototype with provenance\nPending: Biometrics owner\n\n\nTest\nBenchmark report, 6 of 6 cases passing\nPending: named independent reviewer\n\n\nDeploy\nProposed release record, no production claim\nPending: Biometrics owner’s release decision\n\n\nMaintain\nProposed monitoring report with governed change\nPending: accountable reviewer\n\n\n\nCells marked pending record human reviews still needed. The reviewer instructions, the independent R 4.5.3 reproduction, and the benchmark report are evidence for those reviews, not approvals by accountable people.\nThe open question — whether these thresholds generalize to the next requirement change — is exactly what the monitoring design watches. Until that evidence exists, the example stays at Reproducible prototype: runnable, pinned, benchmarked, and honest about its limits.",
+    "title": "9  Review one SAP change across code and results",
+    "section": "9.9 Summary",
+    "text": "9.9 Summary\nOne accepted SAP change, traced from requirement to table cell with version stamps at every step, turns change review from re-argument into re-execution plus an accountable decision. The lifecycle spine for this example is:\n\n\n\n\n\n\n\n\nStage\nCanonical artifact\nAccepted by\n\n\n\n\nPlan\nWorkflow brief with frozen thresholds\nBiometrics owner\n\n\nDesign\nTask contract with identifier chain and escalation\nBiometrics owner\n\n\nBuild\nRunnable base-R prototype with provenance\nPending: Biometrics owner\n\n\nTest\nBenchmark report, 6 of 6 cases passing\nPending: named independent reviewer\n\n\nDeploy\nProposed release record, no production claim\nPending: Biometrics owner’s release decision\n\n\nMaintain\nProposed monitoring report with governed change\nPending: accountable reviewer\n\n\n\nCells marked pending record human reviews still needed. The reviewer instructions, the independent R 4.5.3 reproduction, and the benchmark report are evidence for those reviews, not approvals by accountable people.\nThe open question — whether these thresholds generalize to the next requirement change — is exactly what the monitoring design watches. Until that evidence exists, the example stays at Reproducible prototype: runnable, pinned, benchmarked, and honest about its limits.",
     "crumbs": [
       "More examples",
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Review one SAP change across code and results</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Review one SAP change across code and results</span>"
     ]
   },
   {
