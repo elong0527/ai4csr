@@ -225,5 +225,4 @@ brief from the
 A broad design ambition becomes a workflow when its boundary, artifacts,
 evidence, and decision rights are written down. The production-ready skill
 supplies the computation; this chapter supplies the governance around it.
-The rounding chapters next show the same lifecycle with an executed
-prototype.
+@sec-workflow-sap-change shows the same lifecycle with an executed prototype.

@@ -302,11 +302,12 @@ human accepts any change to business rules, decision rights, benchmarks, or
 operating scope. An accepted improvement or a breached control band creates a
 new workflow brief and returns the lifecycle to Plan.
 
-## How the applied examples use the lifecycle
+## How the examples use the lifecycle
 
-Each applied example begins with a clinical problem and then follows the same
-six stages. The canonical artifacts make examples comparable even when their
-technical implementations differ.
+@sec-workflow-rounding-prompt runs no stage: the chapter shows why a workflow
+needs written rules. Each chapter under "More examples" begins with a clinical
+problem and then follows the same six stages. The canonical artifacts make
+examples comparable even when their technical implementations differ.
 
 The artifact's level of completion depends on the example's declared maturity:
 

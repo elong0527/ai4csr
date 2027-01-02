@@ -1,11 +1,10 @@
----
-aliases:
-  - 08-workflow-rounding-lab.html
----
+# Lab: Run a one-file rounding skill
 
-# Lab: Run a one-file rounding skill {#sec-workflow-rounding-lab}
+> This page was a chapter of the [book](https://ai4csr.org/) until January 2027,
+> so "this chapter" means this page. The skill is only [`SKILL.md`](SKILL.md).
+> The other files in this folder are notes, so install `SKILL.md` alone.
 
-This lab turns the design in @sec-workflow-rounding-skill into one short,
+This lab turns the design in [`design.md`](design.md) into one short,
 hands-on exercise. The objective is to inspect a repository skill, invoke it on
 a bounded R example, and evaluate its evidence before a person classifies the
 result.
@@ -13,11 +12,12 @@ result.
 The example is synthetic. It contains no participant data and supports no
 conclusion about a clinical study or an R package.
 
-::: {.callout-note title="What this lab does not cover"}
-This lab does not build a scheduler, controller, report schema, or GitHub issue
-publisher. Those may be useful after the skill itself has been evaluated, but
-they are separate workflow increments.
-:::
+> [!NOTE]
+> **What this lab does not cover**
+>
+> This lab does not build a scheduler, controller, report schema, or GitHub issue
+> publisher. Those may be useful after the skill itself has been evaluated, but
+> they are separate workflow increments.
 
 ## Inspect the skill
 
@@ -28,7 +28,7 @@ rounding/
   SKILL.md
 ```
 
-Open [`rounding/SKILL.md`](rounding/SKILL.md) and find four things:
+Open [`rounding/SKILL.md`](SKILL.md) and find four things:
 
 1. The `name` and `description` that help Codex discover the skill.
 2. BR-001 and the boundary around that rule.
@@ -53,8 +53,9 @@ Use the skill in rounding/SKILL.md for this review.
 ```
 
 Referencing the file directly keeps installation and skill selection outside
-the exercise. After evaluation, a team can install the same folder at
-`.agents/skills/rounding/` when automatic discovery is useful.
+the exercise. After evaluation, a team can copy only `rounding/SKILL.md` to
+`.agents/skills/rounding/SKILL.md` when automatic discovery is useful. Do not
+copy this lab, because the lab contains the answer key.
 
 ## Review the synthetic example
 
