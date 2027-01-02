@@ -70,10 +70,9 @@ will be measured before any code is written. The inputs are the owner
 interview decisions recorded on the issue: the single traced change is a
 visit-window rule, the downstream output is a disposition and
 population-count table, and the build order is fixtures plus code plus
-benchmark first, chapter prose after. The required context is the
-principles chapter preview of change review across SAP, code, and
-results, which this chapter now carries out; @sec-principle-overview
-defines the principles once, so they are referenced here, not restated.
+benchmark first, chapter prose after. The required context is
+@sec-principle-overview, which defines the principles once, so they are
+referenced here, not restated.
 
 The agent's role at this stage is to draft the brief from the interview
 record. The accountable human role is the Biometrics owner, who accepts
