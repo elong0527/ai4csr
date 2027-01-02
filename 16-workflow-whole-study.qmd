@@ -52,11 +52,11 @@ columns:
 The parent is a file for the compound, whose own parent is the organization's
 file. The study inherits the type and the derivation.
 
-What happens when the template changes? We added `decimals: 4` to the
-organization's file only. In the study's next run, 12.5 became 12.5000. When the
-study's file stated `decimals: 3`, the study kept three decimals. A changed
-template reaches every study at the next run, except where a study [states its
-own
+What happens when the template changes? We added `decimals: 4` under `output` in
+the organization's file only. In the study's next run, the input value 12.5
+became 12.5000. When the study's file stated `decimals: 3`, the study kept three
+decimals. A changed template reaches every study at the next run, except where a
+study [states its own
 rule](https://github.com/elong0527/yamaa/blob/e2ffc81278e8f61f4fb1af42d68232a57915f24b/rules/inheritance.md#layer-3).
 
 The `parent` line names a file, not a version, so each study's release record
@@ -68,29 +68,35 @@ The R Consortium's [Pilot
 7](https://rconsortium.github.io/submissions-pilot7-synthetic-data/), in which
 the author of yamaa takes part, tried the method on public studies. Agents
 drafted the specifications, yamaa built the ADaM datasets, and scripts compared
-the datasets with the submitted ones, cell by cell. On December 27, 2026, 178 of
-178 datasets matched:
+the cells with the submitted datasets. On December 27, 2026, 178 of 178 counted
+datasets matched:
 
-| Reference data | Matched |
+| Reference data | Counted datasets matched |
 |------|---:|
 | CDISC Pilot 01 and R Consortium Pilots 3 and 5, all from one CDISC study | [20 of 20](https://rconsortium.github.io/submissions-pilot7-synthetic-data/studies/) |
 | Four COVID-19 vaccine trials, published on [phmpt.org](https://phmpt.org/) | [158 of 158](https://github.com/RConsortium/submissions-pilot7-synthetic-data/blob/2f0ae474bb5774146386451091044de8e92abb1f/docs/phmpt/results.md) |
 
 The match has limits:
 
-- **The test looks back.** The answers existed before the agents started.
-- **The agents were not blinded.** For the vaccine trials, the agents [compared
-  each draft with the submitted
-  dataset](https://rconsortium.github.io/submissions-pilot7-synthetic-data/phmpt/#ai-inputs)
-  and revised the draft.
-- **Some data are left out.** The public release lacks some inputs, so [8 of 166
-  vaccine datasets and a quarter of the
-  cells](https://rconsortium.github.io/submissions-pilot7-synthetic-data/phmpt/analysis-set/)
-  are not counted.
-- **No review is finished.** Every result is a draft pending human review.
+- **Some data are not counted:** [8 of 166 vaccine datasets and a quarter of the
+  cells](https://rconsortium.github.io/submissions-pilot7-synthetic-data/phmpt/analysis-set/),
+  because the public release lacks some inputs.
+- **The agents had the answers.** The agents compared drafts with the submitted
+  datasets and revised the drafts. Some vaccine specifications read a submitted
+  dataset as input.
+- **The agents had programs.** For three of the four vaccine trials, the agents
+  [translated the sponsors' released analysis
+  programs](https://rconsortium.github.io/submissions-pilot7-synthetic-data/phmpt/#ai-inputs)
+  into specifications. Some specifications for Pilots
+  [3](https://github.com/RConsortium/submissions-pilot7-synthetic-data/blob/d1b3c4a7768f9ad9c0a6d993948b58d5c29ba99e/submission-pilot3/program/adam/adadas.yaml)
+  and
+  [5](https://github.com/RConsortium/submissions-pilot7-synthetic-data/blob/3e286b243923e790b3c3ee614ee37b09ce00cd40/submission-pilot5/program/adam/adlbc-eot-rn.yaml)
+  also follow submitted programs.
+- **No review is finished.** Every result is a draft.
 
 The match shows that written specifications can reproduce the datasets of whole
-studies, not that the rules follow the SAP. Agreement is not validation.
+studies. The match does not show that agents can find the rules in the study
+documents alone, or that the rules follow the SAP. Agreement is not validation.
 
 ## People decide the differences
 
@@ -113,7 +119,7 @@ Which source is right? Decide before reading on.
 2. **A reviewer gave an opinion.** On October 31, 2026, a reviewer
    [agreed](https://github.com/RConsortium/submissions-pilot7-synthetic-data/discussions/254)
    and judged the data right.
-3. **The decision is open.** The public record shows no final decision yet.
+3. **The decision is open.** The public record shows no final decision.
 
 ## Keep the rules right after release
 
@@ -127,7 +133,7 @@ the text said `Missing`, but the number was blank.
 |---|------|
 | Raise | On December 21, 2026, a reviewer [objected](https://github.com/elong0527/yamaa/discussions/5669): leave both blank, or give `Missing` a number. The objection opened [an issue](https://github.com/elong0527/yamaa/issues/5670). |
 | Decide | The review coordinator chose two blanks: a missing age belongs to no group. |
-| Change | A [pull request](https://github.com/elong0527/yamaa/pull/5675), written with an agent, changed the rule and one expected answer. |
+| Change | A [pull request](https://github.com/elong0527/yamaa/pull/5675) (a proposed change), written with an agent, changed the rule and one expected answer. |
 | Check | The automated checks [passed](https://github.com/elong0527/yamaa/pull/5675/checks). |
 | Approve | The coordinator merged the change. On December 23, the reviewer [approved](https://github.com/elong0527/yamaa/discussions/5718) the changed task. |
 | Release | The new rule is in [yamaa 1.0.0](https://github.com/elong0527/yamaa/blob/e2ffc81278e8f61f4fb1af42d68232a57915f24b/benchmarks/adam-adsl-age-group/spec.yaml). |
@@ -141,7 +147,8 @@ the open findings.
 
 You can start next week:
 
-1. Choose one completed study that your team trusts.
+1. Choose one completed study that your team trusts. First settle where study
+   data may go (@sec-ai-first-sdlc).
 2. Let an agent draft the specification of one dataset. Keep the final dataset
    away from the agent.
 3. Build the dataset, and compare every cell with the final dataset.
