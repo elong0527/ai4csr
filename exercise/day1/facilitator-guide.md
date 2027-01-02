@@ -19,7 +19,7 @@ The dataset contains three problems on purpose:
 | Enrolled but not randomized, so not in ITT | `-026`, `-027`, `-028` | ITT is "all randomized subjects" |
 | Missing `AGE` | `-024` (in ITT), `-027` (not in ITT) | n/a |
 
-The subject aged 17 has `ITTFL = "Y"`. This is not an error in the data. The
+The subject aged 17 has `ITTFL = "Y"`. The flag is not an error in the data. The
 protocol keeps every randomized subject in the ITT population, even when the
 subject did not meet the entry criteria. So this subject stays in the analysis,
 and the problem is reported for a person to review. Removing the subject

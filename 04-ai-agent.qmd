@@ -36,14 +36,15 @@ organization's environment before real work
 ([talk slide](https://ai4csr.org/slides/cmac-2027-01-07/#/from-quick-prototype-to-production)).
 @fig-onboarding shows what changes when the newcomer is an agent.
 
-![A new colleague learns from people nearby. An AI agent needs the same answers in writing.](assets/diagrams/onboarding.svg){#fig-onboarding .lightbox fig-alt="One arrow leads from a new colleague, who learns from people nearby, to an AI agent, which needs every answer in writing. The colleague's side is a loose list of five words. The agent's side is one green sheet with five written answers. Training: orientation and training become written instructions. Questions: an invitation to ask becomes explicit conditions for when to stop and ask. Review: shadowing and review become a record of sources, actions, and outputs. Access: access to the study environment becomes a limited set of allowed files, tools, and destinations. Sign-off: a manager's sign-off becomes a named person who is accountable for the result. The named person is in blue, the color for people."}
+![A new colleague learns from people nearby. An AI agent needs the same answers in writing.](assets/diagrams/onboarding.svg){#fig-onboarding .lightbox fig-alt="Two lists joined by one arrow from left to right. On the left, in blue: New colleague, learns from people nearby. Below is a loose list of five words: Training, Questions, Review, Access, and Sign-off. On the right, in purple: AI agent, needs every answer in writing. Below, one green sheet holds the five matching answers in the same order: Written instructions, When to stop and ask, A record of work, Allowed files and tools, and A named person. A named person is in blue, the color for people."}
 
 Written answers can be short files. In a
 [medical monitoring workflow](https://ai4csr.org/slides/deming-2026-12-07/#/topic-1-a-workflow-for-medical-monitoring)
 by Pingye (Eric) Zhang, an author of this book, each study has one folder. The
 agent reads the standing instructions in the folder at the start of every
-session. After a code change, the agent must log the reason before the session
-can end. The next session, or a colleague, can then read what happened and why.
+session. After a code change, an automated check stops the session from ending
+until the agent logs the reason. The next session, or a colleague, can then read
+what happened and why.
 
 **Limit what the agent can reach.** The **accessible environment** is the set
 of files, tools, network destinations, and credentials that the agent can use.
@@ -104,8 +105,8 @@ A good response gets three things right:
   not every record in the dataset.
 - **Missing age.** One of the 25 records has no age. The response reports the
   missing value and does not guess an age.
-- **Age below the limit.** One randomized participant is 17, and the protocol
-  requires an age of at least 18. The response keeps the participant in the
+- **Age below the limit.** One randomized record has an age of 17, and the
+  protocol requires an age of at least 18. The response keeps the record in the
   population and flags the record for a person to review.
 
 The three findings are independently computed expected results, not a captured
