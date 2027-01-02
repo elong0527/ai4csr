@@ -213,13 +213,10 @@ human decisions that a future workflow must govern.
 
 ## From one result to an AI-first workflow
 
-The next design step is not a longer prompt. It is to turn the useful parts of
-the interaction into a bounded, repeatable process: define an event, version the
-task contract, retrieve the governing artifacts, execute deterministic checks,
-measure the result against a benchmark, record the human decision, and use that
-state in the next run.
+The next design step is not a longer prompt. The useful parts of the
+interaction must become a bounded, repeatable process that closes the gaps
+listed above.
 
-The applied examples in this book make that transition through the shared
-AI-first SDLC defined in @sec-ai-first-sdlc. Each example begins with a bounded
-business problem and develops the artifacts, evidence, and decision points
-needed to move beyond a single prompt.
+@sec-principle-overview is the next step. Its principles answer the gaps in
+triggers, controlled artifacts, durable state, and recorded decisions.
+@sec-ai-first-sdlc then covers the repeatable contract and the benchmark.

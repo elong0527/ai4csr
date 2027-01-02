@@ -1,9 +1,10 @@
 # Principles of trustworthy assistance {#sec-principle-overview}
 
-@sec-ai-first-workflow defines an AI-first workflow as a bounded process in
-which artifacts, rules, events, benchmarks, and human decision rights govern an
-agent's work. This chapter develops the principles that make such a workflow
-inspectable, repeatable, and reviewable.
+@sec-intro-ai-agent shows what a single prompt leaves open. One person decides
+when to start the work, the source links sit inside one chat, and findings and
+decisions stay in the chat unless recorded elsewhere. This chapter develops the
+principles that close these gaps and make an AI-first workflow inspectable,
+repeatable, and reviewable.
 
 Agents are **bounded human assistants**. Their exact role depends on the
 example: an agent may draft, calculate, compare, review, or monitor within its
@@ -154,32 +155,13 @@ silence is not evidence that review still works.
 > review so checking stays cheaper than redoing, sample by risk, and
 > calibrate the reviewers.
 
-## Preview: Change review across SAP, code, and results
-
-A future applied example will use change management across the SAP, analysis
-code, and results to show how the principles work together. This is a useful
-preview because a change in one artifact can affect several downstream
-decisions.
-
-| Principle | Requirement for the future example |
-|---|---|
-| **Inspectable artifacts** | Provide versioned SAP requirements, code, metadata, and rendered results |
-| **Explicit state** | Record changed artifacts and classify findings as new, fixed, acknowledged, or unresolved |
-| **Events and rules** | Trigger only the checks affected by an accepted change |
-| **Tools and evidence** | Compare expected and observed behavior and cite the supporting artifacts |
-| **Human judgment** | Escalate ambiguity and preserve the accountable reviewer's decision |
-
-The full example will define the workflow boundary, inputs, expected outputs,
-benchmarks, stopping conditions, and lifecycle artifacts. Keeping those details
-with the example avoids turning this principles chapter into a second workflow
-specification.
-
 ## Putting the principles together
 
 The five principles form a connected system. Inspectable artifacts establish a
 shared basis for the work. Explicit state provides continuity. Events and rules
 make action predictable. Tools connect findings to evidence. Human judgment
-sets the boundary of authority and accountability.
+sets the boundary of authority and accountability. @sec-workflow-sap-change
+applies the principles to one SAP change.
 
 If any one element is missing, the workflow becomes harder to evaluate and
 trust. Together, the principles provide the foundation for the example-first,
