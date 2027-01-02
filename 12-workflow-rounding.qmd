@@ -53,8 +53,8 @@ language does, not what your team decided.
 
 Suppose two agents get the same request, without the rounding rule. One writes
 SAS and reports 3. The other writes R and reports 2. Both say the work is
-complete, and a reviewer must find out why the results differ. @fig-unwritten-rule shows the
-problem and the fix.
+complete, and a reviewer must find out why the results differ.
+@fig-unwritten-rule shows the problem and the fix.
 
 ![Without a written rule, the answer depends on the tool or agent. With a written rule, there is one answer.](assets/diagrams/unwritten-rule.svg){#fig-unwritten-rule .lightbox fig-alt="One value, 2.5, follows two paths. On the upper path there is no written rule, and the value becomes either 3 or 2. On the lower path there is a written rule, and the value becomes 3."}
 
@@ -155,7 +155,8 @@ the same for every rule:
 A [laboratory
 example](https://elong0527.github.io/yamaa/benchmark/adam-adlb-reported-precision.html)
 touches all three rules: 1/32 is 0.03125, stays unrounded until the file is
-written, and is then rounded once to four decimals, `0.0313`. All three examples are in
+written, and is then rounded once to four decimals, `0.0313`. All three examples
+are in
 [yamaa 1.0.0](https://github.com/elong0527/yamaa/tree/e2ffc81278e8f61f4fb1af42d68232a57915f24b/benchmarks).
 
 ## What is still missing
