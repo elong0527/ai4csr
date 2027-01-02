@@ -8,7 +8,7 @@
 
 <meta name="description" content="Learn how to design agentic workflows for production, with people in control.">
 
-<title>6&nbsp; Rounding in analysis and reporting – AI-First Workflows for Clinical Study Reporting and Submission</title>
+<title>5&nbsp; Rounding: why agents disagree – AI-First Workflows for Clinical Study Reporting and Submission</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -27,6 +27,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -37,8 +72,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./13-workflow-rounding-skill.html" rel="next">
-<link href="./11-workflow-study-design.html" rel="prev">
+<link href="./11-workflow-study-design.html" rel="next">
+<link href="./05-ai-first-sdlc.html" rel="prev">
 <link href="./assets/favicon.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -51,6 +86,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-891fa05aee36b8fd589cff3aed116240.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -80,13 +118,13 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 
 
-<meta property="og:title" content="6&nbsp; Rounding in analysis and reporting – AI-First Workflows for Clinical Study Reporting and Submission">
+<meta property="og:title" content="5&nbsp; Rounding: why agents disagree – AI-First Workflows for Clinical Study Reporting and Submission">
 <meta property="og:description" content="Learn how to design agentic workflows for production, with people in control.">
 <meta property="og:image" content="https://ai4csr.org/assets/preview.png">
 <meta property="og:site_name" content="AI-First Workflows for Clinical Study Reporting and Submission">
 <meta property="og:image:height" content="640">
 <meta property="og:image:width" content="1280">
-<meta name="twitter:title" content="6&nbsp; Rounding in analysis and reporting – AI-First Workflows for Clinical Study Reporting and Submission">
+<meta name="twitter:title" content="5&nbsp; Rounding: why agents disagree – AI-First Workflows for Clinical Study Reporting and Submission">
 <meta name="twitter:description" content="Learn how to design agentic workflows for production, with people in control.">
 <meta name="twitter:image" content="https://ai4csr.org/assets/preview.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -101,7 +139,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./11-workflow-study-design.html">Applied examples</a></li><li class="breadcrumb-item"><a href="./12-workflow-rounding.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Rounding in analysis and reporting</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./12-workflow-rounding.html">One workflow, start to finish</a></li><li class="breadcrumb-item"><a href="./12-workflow-rounding.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Rounding: why agents disagree</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -198,37 +236,13 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Applied examples</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-2-label">One workflow, start to finish</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./11-workflow-study-design.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Bounding study design before building it</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="./12-workflow-rounding.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Rounding in analysis and reporting</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./13-workflow-rounding-skill.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">From one-file skill to maintainable rounding workflow</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./14-workflow-rounding-lab.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Lab: Run a one-file rounding skill</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./15-workflow-sap-change.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Review one SAP change across code and results</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Rounding: why agents disagree</span></span></a>
   </div>
 </li>
       </ul>
@@ -236,9 +250,29 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-3-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-3-label">More examples</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-workflow-study-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Bounding study design before building it</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-workflow-sap-change.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Review one SAP change across code and results</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./51-intro-agent.html" class="sidebar-item-text sidebar-link">
@@ -257,26 +291,21 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#define-the-rules-before-checking-the-work" id="toc-define-the-rules-before-checking-the-work" class="nav-link active" data-scroll-target="#define-the-rules-before-checking-the-work"><span class="header-section-number">6.1</span> Define the rules before checking the work</a>
-  <ul class="collapse">
-  <li><a href="#three-business-rules" id="toc-three-business-rules" class="nav-link" data-scroll-target="#three-business-rules"><span class="header-section-number">6.1.1</span> Three business rules</a></li>
-  <li><a href="#define-which-calls-are-in-scope" id="toc-define-which-calls-are-in-scope" class="nav-link" data-scroll-target="#define-which-calls-are-in-scope"><span class="header-section-number">6.1.2</span> Define which calls are in scope</a></li>
-  </ul></li>
-  <li><a href="#an-exploratory-request" id="toc-an-exploratory-request" class="nav-link" data-scroll-target="#an-exploratory-request"><span class="header-section-number">6.2</span> An exploratory request</a>
-  <ul class="collapse">
-  <li><a href="#try-it-yourself" id="toc-try-it-yourself" class="nav-link" data-scroll-target="#try-it-yourself"><span class="header-section-number">6.2.1</span> Try it yourself</a></li>
-  </ul></li>
-  <li><a href="#what-one-exploratory-prompt-cannot-provide" id="toc-what-one-exploratory-prompt-cannot-provide" class="nav-link" data-scroll-target="#what-one-exploratory-prompt-cannot-provide"><span class="header-section-number">6.3</span> What one exploratory prompt cannot provide</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">6.4</span> Summary</a></li>
+  <li><a href="#a-term-goes-missing" id="toc-a-term-goes-missing" class="nav-link active" data-scroll-target="#a-term-goes-missing"><span class="header-section-number">5.1</span> A term goes missing</a></li>
+  <li><a href="#why-tools-disagree" id="toc-why-tools-disagree" class="nav-link" data-scroll-target="#why-tools-disagree"><span class="header-section-number">5.2</span> Why tools disagree</a></li>
+  <li><a href="#why-agents-disagree" id="toc-why-agents-disagree" class="nav-link" data-scroll-target="#why-agents-disagree"><span class="header-section-number">5.3</span> Why agents disagree</a></li>
+  <li><a href="#write-the-rules-down" id="toc-write-the-rules-down" class="nav-link" data-scroll-target="#write-the-rules-down"><span class="header-section-number">5.4</span> Write the rules down</a></li>
+  <li><a href="#two-ways-to-use-a-written-rule" id="toc-two-ways-to-use-a-written-rule" class="nav-link" data-scroll-target="#two-ways-to-use-a-written-rule"><span class="header-section-number">5.5</span> Two ways to use a written rule</a></li>
+  <li><a href="#what-is-still-missing" id="toc-what-is-still-missing" class="nav-link" data-scroll-target="#what-is-still-missing"><span class="header-section-number">5.6</span> What is still missing</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/elong0527/ai4csr/edit/main/12-workflow-rounding.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/elong0527/ai4csr/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/elong0527/ai4csr/blob/main/12-workflow-rounding.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./11-workflow-study-design.html">Applied examples</a></li><li class="breadcrumb-item"><a href="./12-workflow-rounding.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Rounding in analysis and reporting</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./12-workflow-rounding.html">One workflow, start to finish</a></li><li class="breadcrumb-item"><a href="./12-workflow-rounding.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Rounding: why agents disagree</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="sec-workflow-rounding-prompt" class="quarto-section-identifier"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Rounding in analysis and reporting</span></span></h1>
+<h1 class="title"><span id="sec-workflow-rounding-prompt" class="quarto-section-identifier"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Rounding: why agents disagree</span></span></h1>
 </div>
 
 
@@ -303,50 +332,89 @@ Tip
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Treat a rounding review as a scope question before treating it as a coding question. Write the business rule and define where it applies before evaluating solutions.</p>
+<p>When a rule is not written down, every tool and every agent fills the gap with its own answer. Write the rule down, and there is one answer to check.</p>
 </div>
 </div>
-<p>Imagine a Biometrics team preparing an adverse-event table. The display specification requires integer percentages and includes only terms whose percentages meet a reporting threshold. Only after the table is produced does a reviewer notice that team convention turns 2.5 percent into 3, while R’s default <code>round()</code> function turns it into 2. This halfway case is called a decimal tie. The correction is small. The deeper problem is that the organization’s rounding rules were not explicit enough to check when the code changed.</p>
-<p>Common programming languages differ in their default handling of decimal ties:</p>
+<section id="a-term-goes-missing" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="a-term-goes-missing"><span class="header-section-number">5.1</span> A term goes missing</h2>
+<p>A team prepares an adverse event table. The table shows whole percentages and lists only the terms that show 3 percent or more. Headache occurs in 5 of 200 participants, which is exactly 2.5 percent.</p>
+<p>By team convention, 2.5 becomes 3, so headache belongs in the table. The program uses R, where <code>round(2.5)</code> returns 2, so headache is missing. The program runs without an error. Only a reviewer who remembers the convention notices the gap.</p>
+<p>The table is invented to show one problem: nobody wrote the team’s rule down.</p>
+</section>
+<section id="why-tools-disagree" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="why-tools-disagree"><span class="header-section-number">5.2</span> Why tools disagree</h2>
+<p>A value exactly halfway between two candidates, such as 2.5, is called a <strong>tie</strong>. Languages break ties in different ways:</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>Language or tool</th>
-<th>Default tie behavior</th>
-<th style="text-align: right;"><code>-2.5</code></th>
+<th>Function</th>
+<th>Default for a tie</th>
 <th style="text-align: right;"><code>2.5</code></th>
+<th style="text-align: right;"><code>-2.5</code></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>SAS <code>ROUND()</code></td>
-<td>half away from zero</td>
-<td style="text-align: right;">-3</td>
+<td><a href="https://documentation.sas.com/doc/en/lefunctionsref/9.4/p0tj6cmga7p8qln1ejh6ebevm0c9.htm">SAS <code>ROUND</code></a></td>
+<td>Away from zero</td>
 <td style="text-align: right;">3</td>
+<td style="text-align: right;">-3</td>
 </tr>
 <tr class="even">
-<td>R <code>round()</code></td>
-<td>half to even</td>
-<td style="text-align: right;">-2</td>
+<td><a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/Round.html">R <code>round()</code></a></td>
+<td>To the even digit</td>
 <td style="text-align: right;">2</td>
+<td style="text-align: right;">-2</td>
 </tr>
 <tr class="odd">
-<td>Python <code>round()</code></td>
-<td>half to even</td>
-<td style="text-align: right;">-2</td>
+<td><a href="https://docs.python.org/3/library/functions.html#round">Python <code>round()</code></a></td>
+<td>To the even digit</td>
 <td style="text-align: right;">2</td>
+<td style="text-align: right;">-2</td>
 </tr>
 </tbody>
 </table>
-<p>The lesson is not that one language is correct. A language default is an implementation choice, not organizational policy.</p>
-<p>This chapter explores the problem, writes three related rules down, and sends one prompt to an agent to check a real R package against the first rule. The exercise can reveal a real finding, but a one-off prompt does not produce a workflow. In the AI-first SDLC from <a href="05-ai-first-sdlc.html" class="quarto-xref"><span>Chapter 4</span></a>, the problem, rules, scope, and evidence gathered here are discovery inputs rather than completed Plan or Design artifacts. <a href="13-workflow-rounding-skill.html" class="quarto-xref"><span>Chapter 7</span></a> starts from those inputs and the limits identified here.</p>
-<section id="define-the-rules-before-checking-the-work" class="level2" data-number="6.1">
-<h2 data-number="6.1" class="anchored" data-anchor-id="define-the-rules-before-checking-the-work"><span class="header-section-number">6.1</span> Define the rules before checking the work</h2>
-<p>A reviewer cannot ask an agent or a team member to verify conventions that exist only in habit. The first task is not writing a prompt. It is producing a short, versioned set of statements describing what the organization requires.</p>
-<section id="three-business-rules" class="level3" data-number="6.1.1">
-<h3 data-number="6.1.1" class="anchored" data-anchor-id="three-business-rules"><span class="header-section-number">6.1.1</span> Three business rules</h3>
-<p>This example uses three separate, illustrative business rules: BR-001, BR-002, and BR-003. They are not approved industry standards, and they are not the stated rules of any package reviewed here.</p>
-<p>The rules answer three different questions: how ties are rounded, when rounding occurs, and how display precision is preserved. The exercise below checks only tie behavior; rounding stage and display precision remain explicit gaps.</p>
+<p>The SAS row follows the SAS documentation. We ran the other rows in R 4.6.1 and Python 3.14.0.</p>
+<p>Rounding is not the only such gap. Is a missing value less than zero? <a href="https://documentation.sas.com/doc/en/lrcon/9.4/p0tmoipp0ci6wkn0z27ev47sv0ov.htm">SAS says yes</a>, Python says no for <code>nan</code>, and R answers <code>NA</code>.</p>
+<p>No language is wrong. But a default is not a policy, because your team did not choose the default.</p>
+</section>
+<section id="why-agents-disagree" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="why-agents-disagree"><span class="header-section-number">5.3</span> Why agents disagree</h2>
+<p>Suppose two agents get the same request, without the rounding rule. One writes SAS and reports 3. The other writes R and reports 2. Both say the work is complete, and a reviewer must find out why the results differ. <a href="#fig-unwritten-rule" class="quarto-xref">Figure&nbsp;<span>5.1</span></a> shows the problem and the fix.</p>
+<div id="fig-unwritten-rule" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" alt="One value, 2.5, follows two paths. On the upper path there is no written rule, and the value becomes either 3 or 2. On the lower path there is a written rule, and the value becomes 3.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-unwritten-rule-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/diagrams/unwritten-rule.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;5.1: Without a written rule, the answer depends on the tool or agent. With a written rule, there is one answer."><img src="assets/diagrams/unwritten-rule.svg" class="img-fluid figure-img" alt="One value, 2.5, follows two paths. On the upper path there is no written rule, and the value becomes either 3 or 2. On the lower path there is a written rule, and the value becomes 3."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-unwritten-rule-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.1: Without a written rule, the answer depends on the tool or agent. With a written rule, there is one answer.
+</figcaption>
+</figure>
+</div>
+<p>An experiment shows the same gap. The task was to build a laboratory dataset with the ratio of each result to the lower limit of normal. Only one of two prompts <a href="https://github.com/elong0527/yamaa/blob/e2ffc81278e8f61f4fb1af42d68232a57915f24b/evaluations/harbor/prompts/adam-adlb-reported-precision/conventions.md">stated the rounding rule</a>: report four decimals, round once, and round an exact half away from zero.</p>
+<ul>
+<li><strong>Without the rule:</strong> 0 of 15 attempts passed.</li>
+<li><strong>With the rule:</strong> 15 of 15 attempts passed.</li>
+</ul>
+<p>In one saved attempt without the rule, the agent wrote <code>0.03125</code>, and the expected file has <code>0.0313</code>. The agent did not make a calculation error. The agent even worked out the formula for the ratio, which neither prompt gave. But the prompt never said how many decimals to report, and no agent could guess.</p>
+<p>Rounding is only one rule. Across 205 tasks, an average attempt in R <a href="https://ai4csr.org/slides/cmac-2027-01-07/">passed 99 percent</a> of the tasks with every rule stated, and 17 percent with <a href="https://github.com/elong0527/yamaa/blob/e2ffc81278e8f61f4fb1af42d68232a57915f24b/evaluations/harbor/prompts/README.md">no rule stated</a>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>About these numbers
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The author of yamaa, introduced below, ran the experiment on December 29, 2026: one agent (OpenCode), one model (<code>muse-ember-1.1</code>), and five attempts per prompt in each of Python, R, and <code>opensas</code>, an open-source SAS interpreter. Claude models in Claude Code showed the same pattern on the laboratory task: 0 of 13 without the rule (Haiku 5.5, Sonnet 5.6, and Opus 5.6) and 15 of 15 with the rule (the same models and Fable 5.2). The saved attempt comes from an earlier run with the same prompt. The run logs are not public.</p>
+</div>
+</div>
+</section>
+<section id="write-the-rules-down" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="write-the-rules-down"><span class="header-section-number">5.4</span> Write the rules down</h2>
+<p>Three short rules close the rounding gap:</p>
 <blockquote class="blockquote">
 <p><strong>BR-001:</strong> Values intended as exact decimal ties are rounded half away from zero. A displayed value is never a negative zero.</p>
 </blockquote>
@@ -356,94 +424,38 @@ Tip
 <blockquote class="blockquote">
 <p><strong>BR-003:</strong> Display precision is specified for each reported statistic and preserved, including trailing zeros.</p>
 </blockquote>
-<p>BR-003 covers a problem that is easy to overlook because it is not arithmetic. The values <code>76</code>, <code>76.0</code>, and <code>76.00</code> are numerically equal, but they communicate different precision in a table. A program can calculate the intended number and still produce an output that violates a reporting convention.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Beyond this example: A community rounding skill
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>This book uses all three rules to define the policy, then deliberately limits the skill design in <a href="13-workflow-rounding-skill.html" class="quarto-xref"><span>Chapter 7</span></a> to BR-001. A broader <code>rounding</code> skill covering tie method, rounding stage, and display precision is being developed through <a href="https://github.com/RConsortium/pharma-skills/issues/208"><code>RConsortium/pharma-skills</code> issue #208</a>. As of 2026-09-06, the issue defines the first benchmark and states that the skill does not yet exist. Interested readers can follow the issue as the community turns the three-rule policy into a tested skill.</p>
-</div>
-</div>
+<p>These rules are illustrations, not industry standards, and your team may choose differently. Under BR-001, headache stays in the table in every language.</p>
 </section>
-<section id="define-which-calls-are-in-scope" class="level3" data-number="6.1.2">
-<h3 data-number="6.1.2" class="anchored" data-anchor-id="define-which-calls-are-in-scope"><span class="header-section-number">6.1.2</span> Define which calls are in scope</h3>
-<p>Naming BR-001 is not enough. The rule must also say where it applies. A request to check that source code “properly rounds half away from zero” does not say which calls are in scope, and the answer changes completely depending on that definition. BR-001 therefore carries this scope:</p>
+<section id="two-ways-to-use-a-written-rule" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="two-ways-to-use-a-written-rule"><span class="header-section-number">5.5</span> Two ways to use a written rule</h2>
+<p><strong>Check existing code against the rule.</strong> A <strong>skill</strong> is a file of instructions for an agent. The book’s <a href="https://github.com/elong0527/ai4csr/tree/main/rounding">rounding skill</a> checks R code against BR-001 and comes with its design and a hands-on lab. The R Consortium’s <a href="https://github.com/RConsortium/pharma-skills/tree/544aa0818208a973e6e22901118c8f97b758c146/rounding">rounding skill</a> covers all three rules. The agent reports evidence, and a person decides.</p>
+<p><strong>Put the rule in a specification that an engine runs.</strong> <a href="https://elong0527.github.io/yamaa/">yamaa</a> is an open-source language and engine for clinical data standardization. yamaa builds datasets, not tables, so the example now moves from the table to the data behind a table. An author of this book created yamaa, which is one way to apply the idea; teams can use other tools.</p>
+<p>A yamaa specification names the rule. This excerpt rounds <code>VAL0</code> to a whole number:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> RND0</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">type</span><span class="kw">:</span><span class="at"> float</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">derivation</span><span class="kw">:</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">round_half_away_from_zero</span><span class="kw">:</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">source</span><span class="kw">:</span><span class="at"> VAL0</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">digits</span><span class="kw">:</span><span class="at"> </span><span class="dv">0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>In the <a href="https://elong0527.github.io/yamaa/benchmark/schema-round-half-away-from-zero-ties.html">ties example</a>, 2.5 becomes 3 and -2.5 becomes -3. Half away from zero is the only rounding rule built into yamaa 1.0.0, so a team that chooses another rule must add its own function.</p>
+<p>Now ask for a whole number (<code>int</code>) without a rounding rule:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> AVAL</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">type</span><span class="kw">:</span><span class="at"> int</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">derivation</span><span class="kw">:</span><span class="at"> VS.VSSTRESN</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>One <a href="https://elong0527.github.io/yamaa/benchmark/negative-conversion-fractional.html">pulse rate</a> is 72.5. yamaa does not choose 72 or 73: the run stops with an error and writes no dataset. The <a href="https://elong0527.github.io/yamaa/articles/principles/">main idea of yamaa</a> applies to every rule:</p>
 <blockquote class="blockquote">
-<p>For this review, include any function call that can change a numeric value displayed in a report or used to decide which rows the report includes. Formatting functions round as a side effect of display, so <code>formatC()</code>, <code>sprintf()</code>, and <code>format()</code> are candidates. Finding one <code>round()</code> call does not establish complete coverage.</p>
+<p>A yamaa specification has exactly one execution. Where it would have two, yamaa fails instead of choosing.</p>
 </blockquote>
-<p>That clause is the difference between a review that inspects one function name and a review that inspects the calls that actually reach the table. The rest of this chapter shows how much difference it makes.</p>
+<p>The laboratory task above is also a <a href="https://elong0527.github.io/yamaa/benchmark/adam-adlb-reported-precision.html">yamaa example</a>. One line, <code>decimals: 4</code>, states the rule, and 1/32 is rounded once, to <code>0.0313</code>, as the file is written. All three examples are in <a href="https://github.com/elong0527/yamaa/tree/e2ffc81278e8f61f4fb1af42d68232a57915f24b/benchmarks">yamaa 1.0.0</a>.</p>
 </section>
-</section>
-<section id="an-exploratory-request" class="level2" data-number="6.2">
-<h2 data-number="6.2" class="anchored" data-anchor-id="an-exploratory-request"><span class="header-section-number">6.2</span> An exploratory request</h2>
-<p>The review target is <a href="https://github.com/Merck/metalite.ae/releases/tag/v0.1.4"><code>Merck/metalite.ae</code> v0.1.4</a>, an open source R package that analyzes adverse events from ADaM data and produces tables, listings, and figures using the <code>metalite</code> data structure. The release is pinned to commit <a href="https://github.com/Merck/metalite.ae/tree/bdb23d472b16bc9dadbc774e64c5ca40321e9c6b"><code>bdb23d472b16bc9dadbc774e64c5ca40321e9c6b</code></a>.</p>
-<p>A reviewer beginning a check against BR-001 might write this:</p>
-<blockquote class="blockquote">
-<p>In <code>metalite.ae</code> v0.1.4 (commit <code>https://github.com/Merck/metalite.ae/tree/bdb23d472b16bc9dadbc774e64c5ca40321e9c6b</code>), verify whether the R source uses round half away from zero for analysis and reporting. If not, identify the source and draft a GitHub issue to report the finding.</p>
-</blockquote>
-<p>The request names a target and a rule while leaving the search method open. That gives the agent room to inspect the package, follow unexpected paths, and surface assumptions, which is useful during an exploratory review. The same freedom makes the result difficult to evaluate or repeat: the request does not define the minimum files that must be covered, the evidence needed to demonstrate a violation, or who classifies the finding. A reusable workflow must clarify those evaluation and decision boundaries without prescribing every step in the agent’s reasoning.</p>
-<section id="try-it-yourself" class="level3" data-number="6.2.1">
-<h3 data-number="6.2.1" class="anchored" data-anchor-id="try-it-yourself"><span class="header-section-number">6.2.1</span> Try it yourself</h3>
-<p>Send the following prompt to <a href="https://arena.ai/agent">arena.ai</a> before reading the rest of this chapter. The prompt deliberately leaves the investigation open. It fixes the target and rule, then lets the agent choose how to search, which clues to follow, and what supporting evidence to gather.</p>
-<pre class="text"><code>Review the R source of the metalite.ae package at release v0.1.4 and the exact
-commit linked below.
-
-Verify whether it follows BR-001: values intended as exact decimal ties must
-round half away from zero, and a displayed value must never be a negative zero.
-
-Release: v0.1.4
-Pinned commit:
-https://github.com/Merck/metalite.ae/tree/bdb23d472b16bc9dadbc774e64c5ca40321e9c6b
-
-If evidence diverges from the rule, draft a GitHub issue.</code></pre>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Example output
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Arena.ai cannot create a GitHub issue. A person manually copied one response to this prompt into <a href="https://github.com/Merck/metalite.ae/issues/249">issue #249</a>; neither Arena.ai nor the skill designed in the next chapter posted it. Treat the saved response as an example to review, not as the answer key or a finding approved by the package maintainers.</p>
-</div>
-</div>
-<p>Agent responses vary between runs, and that variability is part of the lesson. Do not treat any particular response as the answer key. Judge the response you receive by asking:</p>
+<section id="what-is-still-missing" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="what-is-still-missing"><span class="header-section-number">5.6</span> What is still missing</h2>
+<p>A written rule is a start. Three gaps remain:</p>
 <ul>
-<li>Did it inspect formatting functions as well as <code>round()</code>?</li>
-<li>Did it follow wrappers or other unexpected paths through the code?</li>
-<li>Did it give locations at the pinned commit rather than general advice?</li>
-<li>Did it demonstrate behavior at ties of both signs?</li>
-<li>Did it state what it checked and what it did not?</li>
-<li>Did it distinguish observed behavior from the assumption that BR-001 applies?</li>
-<li>Did it keep source evidence, causal explanations, defect classification, and proposed solutions separate?</li>
+<li><strong>One agreed specification.</strong> A dataset needs many rules, and the team needs one place to agree on all of them.</li>
+<li><strong>A test with independent answers.</strong> An engine runs a wrong rule as faithfully as a right one. Answers worked out separately show the difference.</li>
+<li><strong>A person who decides.</strong> An engine can stop, and an agent can suggest a rule. A person chooses the rule and accepts the result.</li>
 </ul>
-<p>The prompt did not ask the agent to search only for <code>round()</code>. It also did not prescribe a function catalog or a minimum search procedure. The response saved in issue #249 interpreted the request broadly: it examined an explicit <code>round()</code> call, formatting helpers, decimal-tie examples, negative-zero output, and a possible effect on report filtering. That breadth illustrates the value of leaving an exploratory investigation open.</p>
-</section>
-</section>
-<section id="what-one-exploratory-prompt-cannot-provide" class="level2" data-number="6.3">
-<h2 data-number="6.3" class="anchored" data-anchor-id="what-one-exploratory-prompt-cannot-provide"><span class="header-section-number">6.3</span> What one exploratory prompt cannot provide</h2>
-<p>Reviewing the saved response makes that response easier to judge. It does not turn the interaction into a workflow. No workflow brief has been accepted, and no task contract specifies a repeatable check.</p>
-<p>Leaving the search open can reveal functions, wrappers, and code paths that the reviewer did not anticipate. The tradeoff is that the prompt sets no minimum check against which another run can be compared. Four workflow capabilities are still missing:</p>
-<ul>
-<li><strong>Coverage assurance.</strong> A response can state which files and rules it checked, but the interaction provides no required file list or minimum set of checks against which to test that claim. Silence is not evidence that every file or rule was reviewed.</li>
-<li><strong>Repeatability.</strong> Repeatability does not require the agent to reason the same way on every run. It does require a stable minimum procedure and expected results. The exploratory prompt supplies none of those controls, so another run can follow a different path and return different coverage.</li>
-<li><strong>Separation of checks from judgment.</strong> The response can mix reproduced observations, causal explanations, provisional triage, and proposed decisions. A workflow must label deterministic evidence separately from agent judgment and human classification.</li>
-<li><strong>A named human gate.</strong> The prompt requests a draft but does not name who classifies each finding as a defect, a documented convention, an accepted exception, or not applicable, or who decides whether to post it.</li>
-</ul>
-<p>These are workflow requirements, not criticisms of the response’s breadth. The gaps, together with the problem, rules, and reviewed evidence, are inputs to Plan in <a href="13-workflow-rounding-skill.html" class="quarto-xref"><span>Chapter 7</span></a>. The next chapter organizes them into a workflow brief, then carries them into a task contract in Design. That design establishes required checks as a minimum while preserving a separate exploratory pass.</p>
-</section>
-<section id="summary" class="level2" data-number="6.4">
-<h2 data-number="6.4" class="anchored" data-anchor-id="summary"><span class="header-section-number">6.4</span> Summary</h2>
-<p>Rounding looks like a settled question until two tools disagree at a tie. The disagreement is not a bug in a language; it is an unwritten policy. Writing the three rules down makes the policy explicit. Defining where BR-001 applies is what makes the response reviewable. The later source review contrasts one direct <code>round()</code> match with eight <code>formatC()</code> candidates.</p>
-<p>An exploratory prompt can surface useful candidates and testable claims, and it may reveal paths the reviewer did not anticipate. Reading its output requires separating candidate evidence, reproduced observations, causal explanations, and proposed decisions. Turning that review into a workflow additionally requires assured coverage, repeatable minimum checks and a recorded human decision. <a href="13-workflow-rounding-skill.html" class="quarto-xref"><span>Chapter 7</span></a> begins the lifecycle by turning those gaps into workflow requirements.</p>
 
 
 </section>
@@ -927,19 +939,51 @@ If evidence diverges from the rule, draft a GitHub issue.</code></pre>
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="./11-workflow-study-design.html" class="pagination-link" aria-label="Bounding study design before building it">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Bounding study design before building it</span></span>
+      <a href="./05-ai-first-sdlc.html" class="pagination-link" aria-label="The AI-first SDLC">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The AI-first SDLC</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./13-workflow-rounding-skill.html" class="pagination-link" aria-label="From one-file skill to maintainable rounding workflow">
-        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">From one-file skill to maintainable rounding workflow</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./11-workflow-study-design.html" class="pagination-link" aria-label="Bounding study design before building it">
+        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Bounding study design before building it</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
 </div> <!-- /content -->
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/elong0527/ai4csr/edit/main/12-workflow-rounding.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/elong0527/ai4csr/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/elong0527/ai4csr/blob/main/12-workflow-rounding.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/elong0527/ai4csr/edit/main/12-workflow-rounding.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/elong0527/ai4csr/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/elong0527/ai4csr/blob/main/12-workflow-rounding.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div></div></footer></body></html>
+</body></html>
