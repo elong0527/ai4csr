@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="728" height="460" viewBox="-24 -24 728 460">
+<rect x="-24" y="-24" width="728" height="460" fill="#ffffff"/>
+<rect x="0" y="0" width="480" height="56" rx="14" ry="14" fill="#fff9db" stroke="#f08c00" stroke-width="2" opacity="1"/>
+<rect x="70" y="89" width="340" height="56" rx="14" ry="14" fill="#f3f0ff" stroke="#6741d9" stroke-width="2" opacity="1"/>
+<path d="M 240 61 L 240 84" fill="none" stroke="#454b53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="240" y1="84" x2="231.621" y2="72.784" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<line x1="240" y1="84" x2="248.379" y2="72.784" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<rect x="140" y="178" width="200" height="56" rx="14" ry="14" fill="#ebfbee" stroke="#2b8a3e" stroke-width="3" opacity="1"/>
+<path d="M 240 150 L 240 173" fill="none" stroke="#454b53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="240" y1="173" x2="231.621" y2="161.784" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<line x1="240" y1="173" x2="248.379" y2="161.784" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<rect x="140" y="267" width="200" height="56" rx="14" ry="14" fill="#f1f3f5" stroke="#495057" stroke-width="2" opacity="1"/>
+<path d="M 240 239 L 240 262" fill="none" stroke="#454b53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="240" y1="262" x2="231.621" y2="250.784" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<line x1="240" y1="262" x2="248.379" y2="250.784" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<rect x="140" y="356" width="200" height="56" rx="14" ry="14" fill="#e7f5ff" stroke="#1971c2" stroke-width="2" opacity="1"/>
+<path d="M 240 328 L 240 351" fill="none" stroke="#454b53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="240" y1="351" x2="231.621" y2="339.784" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<line x1="240" y1="351" x2="248.379" y2="339.784" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<path d="M 415 117 L 545 117" fill="none" stroke="#454b53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="545" y1="117" x2="533.784" y2="125.379" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<line x1="545" y1="117" x2="533.784" y2="108.621" stroke="#454b53" stroke-width="2" stroke-linecap="round"/>
+<rect x="550" y="89" width="130" height="56" rx="14" ry="14" fill="#e7f5ff" stroke="#1971c2" stroke-width="2" opacity="1"/>
+<text x="240" y="24.15" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#9c4a00" text-anchor="middle" opacity="1" style="white-space:pre">Open request</text>
+<text x="240" y="43.5" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">Design the study</text>
+<text x="240" y="113.15" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#6741d9" text-anchor="middle" opacity="1" style="white-space:pre">Agent with the skill</text>
+<text x="240" y="132.5" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">Checks scope, asks questions</text>
+<text x="240" y="202.15" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#2b8a3e" text-anchor="middle" opacity="1" style="white-space:pre">Bounded question</text>
+<text x="240" y="221.5" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">Accepted assumptions</text>
+<text x="240" y="291.15" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">Software</text>
+<text x="240" y="310.5" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">Computes, simulates</text>
+<text x="240" y="380.15" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1971c2" text-anchor="middle" opacity="1" style="white-space:pre">Person</text>
+<text x="240" y="399.5" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">Decides</text>
+<text x="475" y="104.25" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#495057" text-anchor="middle" opacity="1" style="white-space:pre">Out of scope</text>
+<text x="615" y="113.15" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1971c2" text-anchor="middle" opacity="1" style="white-space:pre">Person</text>
+<text x="615" y="132.5" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle" opacity="1" style="white-space:pre">Takes over</text>
+</svg>
