@@ -157,10 +157,10 @@ A **maturity label** says how much evidence an example has:
 | Label | What exists |
 |---|-------|
 | **Design pattern** | A workflow brief and a task contract |
-| **Reproducible prototype** | Code, data, and a benchmark report that others can rerun |
+| **Reproducible prototype** | Code, data, and a benchmark that others can rerun |
 | **Comparative survey** | Several products compared on one contract and one benchmark, with dates |
 | **Reference implementation** | A maintained release with monitoring |
 
-The next part, "One workflow, start to finish," returns to the first workflow and
-opens one step before Plan. @sec-workflow-rounding-prompt shows what happens when
-a rule is not written down.
+The next part, "One workflow, start to finish," returns to the first workflow
+and opens one step before Plan. @sec-workflow-rounding-prompt shows what happens
+when a rule is not written down.
